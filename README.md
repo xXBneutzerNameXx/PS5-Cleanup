@@ -24,6 +24,11 @@
 
 <sub>Du brauchst nur eine Datei: <code>ps5cleanup_v1.3.elf</code>. Die ZIP enthält dieselbe Datei plus Anleitungen und Prüfsummen.</sub>
 
+> [!WARNING]
+> **🧪 Neu zum Testen: [PS5 Cleanup 1.4 (Pre-Release)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)**
+>
+> Mit eigener App-Kachel, schnellerem Nachschauen und vielen Fixes aus euren Rückmeldungen. Noch nicht auf allen Konsolen bestätigt: Bitte zuerst im Testmodus nachschauen und nach jedem Lauf eine Rückmeldung schicken. Wer auf Nummer sicher gehen will, bleibt bei 1.3.
+
 [Auf einen Blick](#auf-einen-blick) · [So geht's](#so-gehts) · [Rückmeldung](#rückmeldungen) · [Community](#community)
 
 <img src="bilder/1.1/ergebnis.jpg" width="100%" alt="PS5 Cleanup nach dem Nachschauen: was auf der PS5 liegt">
@@ -295,6 +300,11 @@ Inoffizielles Community-Projekt, keine Verbindung zu Sony. PlayStation und PS5 s
 ### [⬇️ Download PS5 Cleanup 1.3](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
 <sub>You only need one file: <code>ps5cleanup_v1.3.elf</code>. The ZIP contains the same file plus guides and checksums.</sub>
+
+> [!WARNING]
+> **🧪 New for testing: [PS5 Cleanup 1.4 (pre-release)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)**
+>
+> With its own app tile, faster scanning and many fixes from your feedback. Not yet confirmed on all consoles: please scan in test mode first and send feedback after every run. If you want to be on the safe side, stay with 1.3.
 
 [At a glance](#at-a-glance) · [How to use](#how-to-use) · [Feedback](#feedback) · [Community](#community-en)
 
