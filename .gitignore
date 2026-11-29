@@ -3,7 +3,6 @@ PS5-Cleanup.exe
 *.log
 _selbsttest.txt
 _exe.png
-Quellcode/powershell-1.0.3/bauen/_gesamt.ps1
 
 # Versionsordner (1.0.10, 1.0.11 ...): fremde Referenzquellen und Bau-Zwischenstände nicht veröffentlichen (bleiben lokal)
 # 10.11.2026: gilt für jeden Versionsordner, nicht mehr für einen festen Namen
