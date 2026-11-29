@@ -1,0 +1,12 @@
+PS5 Cleanup 1.4 - Test-App "echte App" (PPSA99613, 22.11.2026)
+
+Zweck: prüfen, ob eine echte App mit eigener Kachel ohne Browser startet, im Wechsler mit Namen "PS5 Cleanup Test" und
+Symbol steht und über Home + Kachel wieder nach vorne kommt. Die App zeigt nur eine Seite mit drei Prüfpunkten und
+ändert nichts an der PS5.
+
+Gebaut mit ps5-native-app-boilerplate (BlackBearReloaded, GPL-3.0-or-later) in WSL (~/ps5-native-app-boilerplate,
+Commit 5ed1e01), Clang 21 statt 18 (PS5_CLANG=clang-21, USE_CCACHE=0). Quelle: quelle/ (main.cpp von uns, Zeichnen aus dem Bausatz).
+Bausatz verlangt Kennungen PPSA + 5 Ziffern - darum PPSA99613 statt PSCL.
+
+Auf der PS5 (nur mit Freigabe da_Chris86): Ordner PPSA99613 nach /data/homebrew/ kopieren. ShadowMountPlus trägt die Kachel nach
+etwa 15 s ein; starten braucht kstuff. Wieder weg: Kachel über das PS5-Menü löschen und /data/homebrew/PPSA99613 entfernen.

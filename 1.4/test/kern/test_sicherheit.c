@@ -1,0 +1,388 @@
+/* PS5 Cleanup - Sicherheitsprüfung (unabhängiger Prüfbericht 25.10.2026): Tests S2, S3, S5, U17
+ * Copyright (C) 2026 da_Chris86 - Lizenz: GPL-3.0-or-later
+ *   test_sicherheit s2|s3|s5|u17 <hier> [schutz]      Testbaum in <hier>/w (Kopie; bei s2/u17 wird gelöscht)
+ */
+#include "../../kern/kern.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+
+static int fehler = 0;
+static void pruefe(bool ok, const char *was) { printf("%s%s\n", ok ? "OK   " : "FAIL ", was); if (!ok) fehler++; }
+static void melde_log(void *c, const char *t) { (void)c; (void)t; }
+static bool nein(void *c) { (void)c; return false; }
+static int hook_n; static int hook_test(void) { hook_n++; return 2; }   /* NEU 1.0.10 (14.11.2026): Programme schließen (nur PS5-App) */
+static bool da(const char *p) { struct stat st; return lstat(p, &st) == 0; }
+static kern *K; static arena *A0; static const char *W;
+/* NEU 1.4 (Rückmeldung #276): Einhängeliste im Test - orion2 eingebunden, orion3 nicht feststellbar, sonst nichts */
+static int t_quelle_npxs(arena *a, const char *p, const char **wo) { (void)a; if (wo) *wo = NULL; if (!strncmp(p, "/user/data/orion2", 17)) return 1; if (!strncmp(p, "/user/data/orion3", 17)) return -1; return 0; }
+
+static volatile int such_fehler;
+static const char *such_text = "";
+static void neu(bool schutz)
+{
+    datei_optionen o = { .wurzel = W, .sortiert = true, .ordnergroesse_null = true, .test_einspielungen = true, .test_hier = "." };
+    K = kern_neu(zugriff_datei(&o)); K->melde = melde_log;
+    such_fehler = 0; such_text = "";
+    VERSUCHE {
+        if (schutz) { kern_selbstschutz_eigener_pfad(K, "/user/data/homebrew/PS5Cleanup"); kern_selbstschutz_ermitteln(K); }
+        kern_suche_funde(K);
+    } FANGE { such_fehler = 1; such_text = a_kopie(A0, ausn_text); } ENDE_VERSUCHE;
+}
+/* steckt p (oder etwas darunter / darüber) in irgendeinem angebotenen Eintrag? */
+static bool angeboten(const char *p)
+{
+    size_t l = strlen(p);
+    for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i];
+        for (int j = 0; j < f->Pfade.n; j++) { const char *q = f->Pfade.e[j]; size_t m = strlen(q);
+            if (!strcmp(q, p) || (m < l && !strncmp(p, q, m) && p[m] == '/') || (l < m && !strncmp(q, p, l) && q[l] == '/')) return true; } }
+    return false;
+}
+/* NEU 27.10.2026: steckt p in einem WÄHLBAREN (nicht gesperrten) Eintrag? Geschütztes steht seitdem sichtbar gesperrt da. */
+/* 1.0.6 Fix: steht genau dieser Pfad (als Ganzes) in einem Eintrag? */
+static bool genau_angeboten(const char *p)
+{
+    for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) if (!strcmp(f->Pfade.e[j], p)) return true; }
+    return false;
+}
+static bool angeboten_frei(const char *p)
+{
+    size_t l = strlen(p);
+    for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; if (f->Gesperrt) continue;
+        for (int j = 0; j < f->Pfade.n; j++) { const char *q = f->Pfade.e[j]; size_t m = strlen(q);
+            if (!strcmp(q, p) || (m < l && !strncmp(p, q, m) && p[m] == '/') || (l < m && !strncmp(q, p, l) && q[l] == '/')) return true; } }
+    return false;
+}
+/* NEU 1.0.8 (Arbeitsplan 3.5): Meldungen sammeln; "warten" legt einen gelöschten Tool-Ordner wieder an (wie ein laufendes Tool) */
+static sliste MELD; static const char *WIEDER = NULL;
+static void melde_sammeln(void *c, const char *t) { (void)c; sl_add(A0, &MELD, a_kopie(A0, t ? t : "")); }
+static void warte_und_anlegen(void *c, int ms) { (void)c; (void)ms; if (WIEDER) mkdir(WIEDER, 0755); }
+static bool gemeldet(const char *was) { for (int i = 0; i < MELD.n; i++) if (strstr(MELD.e[i], was)) return true; return false; }
+static bool geschuetzt(const char *p) { for (int i = 0; i < K->SCHUTZ.pfade.n; i++) if (!strcmp(K->SCHUTZ.pfade.e[i], p)) return true; return false; }
+static const char *w(const char *p) { return VERB(A0, W, p); }
+static void komplett(void)
+{
+    kern_waehle_komplett(K, true, true);
+    ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+    printf("ERG Fehler=%d Abgebrochen=%s\n", e.Fehler, e.Abgebrochen ? "True" : "False");
+}
+
+int main(int argc, char **argv)
+{
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    if (argc < 3) { fprintf(stderr, "Aufruf: test_sicherheit s2|s3|s5|u17 <hier> [schutz]\n"); return 2; }
+    const char *art = argv[1]; bool schutz = argc >= 4 && !strcmp(argv[3], "schutz");
+    A0 = arena_neu(); W = VERB(A0, argv[2], "/w");
+    printf("== %s %s\n", art, schutz ? "mit Selbstschutz" : "ohne Selbstschutz");
+    if (!strcmp(art, "s2")) {                 /* PS5 Cleanup unter anderem Namen / an anderem Ort */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        /* NEU 1.4 (#312, da_Chris86 28.11.2026): Kopien von PS5 Cleanup werden nicht mehr gesucht und nicht geschützt - die .elf läuft im
+         * Arbeitsspeicher; eine Kopie ist eine Datei wie jede andere */
+        pruefe(!geschuetzt("/user/data/pldmgr/local/ps5c/ps5c.elf"), "seit #312: umbenannte Kopie im Payload-Manager-Ordner nicht geschützt");
+        pruefe(!geschuetzt("/mnt/ext1/meinordner/ohne_endung"), "seit #312: Kopie ohne Dateiendung auf der M.2 nicht geschützt");
+        pruefe(!geschuetzt("/user/data/payloads/fremd.elf"), "fremde ELF ohne Kennung nicht geschützt");
+        pruefe(!geschuetzt("/user/data/notiz.txt"), "Textdatei, die die Kennung nur erwähnt, nicht geschützt");
+        pruefe(K->SCHUTZ.kopien == 0 && K->SCHUTZ.pfade.n >= 1, a_fmt(A0, "seit #312: keine Suche nach Kopien (%d), nur die eigenen festen Orte geschützt (%d)", K->SCHUTZ.kopien, K->SCHUTZ.pfade.n));
+        pruefe(angeboten_frei("/user/data/pldmgr/local/ps5c/ps5c.elf") && angeboten_frei("/mnt/ext1/meinordner/ohne_endung"), "seit #312: die Kopien stehen in wählbaren Einträgen");
+        pruefe(angeboten("/user/data/payloads/fremd.elf"), "Ordner mit fremder ELF wird wie bisher angeboten");
+        komplett();
+        pruefe(!da(w("/user/data/pldmgr/local/ps5c/ps5c.elf")) && !da(w("/mnt/ext1/meinordner/ohne_endung")), "seit #312: vollständige Bereinigung inkl. M.2 löscht die Kopien mit");
+        pruefe(da(w("/user/data/PS5Cleanup")), "die eigenen Daten /user/data/PS5Cleanup bleiben bis zum Schluss");
+        pruefe(!da(w("/user/data/payloads/fremd.elf")), "fremde ELF wurde wie bisher gelöscht");
+    }
+    else if (!strcmp(art, "s3")) {           /* Lesefehler: nie raten */
+        neu(schutz);
+        if (getenv("FAILLIST")) {
+            printf("SUCHE %s\n", such_fehler ? such_text : "lief durch");
+            pruefe(such_fehler && !K->FUNDE_GUELTIG, "Ordnerliste nicht lesbar: Suche bricht ab, keine Liste");
+            /* 1.0.6: der Homebrew Launcher wird nicht mehr gesucht - den Lesefehler meldet jetzt die Suche selbst (Abbruch bleibt) */
+            if (schutz) pruefe(such_text && (strstr(such_text, "Sicherheitsprüfung nicht möglich") || strstr(such_text, "nicht vollständig gelesen")), a_fmt(A0, "Grund wird genannt: %s", such_text ? such_text : "-"));
+        } else {
+            pruefe(!such_fehler, "Suche läuft");
+            bool drin = false;
+            for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) if (strstr(f->Pfade.e[j], "content_tmp/GESPERRT00")) drin = true; }
+            if (schutz) pruefe(!drin, "nicht lesbarer Aufnahme-Zwischenordner wird nicht als leer angeboten");
+            else printf("INFO ohne Selbstschutz (wie 1.0.5) angeboten: %s\n", drin ? "ja" : "nein");
+        }
+    }
+    else if (!strcmp(art, "s5")) {           /* Systembereiche: nie */
+        kern *k0 = kern_neu(NULL);
+        const char *nie[] = {
+            "/system/vsh/app/NPXS20001/eboot.bin", "/system_ex/app/NPXS40087", "/system_ex/app/NPXS40106/eboot.bin", "/preinst/x", "/update/PS5UPDATE.PUP", "/dev/ddd",
+            "/system_data/settings", "/system_data/settings/system.dat", "/system_data/priv/mms/app.db", "/system_data/priv/license", "/system_data/priv/drm",
+            "/system_data/priv/home/1a2b3c4d", "/system_data/priv/appmeta", "/system_data/priv/appmeta/NPXS40028", "/system_data/priv/updater", "/system_data/game",
+            "/user/home", "/user/home/1a2b3c4d", "/user/home/1a2b3c4d/", "/user/home/1a2b3c4d/userinfo.dat", "/user/home/1a2b3c4d/savedata", "/user/home/1a2b3c4d/webkit",
+            "/user/license", "/user/license/act.dat", "/user/license/nobackup", "/user/license/nobackup/x.rif", "/user/license/EP9000-PPSA01325_00-XXX.rif", "/user/license/ep9000.rif",
+            "/user/system", "/user/system/share", "/user/system/share/trophy", "/user/system/share/share_settings.mst", "/user/system/notification", "/user/system/webkit",
+            "/user/app", "/user/app/NPXS40140", "/user/appmeta/NPXS40028", "/user/patch/NPXS40001", "/user/addcont/NPXS40001", "/user/download/NPXS40001",
+            "/user/priv", "/user/common", "/user/sshared", "/user/devlog", "/user/lost+found", "/user/playgo", "/user/savedata", "/user/trophy", "/user/trophy2", "/user/bgft", "/user/temp",
+            "/user/data", "/user/av_contents", "/user/catalog_downloader",
+            "/mnt/ext1", "/mnt/ext1/user", "/mnt/ext1/user/app", "/mnt/ext1/system_data", "/mnt/ext1/lost+found", "/mnt/ext0/system_data/x",
+            "/mnt/usb0", "/mnt/shadowmnt/PPSA12345", "/mnt/shadowmnt/PPSA12345/eboot.bin", "/mnt/sandbox/x", "/mnt/pfs/x", "/mnt/disc/x",
+            "/user/home/1a2b3c4d/savedata_prospero/sce_sdmemory", "/mnt/ext0", "/mnt/ext0/user", "/mnt/ext0/user/app", "/mnt/ext0/lost+found",
+            "/data/homebrew", "/", "",
+            /* NEU 27.10.2026 (Codex-Prüfung 7): Sony-Apps in Unterordnern der Kachel-Infos, Schrägstrich am Ende */
+            "/user/appmeta/external/NPXS40140", "/user/appmeta/addcont/NPXS40140", "/user/appmeta/external/addcont/NPXS40140",
+            "/user/appmeta/external/", "/user/appmeta/addcont/", "/user/data/etaHEN/", "/mnt/ext1/homebrew/",
+            /* NEU 02.11.2026 (Prüfung p8, Befund 8): das Protokoll ohne Stick wird nie angeboten */
+            "/user/data/PS5-Cleanup-Protokolle", "/user/data/PS5-Cleanup-Protokolle/", "/user/data/PS5-Cleanup-Protokolle/ps5cleanup_protokoll_2026-11-02_165700.txt",
+            "/data/PS5-Cleanup-Protokolle", "/mnt/ext1/PS5-Cleanup-Protokolle", "/mnt/ext1/PS5-Cleanup-Protokolle/ps5cleanup_protokoll_2026-11-02_172300.txt",
+            /* 1.4 (25.11.2026): neuer Name PS5-Cleanup-Logs / ps5cleanup_log_ - genauso gesperrt */
+            "/user/data/PS5-Cleanup-Logs", "/user/data/PS5-Cleanup-Logs/ps5cleanup_log_2026-11-25_191554.txt", "/mnt/ext1/PS5-Cleanup-Logs", NULL };
+        int n = 0, frei = 0;
+        for (int i = 0; nie[i]; i++) { n++; if (kern_erlaubt(k0, nie[i])) { frei++; printf("FAIL erlaubt: %s\n", nie[i]); } }
+        pruefe(frei == 0, a_fmt(A0, "%d geschützte Pfade (System, Sony-Apps, Einstellungen, Konten, Aktivierung, echte Lizenzen, Wechselmedien): alle gesperrt", n));
+        const char *ja[] = { "/user/app/PPSA12345", "/user/home/1a2b3c4d/savedata_prospero/PPSA12345", "/user/license/fakeEP0000-PPSA12345.rif",
+            "/user/system/share/PPSA12345", "/system_data/priv/appmeta/PPSA12345", "/system_data/priv/error/history/1.json", "/user/data/etaHEN", "/mnt/ext1/homebrew",
+            /* 1.0.6 (da_Chris86 28.10.2026): Astro wie jedes Spiel, USB wie M.2, USB-Stick (nur einzeln angeboten) */
+            "/user/app/PPSA01325", "/user/home/1a2b3c4d/savedata_prospero/PPSA01325", "/mnt/ext0/user/app/PPSA12345", "/mnt/ext0/homebrew/x.exfat", "/mnt/usb0/websrv-ps5.elf",
+            "/user/data/PS5-Cleanup-Protokolle2", "/mnt/ext1/PS5-Cleanup-Protokolle2", "/user/data/PS5-Cleanup-Logs2", NULL };   /* 02.11.2026: nur genau die Protokoll-Ordner sind gesperrt */
+        int m = 0, gesperrt = 0;
+        for (int i = 0; ja[i]; i++) { m++; if (!kern_erlaubt(k0, ja[i])) { gesperrt++; printf("FAIL gesperrt: %s\n", ja[i]); } }
+        pruefe(gesperrt == 0, a_fmt(A0, "%d Pfade sind erlaubt (1.0.5 + 1.0.6: Astro, USB, USB-Stick)", m));
+    }
+    else if (!strcmp(art, "baum")) {         /* NEU 27.10.2026: Geschütztes UNTER einem erlaubten Ordner - Ordner bleibt ganz */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *gs = NULL, *fr = NULL;
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; f->Wahl = false;
+            for (int j = 0; j < f->Pfade.n; j++) { if (!strcmp(f->Pfade.e[j], "/mnt/ext1/test/sicherung")) gs = f; if (!strcmp(f->Pfade.e[j], "/mnt/ext1/test/frei")) fr = f; } }
+        pruefe(gs && fr && !gs->Gesperrt, "Testordner auf der M.2 angeboten");
+        if (gs && fr) {
+            gs->Wahl = true; fr->Wahl = true;
+            ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+            printf("ERG Fehler=%d\n", e.Fehler);
+            pruefe(e.Fehler >= 1, "Sicherheitsstopp gemeldet");
+            struct stat st; bool rechte = lstat(w("/mnt/ext1/test/sicherung/NPXS40140/param.json"), &st) == 0 && (st.st_mode & 0777) == 0644
+                && lstat(w("/mnt/ext1/test/sicherung"), &st) == 0 && (st.st_mode & 0777) == 0750;
+            pruefe(da(w("/mnt/ext1/test/sicherung/NPXS40140/param.json")) && da(w("/mnt/ext1/test/sicherung/eigenes.txt")), "Ordner mit Sony-App-Daten darin: komplett stehen geblieben");
+            pruefe(rechte, "auch keine Rechte geändert (kein CHMOD)");
+            pruefe(!da(w("/mnt/ext1/test/frei")), "anderer Ordner normal gelöscht");
+        }
+    }
+    else if (!strcmp(art, "npxsdata")) {     /* NEU 1.4 (Rückmeldung #276): NPXS-Kopie im Ordner eines Programms unter /data */
+        /* Codex-Prüfung 561 (1): der Vergleich je Eintrag der Einhängeliste (auf der PS5 über getmntinfo) */
+        pruefe(zugriff_einbindung_trifft("/user/data/orion/system-apps", "/mnt/x", "/user/data/orion/system-apps/NPXS40001") == 1, "Einbindung: Elternordner als Quelle eingebunden -> betroffen");
+        pruefe(zugriff_einbindung_trifft("/data/orion/system-apps/NPXS40001", "/system_ex/app/NPXS40001", "/user/data/orion") == 1, "Einbindung: Quelle als /data/... -> betroffen");
+        pruefe(zugriff_einbindung_trifft("/dev/x", "/user/data/orion/mnt", "/user/data/orion/") == 1, "Einbindung: Einhängepunkt darin -> betroffen");
+        pruefe(zugriff_einbindung_trifft("/user/data/orion2", "/mnt/y", "/user/data/orion") == 0, "Einbindung: orion2 ist nicht orion");
+        pruefe(zugriff_einbindung_trifft("/user/data", "/mnt/sandbox/APPX00000_000/data", "/user/data/orion") == 0 && zugriff_einbindung_trifft("/data", "/mnt/sandbox/APPX00000_000/data", "/user/data/orion") == 0, "Einbindung: /data als Ganzes (Sandbox) zählt nicht");
+        pruefe(zugriff_einbindung_trifft("/dev/lvd0", "/mnt/shadowmnt/PPSA00001", "/user/data/orion") == 0, "Einbindung: fremde Einbindung -> nicht betroffen");
+        zugriff_quelle_eingebunden = t_quelle_npxs;
+        neu(true);
+        K->melde = melde_sammeln;   /* NEU 1.4: Hinweise prüfen */
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *o1 = NULL, *o2 = NULL, *o3 = NULL, *m2 = NULL;
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; f->Wahl = false;
+            for (int j = 0; j < f->Pfade.n; j++) { const char *p = f->Pfade.e[j];
+                if (!strcmp(p, "/user/data/orion")) o1 = f; if (!strcmp(p, "/user/data/orion2")) o2 = f; if (!strcmp(p, "/user/data/orion3")) o3 = f; if (!strcmp(p, "/mnt/ext1/test/sicherung")) m2 = f; } }
+        pruefe(o1 && o2 && o3 && !o1->Gesperrt && !o2->Gesperrt && !o3->Gesperrt, "Programm-Ordner unter /data mit NPXS-Kopie angeboten");
+        if (o1 && o2 && o3) {
+            o1->Wahl = true; o2->Wahl = true; o3->Wahl = true;
+            /* die Art zählt nur für Anzeige und Hinweise (kern.h) - orion2/orion3 als Programm-Ordner, damit der Tool-Hinweis geprüft wird */
+            o2->Art = ART_TOOL_DATEN; o3->Art = ART_TOOL_DATEN;
+            if (m2) m2->Wahl = true;   /* Codex-Prüfung 561 (3): NPXS außerhalb von /data bleibt auch mit Einhänge-Abfrage geschützt */
+            ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+            printf("ERG Fehler=%d\n", e.Fehler);
+            pruefe(!da(w("/user/data/orion")), "NPXS-Kopie unter /data, nicht eingebunden: Ordner ganz gelöscht (#276)");
+            pruefe(da(w("/user/data/orion2/system-apps/NPXS40001/param.json")) && da(w("/user/data/orion2/eigenes.txt")), "NPXS-Kopie unter /data, eingebunden: Ordner bleibt ganz");
+            pruefe(da(w("/user/data/orion3/system-apps/NPXS40002/param.json")) && da(w("/user/data/orion3/eigenes.txt")), "NPXS-Kopie unter /data, Einbindung nicht feststellbar: Ordner bleibt ganz");
+            pruefe(e.Fehler >= 2, "Sicherheitsstopp für die beiden übrigen gemeldet");
+            /* NEU 1.4 (#276): Programm-Ordner (Programmdatei darin) mit Sicherheitsstopp - kein falscher Hinweis "Läuft dieses Tool gerade?" */
+            pruefe(gemeldet("SICHERHEITSSTOPP") || gemeldet("SAFETY STOP"), "Sicherheitsstopp steht im Protokoll");
+            pruefe(!gemeldet("Läuft dieses Tool gerade?") && !gemeldet("Is this tool running right now?"), "kein falscher Hinweis \"Läuft dieses Tool gerade?\" bei einem Sicherheitsstopp");
+            pruefe(m2 && da(w("/mnt/ext1/test/sicherung/NPXS40140/param.json")) && da(w("/mnt/ext1/test/sicherung/eigenes.txt")), "NPXS auf der M.2 (nicht /data): bleibt ganz, auch mit Einhänge-Abfrage");
+        }
+        /* Codex-Prüfung 562 (2): vollständige Bereinigung mit aktiver Einhänge-Abfrage - Sonys NPXS-Orte, die M.2-Kopie und die eingebundene
+         * Kopie bleiben, ohne Rechteänderung */
+        neu(true);
+        kern_waehle_komplett(K, true, true);   /* Codex-Prüfung 563: mit M.2 und USB */
+        ergebnis e2 = kern_fuehre_loeschung(K, nein, NULL);
+        printf("ERG komplett Fehler=%d\n", e2.Fehler);
+        struct stat st;
+        pruefe(da(w("/user/download/NPXS40140/download0.dat")) && da(w("/user/appmeta/external/NPXS40140/param.json")) && da(w("/system_data/priv/appmeta/NPXS40001")),
+               "vollständige Bereinigung mit Einhänge-Abfrage: Sonys NPXS-Orte bleiben");
+        pruefe(da(w("/mnt/ext1/test/sicherung/NPXS40140/param.json")) && lstat(w("/mnt/ext1/test/sicherung"), &st) == 0 && (st.st_mode & 0777) == 0750
+               && lstat(w("/mnt/ext1/test/sicherung/NPXS40140/param.json"), &st) == 0 && (st.st_mode & 0777) == 0644, "vollständige Bereinigung: NPXS auf der M.2 bleibt, keine Rechte geändert");
+        pruefe(da(w("/user/data/orion2/system-apps/NPXS40001/param.json")) && lstat(w("/user/data/orion2"), &st) == 0 && (st.st_mode & 0777) == 0750
+               && lstat(w("/user/data/orion2/system-apps/NPXS40001/param.json"), &st) == 0 && (st.st_mode & 0777) == 0644, "vollständige Bereinigung: eingebundene NPXS-Kopie bleibt, keine Rechte geändert");
+    }
+    else if (!strcmp(art, "unlesbar")) {     /* NEU 1.4 (#312, #211, #320): nicht lesbarer Unterordner im Ordner eines Programms */
+        neu(true);
+        K->melde = melde_sammeln;
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *b = NULL, *c = NULL;
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; f->Wahl = false;
+            for (int j = 0; j < f->Pfade.n; j++) { const char *p = f->Pfade.e[j];
+                if (!strcmp(p, "/user/data/BrowserX")) b = f; if (!strcmp(p, "/user/av_contents/content_tmp/PPSA12999")) c = f; } }
+        pruefe(b && !b->Gesperrt, "#312: Programm-Ordner unter /data mit nicht lesbarem Unterordner (wie BrowserPS5 \"web\") wird angeboten");
+        pruefe(!geschuetzt("/user/data/BrowserX/web/geheim") && K->SCHUTZ.pfade.n >= 1, "#312: der nicht lesbare Unterordner ist nicht geschützt");
+        if (b) b->Wahl = true;
+        if (c) c->Wahl = true;
+        ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+        printf("ERG Fehler=%d Teilweise=%d (BrowserX %s, content_tmp %s)\n", e.Fehler, e.Teilweise, da(w("/user/data/BrowserX/index.html")) ? "steht" : "weg", c ? "gewählt" : "nicht angeboten");
+        pruefe(!gemeldet("/user/data/BrowserX enthält Geschütztes"), "#312: kein Sicherheitsstopp \"enthält Geschütztes\" wegen des nicht lesbaren Unterordners - die Löschschicht entscheidet");
+        /* G1 / Gegenprobe: außerhalb der Homebrew-Daten (hier Sonys Aufnahme-Zwischenordner) gilt ein nicht lesbarer Ordner weiter als geschützt */
+        pruefe(da(w("/user/av_contents/content_tmp/PPSA12999/privat")) && (!c || gemeldet("PPSA12999 enthält Geschütztes")),
+               "Gegenprobe außerhalb der Homebrew-Daten: nicht lesbarer Ordner bleibt, mit Sicherheitsstopp (falls angeboten)");
+    }
+    else if (!strcmp(art, "appusb")) {       /* NEU 1.4 (#312): die App an einem anderen Ort, den ihre Kachel nennt (mount.lnk) */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        pruefe(geschuetzt("/mnt/usb0/homebrew/PSCL00001"), "#312: App laut Kachel auf dem USB-Laufwerk (mit Markierung) ist geschützt");
+        pruefe(!kern_selbst_eigen(K, "/mnt/usb0/homebrew/PSCL00001"), "Codex-Prüfung 565 (2): ... aber nie Teil der Selbstentfernung");
+        pruefe(!geschuetzt("/mnt/usb0/homebrew/FREMD00001") && !geschuetzt("/user/data/homebrew/PSCL00001"), "ohne Markierung nichts geschützt (fremde App, leerer fester Ort)");
+        int f1 = kern_selbst_entfernen(K, true, true);
+        pruefe(f1 == 0 && da(w("/mnt/usb0/homebrew/PSCL00001/eboot.bin")), "Selbstentfernung mit M.2 und USB: die App auf dem USB-Laufwerk bleibt");
+    }
+    else if (!strcmp(art, "appintern")) {    /* NEU 1.4 (PS5-Test da_Chris86 29.11.2026): Apps unter /data/homebrew, Kachel über mount.lnk */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *ka = NULL, *sd = NULL, *hb = NULL, *sp = NULL;
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) {
+            if (!strcmp(f->Pfade.e[j], "/user/app/PSCL00001")) ka = f;
+            if (!strcmp(f->Pfade.e[j], "/user/data/homebrew/PSCL00001")) sd = f;
+            if (!strcmp(f->Pfade.e[j], "/user/app/HBAP00003")) hb = f;
+            if (!strcmp(f->Pfade.e[j], "/user/app/SPIL00002")) sp = f; } }
+        printf("INFO   Kachel %s Kat %d, Spieldatei %s Kat %d\n", ka ? "da" : "fehlt", ka ? ka->Kat : -1, sd ? "da" : "fehlt", sd ? sd->Kat : -1);
+        pruefe(ka && ka->Gesperrt && ka->Kat == 6, "1.4: eigene Kachel (mount.lnk -> /data/homebrew, laut param.json eine App) steht unter Apps und bleibt gesperrt");
+        pruefe(!sd || (sd->Gesperrt && sd->Kat == 6), "1.4: ... ihre Spieldatei-Zeile ebenso");
+        pruefe(hb && !hb->Gesperrt && hb->Kat == 6, "1.4: fremde App unter /data/homebrew über mount.lnk steht unter Apps");
+        pruefe(sp && sp->Kat == 1, "1.4: Gegenprobe: laut param.json ein Spiel - bleibt unter Spiele");
+    }
+    else if (!strcmp(art, "c27")) {          /* NEU 1.0.6 (Codex-Prüfung 27) */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft trotz nicht lesbarem Ordner auf einem USB-Stick");
+        eintrag *pl = NULL, *s0 = NULL, *el = NULL;
+        const char *ZT = "/mnt/usb1/sehrtief"; for (int i = 0; i < 63; i++) ZT = a_fmt(A0, "%s/x", ZT);   /* NEU 1.0.10: die 64. Ebene */
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) {
+            if (!strcmp(f->Pfade.e[j], "/mnt/ext1/payloads/liste.txt")) pl = f;
+            if (!strcmp(f->Pfade.e[j], "/mnt/usb0/notiz.txt")) s0 = f;
+            if (!strcmp(f->Pfade.e[j], "/mnt/usb0/ps5c.elf")) el = f; } }
+        pruefe(pl && pl->Kat == 6 && pl->Ort == ORT_M2, "Homebrew-Ordner auf der M.2 (payloads): Bereich 6, Ort M.2");
+        pruefe(s0 && !s0->Gesperrt && s0->NurEinzeln && s0->Ort == ORT_STICK, "lesbarer USB-Stick: Eintrag nur einzeln wählbar");
+        /* 1.0.6 Fix (da_Chris86 30.10.2026, Playden): ein nicht lesbarer (privater) Ordner sperrt nicht mehr den ganzen Stick -
+         * er wird still übersprungen und bleibt geschützt (auch der Stick nie als Ganzes), der Rest ist einzeln wählbar */
+        /* NEU 1.4 (#312): ein nicht lesbarer Ordner wird nicht mehr geschützt (die Löschschicht entscheidet beim Löschen) */
+        pruefe(angeboten_frei("/mnt/usb1/datei.txt") && !geschuetzt("/mnt/usb1/kaputt") && !genau_angeboten("/mnt/usb1"),
+               "USB-Stick mit privatem Ordner: übrige Dateien wählbar, privater Ordner nicht geschützt (#312), Stick nie als Ganzes");
+        pruefe(K->SCHUTZ.unlesbar.n == 0 && K->SCHUTZ.zu_tief.n == 0, "seit #312: keine Liste nicht lesbarer Ordner mehr (die Suche gibt es nicht mehr)");
+        /* NEU 1.0.10 (PS5-Test 11.11.2026, Playden/ProsperoEden): was die Suche nach Kopien nicht prüft (zu tief), wird nicht mehr gesperrt */
+        pruefe(!h_hat(&K->SCHUTZ.zu_tief, "/mnt/usb1/tief/a/b/c/d/e/f/g") && !geschuetzt("/mnt/usb1/tief/a/b/c/d/e/f/g") && angeboten_frei("/mnt/usb1/tief/a/b/c/d/e/f/g/h/t.txt"),
+               "8 Ebenen tief (wie Playdens Windows-Ordner): nicht gesperrt, die Datei darin wählbar");
+        pruefe(K->SCHUTZ.zu_tief.n == 0 && !geschuetzt(ZT) && angeboten_frei(ZT) && angeboten_frei(a_fmt(A0, "%s/x/x/t.txt", ZT)),
+               a_fmt(A0, "66 Ebenen tief (über der Suchtiefe 64): nicht gesperrt, nicht als zu tief vermerkt, wählbar (%d zu tief)", K->SCHUTZ.zu_tief.n));
+        pruefe(K->SCHUTZ.diag.n == 0, a_fmt(A0, "seit #312: Protokoll-Liste (diag) leer (%d)", K->SCHUTZ.diag.n));
+        {   /* Codex-Prüfung 71: zweite Suche, der private Ordner ist inzwischen lesbar - die Protokoll-Liste zeigt ihn nicht mehr */
+            chmod(w("/mnt/usb1/kaputt"), 0755);
+            kern_selbstschutz_ermitteln(K);
+            pruefe(!h_hat(&K->SCHUTZ.diag, "/mnt/usb1/kaputt") && K->SCHUTZ.zu_tief.n == 0 && K->SCHUTZ.diag.n == 0,   /* Codex-Prüfung 72: sonst wäre nicht zurückgesetzt */
+                   a_fmt(A0, "zweite Suche: Protokoll-Liste neu (%d Ordner, davon %d zu tief), alter Fund nicht mehr drin", K->SCHUTZ.diag.n, K->SCHUTZ.zu_tief.n));
+            chmod(w("/mnt/usb1/kaputt"), 0);
+        }
+        pruefe(el && !el->Gesperrt, "seit #312: Kopie von PS5 Cleanup auf dem USB-Stick ist wählbar wie jede Datei");
+        if (el) printf("  Text: %s\n", el->Text);
+        pruefe(!angeboten("/user/appmeta/push_resource") && !angeboten("/system_data/priv/appmeta/push_resource") && !angeboten("/user/download/push_resource"),
+               "Sony-Ordner ohne Spielnummer (push_resource) wird nicht angeboten (Nutzer-Protokoll 28.10.2026)");
+        pruefe(!angeboten("/user/app/backup") && !angeboten("/user/patch/backup") && !angeboten("/user/license/fakeBackup.rif"),
+               "Ordner ohne Spielnummer in app/patch und Lizenz-Ordner werden nicht angeboten (Codex-Prüfung 31)");
+        pruefe(!kern_erlaubt(K, "/user/appmeta/push_resource") && !kern_erlaubt(K, "/user/app/backup") && kern_erlaubt(K, "/user/appmeta/addcont/PPSA12345/x"),
+               "Schutzliste: unter app/appmeta nur Spielnummern erlaubt");
+        {   /* NEU 1.0.6 (PS5-Test 28.10.2026): ISO mit Spielnummer = Spiel (Bereich 1), ohne Spielnummer = Rest (Bereich 5) */
+            eintrag *iso1 = NULL, *iso2 = NULL;
+            for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) {
+                if (!strcmp(f->Pfade.e[j], "/mnt/ext1/isos/DuckTales [BLES01969].iso")) iso1 = f;
+                if (!strcmp(f->Pfade.e[j], "/mnt/ext1/isos/linux.iso")) iso2 = f; } }
+            pruefe(iso1 && iso1->Kat == 1 && strstr(iso1->Text, "ISO") && iso2 && iso2->Kat == 5, "ISO mit Spielnummer in Bereich 1, Linux-ISO in Bereich 5");
+        }
+        pruefe(angeboten_frei("/mnt/usb0/user/k.elf"), "seit #312: Kopie von PS5 Cleanup im Ordner user eines USB-Sticks wählbar");
+    }
+    else if (!strcmp(art, "selbst")) {       /* NEU 1.0.6 (da_Chris86 28.10.2026): PS5 Cleanup entfernt sich am Ende selbst */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *ka = NULL; for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; for (int j = 0; j < f->Pfade.n; j++) if (!strcmp(f->Pfade.e[j], "/user/app/PSCL00001")) ka = f; }
+        pruefe(!ka || ka->Gesperrt, "eigene Kachel PSCL00001 wird während des Laufs nicht zum Löschen angeboten");
+        pruefe(kern_selbst_da(K, false, false), "eigene Dateien auf der internen SSD gefunden");
+        int f1 = kern_selbst_entfernen(K, false, false);
+        /* NEU 1.4 (#312): Kopien sind keine eigenen Orte mehr - sie gehen nur mit, wenn sie gewählt sind */
+        pruefe(f1 == 0 && da(w("/user/data/pldmgr/local/ps5c/ps5c.elf")) && !da(w("/user/app/PSCL00001")), "intern: eigene Kachel entfernt, die Kopie (nicht gewählt) bleibt");
+        pruefe(da(w("/mnt/ext1/meinordner/ohne_endung")), "M.2: die Kopie (nicht gewählt) bleibt");
+        pruefe(da(w("/user/data/homebrew")) && da(w("/user/app")), "nur Eigenes entfernt (Elternordner bleiben)");
+        int f2 = kern_selbst_entfernen(K, true, false);
+        pruefe(f2 == 0 && da(w("/mnt/ext1/meinordner/ohne_endung")), "M.2 mit geleert: die Selbstentfernung fasst die Kopie nicht an (seit #312)");
+    }
+    else if (!strcmp(art, "testordner")) {   /* NEU 1.0.8 (Codex-Prüfung 74): Ordner der Test-Fassung - nie angeboten, nie gelöscht, auch nicht von der Selbstentfernung */
+        datei_optionen o = { .wurzel = W, .sortiert = true, .ordnergroesse_null = true, .test_einspielungen = true, .test_hier = "." };
+        K = kern_neu(zugriff_datei(&o)); K->melde = melde_log;
+        sl_add(A0, &K->TEST_ORDNER, "/user/data/PS5-Cleanup-Test"); sl_add(A0, &K->TEST_ORDNER, "/mnt/usb0/PS5-Cleanup-Test"); sl_add(A0, &K->TEST_ORDNER, "/mnt/usb1/PS5-Cleanup-Test");
+        such_fehler = 0;
+        VERSUCHE { kern_selbstschutz_eigener_pfad(K, "/user/data/homebrew/PS5Cleanup"); kern_selbstschutz_ermitteln(K); kern_suche_funde(K); }
+        FANGE { such_fehler = 1; such_text = a_kopie(A0, ausn_text); } ENDE_VERSUCHE;
+        pruefe(!such_fehler, "Suche läuft");
+        pruefe(!angeboten("/user/data/PS5-Cleanup-Test") && !angeboten("/mnt/usb0/PS5-Cleanup-Test"), "Ordner der Test-Fassung nicht angeboten (intern und USB-Laufwerk)");
+        pruefe(!kern_erlaubt(K, "/user/data/PS5-Cleanup-Test") && !kern_erlaubt(K, "/user/data/PS5-Cleanup-Test/bild_0001.png") && !kern_erlaubt(K, "/mnt/usb0"),
+               "nie löschbar: der Ordner, alles darin und ein Ordner darüber");
+        pruefe(kern_erlaubt(K, "/user/data/irgendwas") && kern_erlaubt(K, "/user/data/PS5-Cleanup-Testx"), "andere Ordner wie bisher (auch mit ähnlichem Namen)");
+        /* Codex-Prüfung 75: auf dem USB-Laufwerk (exFAT) ist groß/klein egal - "ps5-cleanup-test" ist derselbe Ordner */
+        pruefe(!angeboten("/mnt/usb1/ps5-cleanup-test") && !kern_erlaubt(K, "/mnt/usb1/ps5-cleanup-test/bild_0002.png") && !kern_erlaubt(K, "/mnt/usb1/PS5-CLEANUP-TEST"),
+               "auch in anderer Schreibweise (ps5-cleanup-test) nicht angeboten und nie löschbar");
+        komplett();
+        pruefe(da(w("/user/data/PS5-Cleanup-Test/mitschnitt.txt")) && da(w("/user/data/PS5-Cleanup-Test/ps5c.elf")) && da(w("/mnt/usb0/PS5-Cleanup-Test/bild_0001.png"))
+               && da(w("/mnt/usb1/ps5-cleanup-test/bild_0002.png")),
+               "vollständige Bereinigung: alles darin steht noch");
+        int f1 = kern_selbst_entfernen(K, true, true);
+        pruefe(da(w("/user/data/PS5-Cleanup-Test/ps5c.elf")) && !da(w("/user/data/pldmgr/local/ps5c/ps5c.elf")),
+               a_fmt(A0, "Selbstentfernung: die Kopie im Test-Ordner bleibt, die andere eigene Kopie ist weg (%d Fehler gemeldet)", f1));
+    }
+    else if (!strcmp(art, "teilweise")) {    /* NEU 1.0.8 (Arbeitsplan 3.5): Freigeräumt bei teilweise gelöschtem Ordner, Hinweis "Tool läuft gerade" */
+        neu(true);
+        pruefe(!such_fehler, "Suche läuft");
+        eintrag *z = NULL, *n = NULL;
+        for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; if (f->PfadeBasis.n == 1 && !strcmp(f->PfadeBasis.e[0], "/user/data/zftpd")) z = f; if (f->PfadeBasis.n == 1 && !strcmp(f->PfadeBasis.e[0], "/user/data/nanodns")) n = f; }
+        pruefe(z && n && z->Kat == 6 && n->Kat == 6, "Daten-Ordner der Tools zftpd und nanoDNS gefunden (Apps)");
+        if (z && n) {
+            for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; f->Wahl = f == z || f == n; }
+            kern_ermittle_groessen(K);                /* wie der Ablauf vor dem Löschen (groesse_ermitteln) */
+            K->melde = melde_sammeln; K->warte = warte_und_anlegen; WIEDER = w("/user/data/nanodns"); hook_n = 0; K->nach_anhalten = hook_test;
+            ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+            printf("ERG Fehler=%d Frei=%lld Byte (zftpd vorher %lld, nanodns %lld)\n", e.Fehler, e.Frei.Bytes, z->Bytes, n->Bytes);
+            pruefe(e.Fehler == 1 && da(w("/user/data/zftpd/fest/x.bin")) && !da(w("/user/data/zftpd/a.bin")), "zftpd nur teilweise gelöscht (eine Datei ließ sich nicht löschen)");
+            pruefe(e.Frei.Bytes == 1000 + n->Bytes, a_fmt(A0, "Freigeräumt zählt das wirklich Gelöschte mit (%lld = 1000 von zftpd + %lld von nanoDNS)", e.Frei.Bytes, n->Bytes));
+            /* NEU 1.0.10 (da_Chris86 14.11.2026 11:00): mit nach_anhalten wird ShadowMount auch dann angehalten, wenn nichts von ShadowMount gewählt ist */
+            pruefe(hook_n == 1 && !gemeldet("Halte ShadowMount an"), a_fmt(A0, "vor jedem Löschen einmal Programme schließen (%d-mal); ShadowMount bleibt, wenn nichts von ihm gewählt ist", hook_n));
+            pruefe(e.SmText && strstr(e.SmText, "neu laden"), "Hinweis am Ende: beendete Programme neu laden");
+            K->nach_anhalten = NULL;
+            pruefe(gemeldet("    davon gelöscht: "), "Protokoll: wie viel vom teilweise gelöschten Ordner weg ist");
+            pruefe(gemeldet("Läuft dieses Tool gerade?"), "Protokoll: Hinweis, dass das Tool laufen könnte");
+            pruefe(gemeldet(" ist gleich wieder da – das Tool läuft vermutlich gerade"), "Protokoll: gelöschter Tool-Ordner gleich wieder da - Hinweis");
+            /* NEU 1.1 (Bestandsaufnahme 14.11.2026): bisher nur ein Hinweis - ohne den zftpd-Fehler stand oben "alles Ausgewählte ist gelöscht" */
+            pruefe(e.Teilweise == 1 && gemeldet("  TEILWEISE   "), a_fmt(A0, "gelöschter Tool-Ordner gleich wieder da: zählt als TEILWEISE (%d)", e.Teilweise));
+        }
+    }
+    else if (!strcmp(art, "u17")) {          /* Spiel auf der USB-Erweiterung gilt als installiert */
+        neu(schutz);
+        pruefe(!such_fehler, "Suche läuft");
+        const char *teile[] = { "/user/appmeta/PPSA88888", "/system_data/priv/appmeta/PPSA88888", "/user/system/share/PPSA88888", "/user/license/fakeEP0000-PPSA88888.rif", NULL };
+        int an = 0; for (int i = 0; teile[i]; i++) if (angeboten(teile[i])) { an++; printf("INFO angeboten: %s\n", teile[i]); }
+        /* 1.0.6 (da_Chris86 28.10.2026): USB wie M.2 - das Spiel steht in Bereich 1 mit Ort USB, Kachel-Infos/Share/Lizenz gehen mit ihm */
+        eintrag *g = NULL; for (int i = 0; i < K->Funde.n; i++) { eintrag *f = K->Funde.e[i]; if (f->Ort == ORT_USB && ist_teil(f, "Spiel")) g = f; }
+        printf("INFO %s\n", g ? g->Text : "-");
+        pruefe(g && g->Kat == 1 && !strncmp(g->Text, "Erweiterter Speicher – ", strlen("Erweiterter Speicher – ")) && angeboten("/mnt/ext0/user/app/PPSA88888"), "USB-Spiel steht in Bereich 1, Ort USB vorne (1.0.6)");
+        pruefe(an == 4, a_fmt(A0, "Kachel, Infos, Share-Einstellung und Lizenz gehören zum USB-Spiel (%d von 4)", an));
+        if (schutz) {
+            kern_waehle_komplett(K, true, false);
+            ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
+            printf("ERG Fehler=%d\n", e.Fehler);
+            bool alle = da(w("/mnt/ext0/user/app/PPSA88888")); for (int i = 0; teile[i]; i++) if (!da(w(teile[i]))) alle = false;
+            pruefe(alle, "vollständige Bereinigung \"USB behalten\": alles vom USB-Spiel steht noch");
+            neu(schutz);
+            komplett();
+            bool weg = !da(w("/mnt/ext0/user/app/PPSA88888")); for (int i = 0; teile[i]; i++) if (da(w(teile[i]))) weg = false;
+            pruefe(weg, "vollständige Bereinigung \"USB auch leeren\": das USB-Spiel samt Kachel-Infos, Share und Lizenz ist weg");
+        }
+    }
+    printf("FEHLERZAHL %d\n", fehler);
+    return fehler ? 1 : 0;
+}

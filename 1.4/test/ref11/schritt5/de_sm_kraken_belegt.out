@@ -1,0 +1,14 @@
+LOG: Halte ShadowMount an (sonst legt es die Kacheln sofort wieder an) ...
+LOG:   ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.
+LOG: 
+LOG:  Darum bleibt diesmal nur unverändert, was gerade eingebunden ist (dazu Spiel-Abbilder und M.2/USB) – alles andere wird gelöscht.
+LOG:  Empfehlung: die PS5 neu starten, nur den FTP-Server laden (kein Programm, das Spiele einbindet), dann nochmal löschen.
+LOG: 
+LOG: Lösche ... (große Spiele können etwas dauern)
+LOG:   unverändert   Tool-Kachel: Mein Tool (TOOL00001)   (könnte gerade eingebunden sein – nichts gelöscht)
+OK   Fall kraken_belegt: ShadowMount sicher aus erkannt
+OK   Fall kraken_belegt: als unverändert gezählt, nicht abgebrochen
+ERG Fall=kraken_belegt gefragt=False weg=False abgebrochen=False Grund=ShadowMount läuft nicht – die Spiele hat ein anderes Programm eingebunden.
+OK   Fall kraken_belegt: Rückfrage kommt nicht
+OK   Fall kraken_belegt: nichts gelöscht
+FEHLERZAHL 0

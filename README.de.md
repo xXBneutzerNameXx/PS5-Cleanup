@@ -8,21 +8,19 @@
 
 [![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2013.60-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ PS5 Cleanup 1.3 herunterladen](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ PS5 Cleanup 1.4 herunterladen](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>Eine Datei reicht: <code>ps5cleanup_v1.3.elf</code>.</sub>
+<sub>Eine Datei reicht: <code>ps5cleanup_v1.4.elf</code>. Freiwillig dazu die App mit eigener Kachel: <code>PS5Cleanup_App_1.4.zip</code>.</sub>
 
 <sub>Läuft auf PS5, PS5 Slim und PS5 Pro mit Firmware 4.03 bis 13.60 – Details unter <a href="#kompatibilität">Kompatibilität</a>.</sub>
 
 </div>
 
-> 🧪 **Neu zum Testen: [PS5 Cleanup 1.4 (Pre-Release)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)** – mit eigener App-Kachel, schnellerem Nachschauen und vielen Fixes. Bitte zuerst im Testmodus nachschauen und eine Rückmeldung schicken.
-
 <div align="center">
 
 [Auf einen Blick](#auf-einen-blick) · [So geht's](#so-gehts) · [Rückmeldung](#rückmeldungen) · [Community](#community)
 
-<img src="bilder/1.1/ergebnis.jpg" width="100%" alt="PS5 Cleanup nach dem Nachschauen: was auf der PS5 liegt">
+<img src="bilder/1.4/ergebnis.jpg" width="100%" alt="PS5 Cleanup nach dem Nachschauen: was auf der PS5 liegt">
 
 <sub><b>Nach dem Nachschauen:</b> was auf deiner PS5 liegt, nach Bereichen – Spiele, Apps, Spielstände, Trophäen, Bilder &amp; Videos. Nichts wurde verändert.</sub>
 
@@ -78,8 +76,8 @@ Beim Start ist der **Testmodus** an: Du kannst alles anschauen, gelöscht wird n
 - **Bedienung im Browser** am Handy oder PC, im Heimnetz, ohne Anmeldung – dieselbe App, dieselben Bestätigungen
 - **Übersicht auf einen Blick:** Modell, Firmware, eingerichtete Jailbreak-Einstiege, Laufwerks-Kopplung und freier Speicher
 - **Größe jedes Eintrags direkt in der Liste** (wird im Hintergrund gezählt)
-- **Ab 1.4 (Pre-Release): freiwillig als App** mit eigener Kachel unter Medien (mit ShadowMount+) – Kachel antippen genügt: die App bringt die ELF mit und startet sie selbst, es gibt immer nur eine Kachel
-- **Ab 1.4 (Pre-Release): Deinstallieren** in der App (Optionen) entfernt PS5 Cleanup samt Kachel, App und Protokollen auf der Konsole – Protokolle auf dem USB-Laufwerk bleiben
+- **Freiwillig als App** mit eigener Kachel unter Medien (mit ShadowMount+) – Kachel antippen genügt: die App bringt die ELF mit und startet sie selbst, es gibt immer nur eine Kachel
+- **Deinstallieren** in der App (Optionen) entfernt PS5 Cleanup samt Kachel, App und Protokollen auf der Konsole – Protokolle auf dem USB-Laufwerk bleiben
 - **Protokoll** jederzeit in den Optionen („Protokoll speichern“); beim Löschen zusätzlich von selbst als Datei auf dem USB-Laufwerk, sonst auf der internen Platte oder der M.2
 - **Deutsch und Englisch** – richtet sich nach der Systemsprache der PS5, Quadrat auf der Startseite schaltet um
 - **Im Payload Manager als eigene Quelle:** Settings → Manage Sources → Add Source, dann `https://raw.githubusercontent.com/xXBneutzerNameXx/PS5-Cleanup/main/payloads.json` – neue Versionen kommen dort von selbst an (Idee und Vorlage: Strongt1me)
@@ -117,8 +115,8 @@ Beim Start ist der **Testmodus** an: Du kannst alles anschauen, gelöscht wird n
 ## So geht's
 
 1. **Starten – zwei Wege:**
-   - **ELF:** Jailbreak laden, `ps5cleanup_v1.3.elf` von der [Download-Seite](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) über den Payload-Lader oder den Payload Manager starten.
-   - **App (ab 1.4, [Pre-Release](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4), freiwillig):** den Ordner `PSCL00001` aus `PS5Cleanup_App_1.4.zip` nach `/data/homebrew/` auf die PS5 kopieren. ShadowMount+ trägt die Kachel unter Medien ein – danach genügt es, die Kachel anzutippen.
+   - **ELF:** Jailbreak laden, `ps5cleanup_v1.4.elf` von der [Download-Seite](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) über den Payload-Lader oder den Payload Manager starten.
+   - **App (neu, freiwillig):** den Ordner `PSCL00001` aus `PS5Cleanup_App_1.4.zip` nach `/data/homebrew/` auf die PS5 kopieren. ShadowMount+ trägt die Kachel unter Medien ein – danach genügt es, die Kachel anzutippen.
 
    Das Protokoll kommt auf ein eingestecktes USB-Laufwerk, sonst auf die PS5 (Ordner `/data/PS5-Cleanup-Logs`). Wer lieber am Handy oder PC bedient, öffnet dort im Browser die Adresse unten auf der Startseite.
 2. **Nachschauen** und anschauen, was gefunden wurde. Die App ist im **Testmodus** und löscht nichts. Stimmt die Liste, den Testmodus in den Optionen ausschalten.
@@ -136,7 +134,7 @@ PS5 Cleanup erscheint dann mit Symbol in der Liste und lässt sich direkt starte
 Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
 
 <details>
-<summary><b>✨ Neu in 1.4 (Pre-Release) – PS5 Cleanup als App, schnelleres Nachschauen, Fixes aus euren Rückmeldungen</b> (zum Aufklappen)</summary>
+<summary><b>✨ Neu in 1.4 – PS5 Cleanup als App, schnelleres Nachschauen, Fixes aus euren Rückmeldungen</b> (zum Aufklappen)</summary>
 
 <br>
 
@@ -147,22 +145,6 @@ Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
 - **Geändert:** Der Protokollordner heißt jetzt `PS5-Cleanup-Logs`.
 
 [Alle Neuerungen von 1.4](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)
-
-</details>
-
-<details>
-<summary><b>✨ Neu in 1.3 – „Alles bereinigen“ nimmt auch Reste mit, Reste beim richtigen Programm</b> (zum Aufklappen)</summary>
-
-<br>
-
-- **„Alles bereinigen“ nimmt jetzt auch Reste mit:** Ordner mit unklarem Inhalt, nur vermutete Ordner und Sicherungskopien, die Tools neben Sonys Datenbank angelegt haben. Wie immer nie angefasst werden Systemsoftware, Laufwerks-Kopplung, Benutzerkonto, Aktivierung und echte Lizenzen. Außerdem bleiben der Bereich Jailbreak und die Speicher, die du behältst.
-- **Reste beim richtigen Programm:** Was eindeutig zu einem Programm gehört, steht bei diesem Programm unter Apps, auch wenn es nicht mehr installiert ist. Datenordner gehören zu dem Programm, das sie anlegt, nicht zu einem, das sie nur liest.
-- **Reste von Spielen, die an Sony vorbei gelöscht wurden** (FTP, Dateimanager): genau diese Kennung wird aus Sonys Datenbank ausgetragen – geprüft, ganz oder gar nicht, ohne Neuaufbau.
-- **PS4-Spiele aus PS4Mount** (auch im PS5 Cooling & System Center): Einbindungen löst PS5 Cleanup selbst, alles zum Spiel geht mit dem Spiel weg. Playden und seine Spiele gehen in einem Durchgang.
-- **WK Store** steht unter Jailbreak; Kraken Mount und TITAN CORE werden erkannt; echte Namen statt „unbekannter Name“; etwa doppelt so schnelles Bild, mehr Bilder.
-- **Rückmeldung genauer:** bei „Nein, etwas hat nicht geklappt“ sagst du mit einem Tipp, was schiefging.
-
-[Alle Neuerungen von 1.3](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.3)
 
 </details>
 
@@ -236,20 +218,20 @@ Ausführlicher: über [Fehlerberichte](https://github.com/xXBneutzerNameXx/PS5-C
 
 | Ordner | Inhalt |
 |---|---|
-| `1.3/kern/` | Kern der PS5-App: Schutzliste, Suche, Löschen, Abläufe |
-| `1.3/app/` | Oberfläche am Fernseher (SDL2, DualSense), Bedienung im Browser (`fern.c`, `fern_seite.html`) und PS5-Anbindung (Sony-Deinstallation, Löschdienst, Spielstand-Liste) |
-| `1.3/start/` | `ps5cleanup.elf`: Start, eigene Kachel (PSCL00001), Hintergrundteil für Selbstentfernung und Neustart |
-| `1.3/db/` | Prüfung von Sonys Datenbanken (SQLite) |
-| `1.3/rueckmeldung/` | Handy-Seite für die Rückmeldung per QR-Code (Cloudflare Worker) |
-| `1.3/test/` | Tests am PC |
-| `1.3/fremd/` | Anleitung und Skript für die fremden Bibliotheken (PCRE2, cJSON) |
+| `1.4/kern/` | Kern der PS5-App: Schutzliste, Suche, Löschen, Abläufe |
+| `1.4/app/` | Oberfläche am Fernseher (SDL2, DualSense), Bedienung im Browser (`fern.c`, `fern_seite.html`) und PS5-Anbindung (Sony-Deinstallation, Löschdienst, Spielstand-Liste); `app/ps5app/` baut die freiwillige App (PSCL00001) |
+| `1.4/start/` | `ps5cleanup.elf`: Start, eigene Kachel (PSCL00001), Hintergrundteil für Selbstentfernung und Neustart |
+| `1.4/db/` | Prüfung von Sonys Datenbanken (SQLite) |
+| `1.4/rueckmeldung/` | Handy-Seite für die Rückmeldung per QR-Code (Cloudflare Worker) |
+| `1.4/test/` | Tests am PC |
+| `1.4/fremd/` | Anleitung und Skript für die fremden Bibliotheken (PCRE2, cJSON) |
 | `Quellcode/` | die frühere Windows-Fassung 1.0.6 (C#) – nicht mehr weiterentwickelt, die Tests am PC nutzen sie als Vergleich |
 
 </details>
 
 ## Lizenz
 
-Die PS5-App (`1.3/`, `ps5cleanup_v1.3.elf`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
+Die PS5-App (`1.4/`, `ps5cleanup_v1.4.elf`, `PS5Cleanup_App_1.4.zip`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 ## Danke an
 

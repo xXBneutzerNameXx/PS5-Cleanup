@@ -1,0 +1,13 @@
+LOG: Stopping ShadowMount (otherwise it recreates the tiles right away) ...
+LOG:   ShadowMount is not running – the games were mounted by another program.
+LOG: 
+LOG:  So only what is mounted right now stays unchanged this time (plus game images and M.2/USB) – everything else is deleted.
+LOG:  Recommended: restart the PS5, load only the FTP server (no program that mounts games), then delete again.
+LOG: 
+LOG: Deleting ... (large games can take a while)
+LOG:   deleted   Tool tile: Mein Tool (TOOL00001)
+OK   Fall kraken_frei: ShadowMount sicher aus, nichts eingebunden - nichts unverändert
+ERG Fall=kraken_frei gefragt=False weg=True abgebrochen=False Grund=ShadowMount is not running – the games were mounted by another program.
+OK   Fall kraken_frei: Rückfrage kommt nicht
+OK   Fall kraken_frei: gelöscht
+FEHLERZAHL 0

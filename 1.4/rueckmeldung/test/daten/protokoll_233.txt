@@ -1,0 +1,246 @@
+Fassung: 1.4 ELF-Oberfläche · Bau 2611261132 · Sprache der PS5 de
+PS5 Cleanup 1.4 (PS5)
+Modell: CFI-7021 B01Y  Reihe: PS5 Pro  Firmware: 12.00
+Laufwerk: Online gekoppelt: Ein Laufwerk wurde online mit dieser Konsole gekoppelt.
+Schaue nach, was drauf ist ...
+Ordner von Programmen ohne Kachel, erkannt an ihrer Programmdatei (3):
+   patchdl -> /data/patchdl
+   PS5_Cooling_System_Center -> /data/PS5-Cooling-Center
+   gt7patcher -> /data/gt7p
+   /data/gt7p: die Datei gt7patcher-icon-installed darin nennt GT7Patcher - in ihren Block
+   /data/PS5-Cooling-Center gehört laut seiner Programmdatei zu PS5_Cooling_System_Center - nicht zu PS5 Medic, sondern zu PS5 Cooling & System Center - Pro
+218 Einträge gefunden. Nichts wurde verändert.
+PS4-Spiele (geschützt, solange du das Spiel selbst nicht anhakst): 4
+   DRIVECLUB™ (CUSA00003) – intern – Inhalt nicht eindeutig (gilt als installiert) – Version 01.28 – Fake-Lizenz – im Menü
+   L.A. Noire (CUSA09172) – intern – Inhalt nicht eindeutig (gilt als installiert) – Version 01.04 – Fake-Lizenz – im Menü
+   Red Dead Redemption 2 (CUSA08519) – intern – Inhalt nicht eindeutig (gilt als installiert) – Version 01.32 – 2 Zusatzinhalt(e) – Fake-Lizenz – im Menü
+   HEAVY RAIN™ (CUSA02356) – intern – Inhalt nicht eindeutig (gilt als installiert) – Version 01.00 – Fake-Lizenz – im Menü
+Testmodus aus – Löschen ist jetzt möglich (die App fragt vorher nach).
+Alles bereinigen: interne SSD – LÖSCHEN eingetippt.
+Ausgewählt: etwa 20,8 GB in 7.760 Dateien und 1.220 Ordnern.
+Protokoll auf dem USB-Laufwerk gespeichert: /mnt/usb0/ps5cleanup_log_2026-11-26_163526.txt
+
+Mediengalerie: Sonys Löschdienst bereit
+Halte ShadowMount an (sonst legt es die Kacheln sofort wieder an) ...
+  ShadowMount ist beendet.
+
+Prüfe, ob Playden läuft (es muss zu sein, sonst schreibt es seine alte Spieleliste zurück) ...
+  Playden ist zu.
+
+Halte ps4mount an (sonst hängt es PS4-Spiele wieder ein) ...
+  ps4mount ist beendet, die Spiele sind ausgehängt.
+
+Schließe Programme im Hintergrund (sonst legen sie ihre Ordner sofort wieder an) ...
+  Hinweis: Ein Jailbreak-Werkzeug ist zum Löschen gewählt (etahen) und wird beendet – was es bereitstellt, fehlt bis zum nächsten Neustart.
+  geschlossen   patchdl.elf
+  geschlossen   klogsrv.elf
+  geschlossen   nanodns.elf
+  geschlossen   payload.elf
+  geschlossen   pldmgr.elf
+
+Lösche ... (große Spiele können etwas dauern)
+  gelöscht   Launcher5 (LNCH00005) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – Startordner /system_ex/app/LNCH00005
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/LNCH00005
+  gelöscht      – launcher5
+  gelöscht   ProsperoStore (PPSA99000) - ShadowMount-Spiel auf der internen SSD - Spiel + Kachel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA99000
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/PPSA99000
+  gelöscht      – prosperostore  (ohne die Teile einzelner Apps)
+  gelöscht      – Web-Zwischenspeicher: PPSA99000 (ProsperoStore)
+  gelöscht   DRIVECLUB™ (CUSA00003) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – ps4mount-Daten: CUSA00003 (DRIVECLUB™)
+  gelöscht   DRIVECLUB™ (CUSA00003) - Update (Version 01.28)   (mit dem Spiel über Sony)
+  gelöscht   L.A. Noire (CUSA09172) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – ps4mount-Daten: CUSA09172 (L.A. Noire)
+  gelöscht   L.A. Noire (CUSA09172) - Update (Version 01.04)   (mit dem Spiel über Sony)
+  gelöscht   Red Dead Redemption 2 (CUSA08519) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/CUSA08519
+  gelöscht      – Web-Zwischenspeicher: CUSA08519 (Red Dead Redemption 2)
+  gelöscht      – ps4mount-Daten: CUSA08519 (Red Dead Redemption 2)
+  gelöscht   Red Dead Redemption 2 (CUSA08519) - Update (Version 01.32)   (mit dem Spiel über Sony)
+  gelöscht   Red Dead Redemption 2 (CUSA08519) - Zusatzinhalt: RDR2CONTENTPHYS0   (mit dem Spiel über Sony)
+  gelöscht   Red Dead Redemption 2 (CUSA08519) - Zusatzinhalt: RDR2SPECEDITION0   (mit dem Spiel über Sony)
+  gelöscht   HEAVY RAIN™ (CUSA02356) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – ps4mount-Daten: CUSA02356 (HEAVY RAIN™)
+  gelöscht   Tool-Kachel: Spielekompressor (PSGC50001)   (Kachel über Sony entfernt)
+  gelöscht      – GameCompressor
+  gelöscht   Playden (FAKE77031) - ShadowMount-Spiel auf der internen SSD - Spiel + Kachel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/FAKE77031
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/FAKE77031
+  gelöscht      – prosperostore/receipts/FAKE77031.json  [App: Playden (FAKE77031)]
+  gelöscht      – playden
+  gelöscht      – playden-import
+  gelöscht      – playden-games
+  gelöscht      – Web-Zwischenspeicher: FAKE77031 (Playden)
+  gelöscht   Grand Theft Auto IV (PPSA94004) - ShadowMount-Spiel auf der internen SSD - Spiel + Kachel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA94004
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/PPSA94004
+  gelöscht      – prosperostore/receipts/PPSA94004.json
+  gelöscht      – Web-Zwischenspeicher: PPSA94004 (Grand Theft Auto IV)
+  gelöscht   ASTRO's PLAYROOM (PPSA01325) - Spiel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/PPSA01325
+  gelöscht      – leerer Zwischenordner /user/temp/share/PPSA01325
+  gelöscht      – Web-Zwischenspeicher: PPSA01325 (ASTRO's PLAYROOM)
+  gelöscht   M.2 – Marvel's Spider-Man 2 (PPSA03016) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA03016
+  gelöscht   M.2 – BlackBox (PPSA11453) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA11453
+  gelöscht   M.2 – F1® 25 (PPSA24662) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA24662
+  gelöscht   M.2 – Marvel's Wolverine (PPSA03671) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA03671
+  gelöscht   M.2 – Train Sim World 6 (PPSA29953) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA29953
+  gelöscht   M.2 – 007 First Light (PPSA11386) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA11386
+  gelöscht   M.2 – Assassin's Creed® Shadows (PPSA20397) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA20397
+  gelöscht   M.2 – Bau-Simulator (PPSA04379) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA04379
+  gelöscht   M.2 – Cyberpunk 2077 (PPSA04029) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA04029
+  gelöscht   M.2 – HITMAN 3 (PPSA16387) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA16387
+  gelöscht   M.2 – Mortal Kombat™ 1 (PPSA07570) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA07570
+  gelöscht   M.2 – Grand Theft Auto V (PPSA04264) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA04264
+  gelöscht   M.2 – Jobee'sLair (PPSA99471) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA99471
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/PPSA99471
+  gelöscht      – leerer Zwischenordner /user/temp/share/PPSA99471
+  gelöscht      – Web-Zwischenspeicher: PPSA99471 (Jobee'sLair)
+  gelöscht      – JobeesLair  (alles außer PS5 Cleanup)
+  gelöscht      – Jobee'sLair – Daten
+  gelöscht   M.2 – Sniper Elite 5 (PPSA01685) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA01685
+  gelöscht   USB-Laufwerk – Grand Theft Auto: San Andreas – The Definitive Edition (PPSA03524) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA03524
+  gelöscht   USB-Laufwerk – Grand Theft Auto: Vice City – The Definitive Edition (PPSA03530) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA03530
+  gelöscht   USB-Laufwerk – Red Dead Redemption (PPSA30528) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA30528
+  gelöscht   USB-Laufwerk – Grand Theft Auto III – The Definitive Edition (PPSA03527) - ShadowMount-Spiel - nur Kachel, Spiel bleibt   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PPSA03527
+  gelöscht      – leerer Aufnahme-Zwischenordner /user/av_contents/content_tmp/PPSA03527
+  gelöscht      – leerer Zwischenordner /user/temp/share/PPSA03527
+  gelöscht      – Web-Zwischenspeicher: PPSA03527 (Grand Theft Auto III – The Definitive Edition)
+Spielstand-Liste CUSA08519 (PS4): 3 Eintrag/Einträge ausgetragen
+  gelöscht   Spielstand CUSA08519 (Red Dead Redemption 2)   (samt Eintrag in der Spielstand-Liste – kein leerer Eintrag)
+Spielstand-Liste PPSA03527 (PS5): 1 Eintrag/Einträge ausgetragen
+  gelöscht   Spielstand PPSA03527 (Grand Theft Auto III – The Definitive Edition)   (samt Eintrag in der Spielstand-Liste – kein leerer Eintrag)
+Spielstand-Liste PPSA01325 (PS5): 1 Eintrag/Einträge ausgetragen
+  gelöscht   Spielstand PPSA01325 (ASTRO's PLAYROOM)   (samt Eintrag in der Spielstand-Liste – kein leerer Eintrag)
+  gelöscht   Trophäen-Gesamtzähler (Level, Bronze/Silber/Gold – baut die PS5 neu auf)
+  gelöscht   Trophäen-Liste: Red Dead Redemption 2 (NPWR09412_00) - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)
+  gelöscht      – Trophäen-Fortschritt: Red Dead Redemption 2 (NPWR09412_00) (PS4-Spiel)
+  gelöscht   Trophäen-Liste: ASTRO's PLAYROOM (NPWR20188_00) - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)
+  gelöscht      – Trophäen-Fortschritt: ASTRO's PLAYROOM (NPWR20188_00)
+  gelöscht   Trophäen-Liste: Grand Theft Auto III – The Definitive Edition (NPWR24058_00) - Spiel noch da, nur mit dem Spiel löschen (Namen/Bilder, nicht dein Fortschritt)
+  gelöscht      – Trophäen-Fortschritt: Grand Theft Auto III – The Definitive Edition (NPWR24058_00)
+Mediengalerie: /av_contents/photo/NPXS40087/PPSA03527/2f2/20261126_155518_00746005.jxr -> 0x00000000
+Mediengalerie: /av_contents/video/NPXS40087/PPSA03527/09c/20261126_155532_00969064.webm -> 0x00000000
+  gelöscht   Aufnahmen von Grand Theft Auto III – The Definitive Edition (PPSA03527): 1 Screenshot, 1 Video   (über Sonys Löschdienst – kein leerer Eintrag in der Mediengalerie)
+Mediengalerie: /av_contents/photo/NPXS40087/CUSA08519/134/20261126_155609_00742594.jxr -> 0x00000000
+Mediengalerie: /av_contents/video/NPXS40087/CUSA08519/1d4/20261126_155618_00904185.webm -> 0x00000000
+  gelöscht   Aufnahmen von Red Dead Redemption 2 (CUSA08519): 1 Screenshot, 1 Video   (über Sonys Löschdienst – kein leerer Eintrag in der Mediengalerie)
+Mediengalerie: /av_contents/photo/NPXS40087/PPSA01325/084/20261126_160321_00306237.jxr -> 0x00000000
+Mediengalerie: /av_contents/video/NPXS40087/PPSA01325/0cc/20261126_160340_00538704.webm -> 0x00000000
+  gelöscht   Aufnahmen von ASTRO's PLAYROOM (PPSA01325): 1 Screenshot, 1 Video   (über Sonys Löschdienst – kein leerer Eintrag in der Mediengalerie)
+Mediengalerie: /av_contents/photo/NPXS40087/NPXS40087/3a8/20261126_160400_00635930.jxr -> 0x00000000
+Mediengalerie: /av_contents/photo/NPXS40087/NPXS40087/005/20261126_160402_00043773.jxr -> 0x00000000
+  gelöscht   Aufnahmen von Systemmenü (NPXS40087): 2 Screenshots   (über Sonys Löschdienst – kein leerer Eintrag in der Mediengalerie)
+  war schon weg   Store-Bildercache (4, lädt die PS5 neu)
+  gelöscht   Fehlerberichte (5)
+  gelöscht   tmp
+  gelöscht   Tool-Kachel: Payload Manager (PLDM00001)   (Kachel über Sony entfernt)
+  gelöscht      – pldmgr
+  gelöscht   Tool-Kachel: ShadowMount+ (FAKE10101)   (Kachel über Sony entfernt)
+  gelöscht      – shadowmount
+Kachel PSUP00001: Sony hat angenommen, der Eintrag ist aber noch da - Versuch 2 von 3
+  gelöscht   Tool-Kachel: PS5Upload Minion (PSUP00001)   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/PSUP00001
+  gelöscht      – ps5upload
+  gelöscht      – ps5upload_startup.log
+  gelöscht   Tool-Kachel: Web File Manager (FMGR88888)   (Kachel über Sony entfernt)
+  gelöscht   Tool-Kachel: GT7Patcher (GTPS00001)   (Kachel über Sony entfernt)
+  gelöscht      – gt7p
+  gelöscht   Tool-Kachel: Homebrew Launcher (FAKE00000)   (Kachel über Sony entfernt)
+  gelöscht      – ps5_homebrew_launcher.log
+  gelöscht   Tool-Kachel: BFpilot (BFPL00001)   (Kachel über Sony entfernt)
+  gelöscht      – BFpilot
+  gelöscht   Tool-Kachel: LZ4 Game Compressor (LZGC50001)   (Kachel über Sony entfernt)
+  gelöscht      – AMPRStudio
+  gelöscht   Tool-Kachel: TITAN CORE (KRKN00001)   (Kachel über Sony entfernt)
+  gelöscht      – titan-core
+  gelöscht   Tool-Kachel: Dump Forge (PDFG00001)   (Kachel über Sony entfernt)
+  gelöscht      – dumpforge
+  gelöscht   Tool-Kachel: PatchDL (PTDL00001)   (Kachel über Sony entfernt)
+  gelöscht      – patchdl
+  gelöscht   Tool-Kachel: App Dumper (APDU00001)   (Kachel über Sony entfernt)
+  gelöscht      – homebrew/ps5-app-dumper
+  gelöscht   PS5 Medic (FAKE42007) - ShadowMount-Spiel auf der internen SSD - Spiel + Kachel   (Kachel über Sony entfernt)
+  gelöscht      – leerer Einhängeordner /system_ex/app/FAKE42007
+  gelöscht      – homebrew/PS5MEDIC
+  gelöscht      – ps5medic
+  gelöscht   Tool-Kachel: PKG Manager (PKGM00001)   (Kachel über Sony entfernt)
+  gelöscht      – pkgmgr
+  gelöscht   Tool-Kachel: PS5 Cooling & System Center - Pro (PSCC69690)   (Kachel über Sony entfernt)
+  gelöscht      – PS5-Cooling-Center
+  gelöscht   Tool-Kachel: Orbit Store (ORBT00001)   (Kachel über Sony entfernt)
+  gelöscht      – orbit-store
+  gelöscht   Tool-Kachel: PS4Mount (PMNT00001)   (Kachel über Sony entfernt)
+  gelöscht      – ps4mount
+  gelöscht   Tool-Kachel: Spectrum Library (SLIB00001)   (Kachel über Sony entfernt)
+  gelöscht      – SpectrumLibrary  (ohne PKG-Dateien)
+  gelöscht      – SpectrumLibrary/SpectrumLibrary_1.4.8.pkg  [PKG: Spectrum Library (SLIB00001)]
+  gelöscht   etaHEN
+  gelöscht   zftpd
+  gelöscht   nanodns
+  gelöscht      – garlic-savemgr.instance.lock
+  gelöscht   leerer Ordner /user/data/ps5-react
+  gelöscht   leerer Ordner /user/data/ps4mount
+  gelöscht   leerer Ordner /user/data/prosperostore/receipts
+  gelöscht   leerer Ordner /user/data/prosperostore
+  gelöscht   leerer Ordner /user/data/SpectrumLibrary
+  gelöscht   leerer Ordner /user/data/homebrew
+  gelöscht   leerer Ordner /user/appmeta/addcont/CUSA08519
+  gelöscht   leerer Ordner /system_data/ps4mount/app
+  gelöscht   leerer Ordner /system_data/ps4mount/patch
+  gelöscht   leerer Ordner /system_data/ps4mount/addcont
+  gelöscht   leerer Ordner /system_data/ps4mount
+Entferne PS5 Cleanup selbst ...
+Das Protokoll bleibt erhalten: /mnt/usb0/ps5cleanup_log_2026-11-26_163526.txt
+  gelöscht   PS5 Cleanup: /user/data/JobeesLair/payloads/xxbneutzernamexx__ps5-cleanup/ps5cleanup_v1.3.elf
+  gelöscht   leerer Ordner /user/data/JobeesLair/payloads/xxbneutzernamexx__ps5-cleanup
+  gelöscht   leerer Ordner /user/data/JobeesLair/payloads
+  gelöscht   leerer Ordner /user/data/JobeesLair
+  gelöscht   PS5 Cleanup: /user/temp/share/PSCL00002
+  gelöscht   PS5 Cleanup: /user/av_contents/content_tmp/PSCL00002
+  PS5 Cleanup: Die Kachel wird entfernt, sobald PS5 Cleanup beendet ist – danach kommt eine Benachrichtigung.
+PS5 Cleanup hat seine Dateien entfernt. Die Kachel wird entfernt, gleich nachdem du ✕ oder ○ gedrückt hast – danach kommt eine Benachrichtigung.
+
+Fertig – alles Ausgewählte ist gelöscht.
+Freigeräumt: 20,8 GB in 7.656 Dateien und 1.227 Ordnern
+Außerdem geändert: 3 Spielstand-Gruppe(n) aus Sonys Spielstand-Liste ausgetragen (siehe Protokoll).
+Online gekoppelt: Ein Laufwerk wurde online mit dieser Konsole gekoppelt. Das Programm fasst die Kopplung nie an.
+ShadowMount wurde mitgelöscht – richte es neu ein, dann erscheinen die Spiele auf der M.2 wieder als Kacheln.
+
+===== Technische Angaben (für die Fehlersuche) =====
+Browser-Bedienung eingeschaltet: http://[IP]:9100
+Zeit: Start bis erstes Bild 299 ms
+Verbindung zu api.github.com: eigene geprüfte Verbindung, Antwort 200
+Update-Prüfung: keine neuere Version.
+Sonys Titel-Liste (app.db, nur gelesen): 68 Titel – installiert 42, Platzhalter 7, Laufwerk fehlt 0, widersprüchlich 0, ohne Installation 0, Kachel ohne Dateien 0, unklar 0, System 19
+Zeit: Nachschauen 6629 ms (Verbinden 0 ms, Selbstschutz 2660 ms, Suchen 3969 ms)
+Selbstschutz: /user/data 1775 ms, M.2 40 ms, USB-Erw 0 ms, download 37 ms, temp 15 ms, bgft 7 ms, USB-Sticks 784 ms; Dateien geöffnet 266, davon ELF ganz gelesen 36 (355 MB)
+Nachschauen fertig: Arbeitsspeicher 5 MB, Höchststand 5 MB
+Zeit: Tastendruck bis Bild 1 mal, Mittel 524 ms, längstens 524 ms, über 100 ms: 1 mal
+Zeit: Bild zeichnen 102 mal, Mittel 19 ms, längstens 96 ms, über 50 ms: 1 mal
+Größen fertig gezählt: Arbeitsspeicher 5 MB, Höchststand 5 MB
+Zeit: Tastendruck bis Bild 22 mal, Mittel 142 ms, längstens 740 ms, über 100 ms: 9 mal
+Zeit: Bild zeichnen 244 mal, Mittel 33 ms, längstens 250 ms, über 50 ms: 10 mal
+Zeit: Kachelbilder geladen 45 mal, zusammen 186 ms, längstens 9 ms, über 100 ms: 0 mal
+Zeit: weiche Übergänge 9 mal, Mittel 196 ms, 12 Zwischenbilder je Übergang
+Verbindung zu feedback.ps5cleanup.workers.dev: eigene geprüfte Verbindung, Antwort 200

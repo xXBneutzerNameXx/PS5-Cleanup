@@ -1,0 +1,7 @@
+# PS5 Cleanup – ehemaliger Not-Download (28.11.2026, Freigabe da_Chris86 19:29), solange GitHub nicht erreichbar war.
+# Seit 29.11.2026 nur noch Weiterleitung zu den GitHub-Releases (keine Dateien, kein Zähler mehr).
+# Die alten Dateien liegen nur noch lokal in public/ und werden nicht mehr hochgeladen.
+name = "download"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

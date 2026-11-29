@@ -8,21 +8,19 @@
 
 [![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2013.60-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![License](https://img.shields.io/badge/License-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ Download PS5 Cleanup 1.3](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ Download PS5 Cleanup 1.4](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>One file is enough: <code>ps5cleanup_v1.3.elf</code>.</sub>
+<sub>One file is enough: <code>ps5cleanup_v1.4.elf</code>. Optional: the app with its own tile, <code>PS5Cleanup_App_1.4.zip</code>.</sub>
 
 <sub>Runs on PS5, PS5 Slim and PS5 Pro with firmware 4.03 to 13.60 – details under <a href="#compatibility">Compatibility</a>.</sub>
 
 </div>
 
-> 🧪 **New for testing: [PS5 Cleanup 1.4 (pre-release)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)** – with its own app tile, faster scanning and many fixes. Please scan in test mode first and send feedback.
-
 <div align="center">
 
 [At a glance](#at-a-glance) · [How to use](#how-to-use) · [Feedback](#feedback) · [Community](#community-en)
 
-<img src="bilder/1.1/ergebnis-en.jpg" width="100%" alt="PS5 Cleanup after scanning: what is on the PS5">
+<img src="bilder/1.4/ergebnis-en.jpg" width="100%" alt="PS5 Cleanup after scanning: what is on the PS5">
 
 <sub><b>After scanning:</b> what is on your PS5, by area – games, apps, saved data, trophies, screenshots &amp; videos. Nothing was changed.</sub>
 
@@ -51,7 +49,7 @@
 
 ## What is it?
 
-**PS5 Cleanup** brings a jailbroken PS5 back to a freshly-set-up state – without reinstalling or resetting the system software. It runs **directly on the PS5** (`ps5cleanup_v1.3.elf`, own home-screen tile – from 1.4 optionally as an app, no PC and no Homebrew Launcher needed, DualSense on your TV – or in a browser on your phone or PC), lists everything with readable names and deletes only what you select – single games, saved data, trophies (e.g. when one game or tool causes problems) or everything at once. Available in **English and German** (follows the PS5 system language; Square on the start screen switches it).
+**PS5 Cleanup** brings a jailbroken PS5 back to a freshly-set-up state – without reinstalling or resetting the system software. It runs **directly on the PS5** (`ps5cleanup_v1.4.elf`, own home-screen tile – optionally as an app, no PC and no Homebrew Launcher needed, DualSense on your TV – or in a browser on your phone or PC), lists everything with readable names and deletes only what you select – single games, saved data, trophies (e.g. when one game or tool causes problems) or everything at once. Available in **English and German** (follows the PS5 system language; Square on the start screen switches it).
 
 ## At a glance
 
@@ -71,8 +69,8 @@
 - Control with the DualSense on your TV or in a browser on your phone or PC (home network, no login)
 - Dashboard for model, firmware, jailbreak entry points, disc drive pairing and free storage
 - Size of every entry shown in the list
-- From 1.4 (pre-release): optionally as an app with its own tile under Media (with ShadowMount+) – just tap the tile: the app brings the ELF with it and starts it by itself, there is only ever one tile
-- From 1.4 (pre-release): uninstall in the app (Options) removes PS5 Cleanup with its tile, app and logs on the console – logs on the USB drive stay
+- Optionally as an app with its own tile under Media (with ShadowMount+) – just tap the tile: the app brings the ELF with it and starts it by itself, there is only ever one tile
+- Uninstall in the app (Options) removes PS5 Cleanup with its tile, app and logs on the console – logs on the USB drive stay
 - Log any time in the Options ("Save log"), also saved as a file by itself when deleting
 - As its own source in the Payload Manager: Settings → Manage Sources → Add Source, then `https://raw.githubusercontent.com/xXBneutzerNameXx/PS5-Cleanup/main/payloads.json` – new versions arrive there by themselves (idea and template: Strongt1me)
 
@@ -109,8 +107,8 @@
 ## How to use
 
 1. **Start – two ways:**
-   - **ELF:** load your jailbreak, start `ps5cleanup_v1.3.elf` from the [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) with your payload loader or Payload Manager.
-   - **App (from 1.4, [pre-release](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4), optional):** copy the folder `PSCL00001` from `PS5Cleanup_App_1.4.zip` to `/data/homebrew/` on your PS5. ShadowMount+ adds the tile under Media – after that, just tap the tile.
+   - **ELF:** load your jailbreak, start `ps5cleanup_v1.4.elf` from the [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) with your payload loader or Payload Manager.
+   - **App (new, optional):** copy the folder `PSCL00001` from `PS5Cleanup_App_1.4.zip` to `/data/homebrew/` on your PS5. ShadowMount+ adds the tile under Media – after that, just tap the tile.
 
    The log goes to a connected USB drive, otherwise onto the PS5 (folder `/data/PS5-Cleanup-Logs`). To use your phone or PC instead, open the address shown at the bottom of the start screen in a browser.
 2. *Scan* and look at what was found. The app is in **test mode** and deletes nothing. If the list is right, switch test mode off in the Options.
@@ -129,7 +127,7 @@ PS5 Cleanup then shows up in the list with its icon and can be started right awa
 Full guide: [README_EN.txt](docs/README_EN.txt)
 
 <details>
-<summary><b>✨ New in 1.4 (pre-release) – PS5 Cleanup as an app, faster scanning, fixes from your feedback</b> (click to expand)</summary>
+<summary><b>✨ New in 1.4 – PS5 Cleanup as an app, faster scanning, fixes from your feedback</b> (click to expand)</summary>
 
 <br>
 
@@ -140,22 +138,6 @@ Full guide: [README_EN.txt](docs/README_EN.txt)
 - **Changed:** the log folder is now called `PS5-Cleanup-Logs`.
 
 [All changes in 1.4](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.4)
-
-</details>
-
-<details>
-<summary><b>✨ New in 1.3 – “Clean up everything” now also takes leftovers, leftovers with the right program</b> (click to expand)</summary>
-
-<br>
-
-- **“Clean up everything” now also takes leftovers:** folders with unclear content, merely suspected folders and backup copies that tools made next to Sony's database. As always, system software, drive pairing, user account, activation and real licenses are never touched, and the Jailbreak section and the drives you keep stay.
-- **Leftovers with the right program:** anything that clearly belongs to a program is listed with that program under Apps, even if it is no longer installed. Data folders belong to the program that creates them, not to one that only reads them.
-- **Leftovers of games deleted outside Sony** (FTP, file manager): exactly that title is removed from Sony's database – checked, all or nothing, no rebuild.
-- **PS4 games from PS4Mount** (also inside the PS5 Cooling & System Center): PS5 Cleanup unmounts them itself, everything for a game goes with the game. Playden and its games go in one pass.
-- **WK Store** is listed under Jailbreak; Kraken Mount and TITAN CORE are recognised; real names instead of "unknown name"; drawing about twice as fast, more pictures.
-- **More precise feedback:** with "No, something did not work" you say in one tap what went wrong.
-
-[All changes in 1.3](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.3)
 
 </details>
 
@@ -222,7 +204,7 @@ More detail: via [issues](https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues
 
 ## License and thanks
 
-The PS5 app (`1.3/`, `ps5cleanup_v1.3.elf`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
+The PS5 app (`1.4/`, `ps5cleanup_v1.4.elf`, `PS5Cleanup_App_1.4.zip`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 Thanks to [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), the makers of ShadowMountPlus and PS5Upload and [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (QR code library).
 
