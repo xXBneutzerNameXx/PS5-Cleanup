@@ -133,7 +133,7 @@ PS5 Cleanup erscheint dann mit Symbol in der Liste und lässt sich direkt starte
 
 > ⚠️ **Kein „Datenbank neu aufbauen“:** Sonys „Datenbank neu aufbauen“ (abgesicherter Modus) löscht installierte **PS4-Spiele aus Fake-PKGs** – sie müssen danach neu installiert werden. Mit PS5 Cleanup ist der Neuaufbau nicht nötig. **Nie** „PS5 zurücksetzen“ oder „Systemsoftware neu installieren“ wählen.
 
-Ausführliche Anleitung: [LIESMICH.txt](LIESMICH.txt)
+Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
 
 <details>
 <summary><b>✨ Neu in 1.4 (Pre-Release) – PS5 Cleanup als App, schnelleres Nachschauen, Fixes aus euren Rückmeldungen</b> (zum Aufklappen)</summary>
@@ -249,7 +249,7 @@ Ausführlicher: über [Fehlerberichte](https://github.com/xXBneutzerNameXx/PS5-C
 
 ## Lizenz
 
-Die PS5-App (`1.3/`, `ps5cleanup_v1.3.elf`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](HINWEISE_LIZENZEN.txt).
+Die PS5-App (`1.3/`, `ps5cleanup_v1.3.elf`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 ## Danke an
 

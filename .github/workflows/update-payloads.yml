@@ -19,7 +19,7 @@ jobs:
       - name: Neuestes Release lesen
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 update_payloads.py
+        run: python3 .github/scripts/update_payloads.py
       - name: Änderungen committen
         run: |
           if git diff --quiet -- payloads.json; then

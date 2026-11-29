@@ -126,7 +126,7 @@ PS5 Cleanup then shows up in the list with its icon and can be started right awa
 > [!WARNING]
 > **No "Rebuild Database":** Sony's "Rebuild Database" (Safe Mode) deletes installed **PS4 games from fake PKGs** – they have to be installed again afterwards. With PS5 Cleanup the rebuild is not needed. **Never** choose "Reset PS5" or "Reinstall System Software".
 
-Full guide: [README_EN.txt](README_EN.txt)
+Full guide: [README_EN.txt](docs/README_EN.txt)
 
 <details>
 <summary><b>✨ New in 1.4 (pre-release) – PS5 Cleanup as an app, faster scanning, fixes from your feedback</b> (click to expand)</summary>
@@ -222,7 +222,7 @@ More detail: via [issues](https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues
 
 ## License and thanks
 
-The PS5 app (`1.3/`, `ps5cleanup_v1.3.elf`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](HINWEISE_LIZENZEN.txt).
+The PS5 app (`1.3/`, `ps5cleanup_v1.3.elf`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 Thanks to [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), the makers of ShadowMountPlus and PS5Upload and [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (QR code library).
 
