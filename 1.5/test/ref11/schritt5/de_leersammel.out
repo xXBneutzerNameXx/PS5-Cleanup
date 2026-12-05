@@ -1,0 +1,18 @@
+OK   drei leere Einhängeordner als ein Eintrag angeboten
+LOG: Lösche ... (große Spiele können etwas dauern)
+LOG:   /system_ex/app/PPSA90002 ist nicht mehr leer – bleibt stehen.
+LOG:   TEILWEISE entfernt   Reste: leere Einhängeordner von ShadowMount (3)
+LOG:       gelöscht: /system_ex/app/PPSA90001
+LOG:       gelöscht: /system_ex/app/PPSA90003
+LOG:       übrig: /system_ex/app/PPSA90002 – 2 von 3 leeren Ordnern entfernt, der Rest ließ sich nicht entfernen (Grund steht darüber)
+ERG Fehler=0 Teilweise=1
+OK   einer hängt: die anderen trotzdem entfernt, zählt als teilweise
+OK   die beiden leeren sind weg
+OK   der gefüllte bleibt samt Inhalt
+OK   danach nur noch der eine leere Ordner angeboten
+LOG: Lösche ... (große Spiele können etwas dauern)
+LOG:   /system_ex/app/PPSA90001 ist nicht mehr leer – bleibt stehen.
+LOG:   FEHLER      Reste: leere Einhängeordner von ShadowMount (1) (konnte nicht ganz gelöscht werden)
+ERG Fehler=1 Teilweise=0
+OK   keiner geht: Fehler wie bisher, Inhalt bleibt
+FEHLERZAHL 0

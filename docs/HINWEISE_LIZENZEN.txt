@@ -25,16 +25,15 @@ SOFTWARE.
 Bestandteile anderer Urheber / Third-party components
 -------------------------------------------------------------------------------
 
-Die MIT-Lizenz oben gilt für den Code des früheren Windows-Programms PS5
-Cleanup (das C#-Programm in Quellcode/) - ab 1.0.7 nicht mehr weiterentwickelt,
-die Tests der PS5-App nutzen ihn als Vergleich. Diese Bestandteile haben
+Die MIT-Lizenz oben gilt für den Code des Windows-Programms PS5 Cleanup (das
+C#-Programm, die alte PowerShell-Fassung und die Batch-Dateien) - ab 1.0.7 nicht
+mehr weiterentwickelt. Diese Bestandteile haben
 eigene Lizenzen:
-The MIT License above covers the code of the former PS5 Cleanup Windows
-program (the C# program in Quellcode/) - no longer developed from 1.0.7 on,
-the tests of the PS5 app use it as a reference. These components have their
-own licenses:
+The MIT License above covers the code of the PS5 Cleanup Windows program (the
+C# program, the old PowerShell version and batch files) - no longer developed
+from 1.0.7 on. These components have their own licenses:
 
-ps5info (Quellcode/ps5info.c, Quellcode/ps5info_antwort.h)
+ps5info (Quellcode/ps5info.c, Quellcode/ps5info_antwort.h, Quellcode/ps5info.elf)
   Kleines PS5-Programm, das Modellnummer und Laufwerks-Status ausliest.
   Small PS5 payload that reads the model number and disc drive status.
   Lizenz / License: GNU General Public License v3.0
@@ -44,7 +43,7 @@ ps5info (Quellcode/ps5info.c, Quellcode/ps5info_antwort.h)
   Laufwerks-Status nach / drive status based on earthonion/ddd_status.
   Bauanleitung / build file: Quellcode/ps5info.mk
 
-PS5-App (1.4/, ps5cleanup_v1.4.elf) - NEU in 1.0.6
+PS5-App (1.5/, ps5cleanup_v1.5.elf) - NEU in 1.0.6
   PS5 Cleanup direkt auf der PS5. / PS5 Cleanup running directly on the PS5.
   Ab 1.0.7 die einzige Fassung. / From 1.0.7 on the only version.
   Lizenz / License: GNU General Public License v3.0 or later
@@ -56,19 +55,25 @@ PS5-App (1.4/, ps5cleanup_v1.4.elf) - NEU in 1.0.6
     - PCRE2 10.44 (BSD License), cJSON 1.7.18 (MIT License)
     - QR Code generator library, Project Nayuki (MIT License) - für den
       QR-Code der freiwilligen Rückmeldung / for the optional feedback QR
-      code (1.4/app/qrcodegen.c, qrcodegen.h)
+      code (1.5/app/qrcodegen.c, qrcodegen.h)
     - SQLite (public domain)
     - stb_image, stb_truetype (Sean Barrett, public domain / MIT)
-    - DejaVu-Schriften / fonts (1.4/probelauf/fremd/LICENSE_DejaVu.txt)
+    - DejaVu-Schriften / fonts (1.5/probelauf/fremd/LICENSE_DejaVu.txt)
     - NEU in 1.1 / new in 1.1: Mbed TLS 3.6 (Apache License 2.0) - eigene
       geprüfte HTTPS-Verbindung / own verified HTTPS connection
-      (1.4/bau/mbedtls-ps5/LICENSE_mbedTLS.txt, HERKUNFT.txt)
+      (1.5/bau/mbedtls-ps5/LICENSE_mbedTLS.txt, HERKUNFT.txt)
     - NEU in 1.1 / new in 1.1: Zertifikatsliste von Mozilla / Mozilla CA
       certificate list (Mozilla Public License 2.0), eingebettet / embedded
-      (1.4/bau/mbedtls-ps5/ca-bundle.crt)
+      (1.5/bau/mbedtls-ps5/ca-bundle.crt)
     - NEU in 1.1 / new in 1.1: Schrift Inter / Inter font (SIL Open Font
-      License 1.1, 1.4/app/bilder_11/LICENSE_Inter_OFL.txt)
-  Bauen / build: 1.4/app/bauen.sh, dann / then 1.4/start/bauen_release.sh
+      License 1.1, 1.5/app/bilder_11/LICENSE_Inter_OFL.txt)
+  Bauen / build: 1.5/app/bauen.sh, dann / then 1.5/start/bauen_release.sh
+
+PS2EXE (Quellcode/powershell-1.0.3/bauen/ps2exe.ps1 - nur die alte PowerShell-
+Fassung 1.0.3 / only the old PowerShell version 1.0.3)
+  Ingo Karstein, Markus Scholtes
+  Lizenz / License: Microsoft Limited Public License (Ms-LPL)
+  (Quellcode/powershell-1.0.3/bauen/LICENSE_ps2exe.txt)
 
 PlayStation und PS5 sind Marken von Sony Interactive Entertainment Inc.
 PS5 Cleanup ist ein inoffizielles Community-Projekt ohne Verbindung zu Sony.

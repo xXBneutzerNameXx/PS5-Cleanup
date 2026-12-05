@@ -1,0 +1,6 @@
+OK   Ordner mit einem Unterordner ohne Rechte wird angeboten
+LOG: Lösche ... (große Spiele können etwas dauern)
+LOG:   gelöscht   RechteTest
+ERG Fehler=0 Teilweise=0
+OK   Unterordner ohne Rechte freigegeben, alles gelöscht (vorher Sicherheitsstopp, #454)
+FEHLERZAHL 0
