@@ -8,9 +8,9 @@
 
 [![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2013.60-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![License](https://img.shields.io/badge/License-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ Download PS5 Cleanup 1.5](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ Download PS5 Cleanup 1.6](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>One file is enough: <code>ps5cleanup_v1.5.elf</code>. Optional: the app with its own tile, <code>PS5Cleanup_App_1.5.zip</code>.</sub>
+<sub>One file is enough: <code>ps5cleanup_v1.6.elf</code>. Optional: the app with its own tile, <code>PS5Cleanup_App_1.6.zip</code>.</sub>
 
 <sub>Runs on PS5, PS5 Slim and PS5 Pro with firmware 4.03 to 13.60 – details under <a href="#compatibility">Compatibility</a>.</sub>
 
@@ -49,7 +49,7 @@
 
 ## What is it?
 
-**PS5 Cleanup** brings a jailbroken PS5 back to a freshly-set-up state – without reinstalling or resetting the system software. It runs **directly on the PS5** (`ps5cleanup_v1.5.elf`, own home-screen tile – optionally as an app, no PC and no Homebrew Launcher needed, DualSense on your TV – or in a browser on your phone or PC), lists everything with readable names and deletes only what you select – single games, saved data and trophies, or everything at once. Available in **English, German, Spanish and Portuguese** (starts in your PS5's system language if it is one of these, otherwise in English; Square on the start screen switches the language).
+**PS5 Cleanup** brings a jailbroken PS5 back to a freshly-set-up state – without reinstalling or resetting the system software. It runs **directly on the PS5** (`ps5cleanup_v1.6.elf`, own home-screen tile – optionally as an app, no PC and no Homebrew Launcher needed, DualSense on your TV – or in a browser on your phone or PC), lists everything with readable names and deletes only what you select – single games, saved data and trophies, or everything at once. Available in **English, German, Spanish and Portuguese** (starts in your PS5's system language if it is one of these, otherwise in English; Square on the start screen switches the language).
 
 ## At a glance
 
@@ -108,8 +108,8 @@
 ## How to use
 
 1. **Start – two ways:**
-   - **ELF:** load your jailbreak, start `ps5cleanup_v1.5.elf` from the [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) with your payload loader or Payload Manager.
-   - **App (optional):** copy the folder `PSCL00001` from `PS5Cleanup_App_1.5.zip` to `/data/homebrew/` on your PS5. ShadowMount+ adds the tile under Media – after that, just tap the tile. To update, load the newer ELF once – the app brings itself up to date.
+   - **ELF:** load your jailbreak, start `ps5cleanup_v1.6.elf` from the [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) with your payload loader or Payload Manager.
+   - **App (optional):** copy the folder `PSCL00001` from `PS5Cleanup_App_1.6.zip` to `/data/homebrew/` on your PS5. ShadowMount+ adds the tile under Media – after that, just tap the tile. To update, load the newer ELF once from the top folder of a USB stick or through the Payload Manager – the app brings itself up to date.
 
    The log goes to a connected USB drive, otherwise onto the PS5 (folder `/data/PS5-Cleanup-Logs`). To use your phone or PC instead, open the address shown at the bottom of the start screen in a browser.
 2. *Scan* and look at what was found. The app is in **test mode** and deletes nothing. If the list is right, switch test mode off in the Options.
@@ -123,21 +123,21 @@ PS5 Cleanup then shows up in the list with its icon and can be started right awa
 **About the app:** copy it via FTP or a file manager. The app brings the ELF with it and starts it by itself through the jailbreak's ELF loader (port 9021). If the loader does not answer, the tile shows “PS5 Cleanup not started” – then load the ELF yourself as usual, the app continues by itself.
 
 > [!WARNING]
-> **No "Rebuild Database":** Sony's "Rebuild Database" (Safe Mode) deletes installed **PS4 games from fake PKGs** – they have to be installed again afterwards. With PS5 Cleanup the rebuild is not needed. **Never** choose "Reset PS5" or "Reinstall System Software".
+> **No "Rebuild Database":** Sony's "Rebuild Database" (Safe Mode) deletes games you installed yourself from **PKG files (PS4 and PS5)** – they have to be installed again afterwards. With PS5 Cleanup the rebuild is not needed. **Never** choose "Reset PS5" or "Reinstall System Software".
 
 Full guide: [README_EN.txt](docs/README_EN.txt)
 
 <details>
-<summary><b>✨ New in 1.5 – Spanish and Portuguese, updates without copying, fixes from your feedback</b> (click to expand)</summary>
+<summary><b>✨ New in 1.6 – a stability update: start new versions right away, ShadowMount+ backports, fixes from your feedback</b> (click to expand)</summary>
 
 <br>
 
-- **New – Spanish and Portuguese** in the ELF, the app and browser control. It starts in your PS5's system language; Square on the start screen or Options → Language switches it. The log stays in English so it can be read for support.
-- **New – app update by loading the new ELF:** if it is newer than the installed app, it brings the app up to date – no copying via FTP. After sending feedback, the PS5 shows its number.
-- **Improved:** clear console and drive display (model series, paired or not); better order in the list (helper files with their app, data folders named after a game in the game's block, install files in an app's folder with that app); unknown folders on a USB drive are “content unclear”; Payload Manager and other background programs keep running when they are not affected; empty ShadowMount mount folders are tried one by one (feedback #482); pictures and videos: a refused or slow capture no longer stops the rest (feedback #796, #510); if Sony refuses to delete a game there is a second try and the log names the reason (#452, #731); more precise log with path, owner, rights, background programs and timing (feedback #751, #783, #812); clearer texts (feedback #348, #587).
-- **Fixed:** add-ons and updates of ShadowMount games no longer show up as leftovers – they go with the game; folders without access rights are released and deleted completely (feedback #454, #669, #692, #710, #714, #718); homebrew apps with private folders and private folders that even their own program may not open no longer stop halfway (feedback #744, #751); the web cache and add-on info of PS4 games go with the game (feedback #587, #268, #312, #541); browser control on a phone held upright fits the screen; Spanish and Portuguese texts no longer get cut off.
+- **New – start the new version right away:** after “Get update”, the button “Start the new version” starts the checked download – on the TV, in the app and in the browser (for updates from 1.6 on).
+- **New – ShadowMount+ backports** are entries in the block of their game and stay locked while the game is installed or its game file is in a ShadowMount+ search folder.
+- **Improved:** every deleted entry is checked again; the most common leftovers from your feedback now show up with their program (e.g. VIVR, Playtendoh, EglantinePS5, Itemzflow, Orbit Store, Leonida Loader, PS5SX2, ViceTuner); emulator folders with your games and saves are red and can only be selected one by one; games are also found deeper in folders on the USB drive and the M.2; the scan shows its progress while reading program files (feedback #812); long-running entries show their time and number of files; less memory when reading files (feedback #866).
+- **Fixed:** program folders that only their own program may open (e.g. isShelf, Padrino Store, Jobee'sLair, BlackBox) are now deleted completely (feedback #843, #1039); the app could crash on a very full console; the app update no longer renews an app that is open; unreadable folders no longer stop the scan (feedback #899, #1095, #234); an empty folder left after deleting no longer causes a safety stop (feedback #969).
 
-[All changes in 1.5](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.5)
+[All changes in 1.6](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.6)
 
 </details>
 
@@ -145,13 +145,13 @@ Older versions: [all releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/r
 
 ## Compatibility
 
-According to user feedback, PS5 Cleanup runs on PS5, PS5 Slim and PS5 Pro with firmware 4.03 to 13.60. For 7.61 there is only one report so far, and it was negative – if you are on this firmware, scan in test mode first. It is developed and tested on a PS5 Pro (CFI-7021) with firmware 12.00. You can report your console and firmware under [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
+According to user feedback, PS5 Cleanup runs on PS5, PS5 Slim and PS5 Pro with firmware 4.03 to 13.60. It is developed and tested on a PS5 Pro (CFI-7021) with firmware 12.00. You can report your console and firmware under [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
 
 ## Troubleshooting
 
 | What happens | What helps |
 |---|---|
-| The tile shows “PS5 Cleanup not started” | The jailbreak's ELF loader (port 9021) does not answer. Reload the jailbreak or load `ps5cleanup_v1.5.elf` yourself – the app then connects by itself. |
+| The tile shows “PS5 Cleanup not started” | The jailbreak's ELF loader (port 9021) does not answer. Reload the jailbreak or load `ps5cleanup_v1.6.elf` yourself – the app then connects by itself. |
 | The Payload Manager says “URL unreachable” | Name resolution is missing on the PS5, usually because nanoDNS is not running. |
 | An entry is left over because it is “in use” | A game or program still holds the data, often a suspended game. Restart the PS5 and delete the entry again. |
 | Playden games cannot be deleted | Playden has to be closed for this. |
@@ -204,7 +204,7 @@ More detail: via [issues](https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues
 
 ## License and thanks
 
-The PS5 app (`1.5/`, `ps5cleanup_v1.5.elf`, `PS5Cleanup_App_1.5.zip`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
+The PS5 app (`1.6/`, `ps5cleanup_v1.6.elf`, `PS5Cleanup_App_1.6.zip`) is GPL-3.0-or-later (c) 2026 da_Chris86; the code of the former Windows version is MIT – license text: [LICENSE](LICENSE), third-party components: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 Thanks to [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), the makers of ShadowMountPlus and PS5Upload and [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (QR code library).
 

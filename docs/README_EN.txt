@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.5 by da_Chris86
+﻿PS5 CLEANUP 1.6 by da_Chris86
 =============================
 
 Brings a jailbroken PS5 back to a freshly-set-up state - without
@@ -8,12 +8,12 @@ licenses, system software or the disc drive pairing. For all PS5 models
 
 WHICH FILE IS WHICH? - PLEASE READ FIRST!
 -----------------------------------------
-  ps5cleanup_v1.5.elf ...... the PS5 app. It starts in TEST MODE ("TEST
+  ps5cleanup_v1.6.elf ...... the PS5 app. It starts in TEST MODE ("TEST
                             MODE" at the top): it shows everything and
                             deletes nothing. It only deletes once you
                             switch test mode off in the Options AND
                             explicitly confirm the deletion.
-  PS5Cleanup_App_1.5.zip ... OPTIONAL, separate download: PS5 Cleanup as
+  PS5Cleanup_App_1.6.zip ... OPTIONAL, separate download: PS5 Cleanup as
                             an app with its own tile under Media (needs
                             ShadowMount+). The app brings the ELF with
                             it: just tap the tile, it starts PS5 Cleanup
@@ -43,8 +43,7 @@ TWO WAYS
     much space is free afterwards.
 
 TESTED on a PS5 Pro (CFI-7021) with firmware 12.00. According to your
-feedback, PS5 Cleanup runs on firmware 4.03 to 13.60. For 7.61 and 9.00
-there is no mostly positive feedback yet that PS5 Cleanup works there.
+feedback, PS5 Cleanup runs on firmware 4.03 to 13.60.
 
 FEEDBACK
   At the end PS5 Cleanup briefly asks whether everything worked - it is
@@ -60,7 +59,7 @@ FEEDBACK
 
 HOW TO USE (PS5 app, directly on the PS5)
 -----------------------------------------
-1. Load your jailbreak and start ps5cleanup_v1.5.elf with your payload
+1. Load your jailbreak and start ps5cleanup_v1.6.elf with your payload
    loader or Payload Manager. No USB drive needed - if one is plugged in,
    the log is saved there.
    In the Payload Manager it also works as its own source: Settings ->
@@ -109,17 +108,23 @@ CONTROL IN A BROWSER (on your phone or PC)
   browser. When PS5 Cleanup quits, the page is gone too.
 
 AS AN APP (optional, with ShadowMount+)
-  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.5.zip to
+  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.6.zip to
      /data/homebrew/ on your PS5 (FTP or file manager).
   2. ShadowMount+ adds the tile "PS5 Cleanup" under Media.
+     ShadowMount+ must be running for this - if you deleted ShadowMount
+     tiles with PS5 Cleanup, load ShadowMount+ again or restart the PS5.
   3. Tap the tile - done. The app brings PS5 Cleanup (the ELF) with it
      and starts it by itself through the jailbreak's ELF loader (port
      9021). You no longer need to load an ELF yourself. If PS5 Cleanup is
      already running, the app connects to it directly.
-  New version: load the newer ELF once - the app brings itself up to date
-  (app files and the ELF inside it), no copying needed.
+  New version: load the newer ELF once from the top folder of a USB
+  stick or through the Payload Manager - the app brings itself up to
+  date (app files and the ELF inside it), no copying needed. If the app
+  is open at that moment, the update follows once you close it. If the
+  ELF is only sent over the network to the ELF loader, the ELF inside
+  the app stays old - the app then tells you what to do.
   If the ELF loader does not answer, the tile shows "PS5 Cleanup not
-  started". Then load ps5cleanup_v1.5.elf yourself as usual - the app
+  started". Then load ps5cleanup_v1.6.elf yourself as usual - the app
   continues by itself. If the console shows "CE-107750-0" when you tap
   the tile, the launch permission is missing: set the permissions of the
   folder PSCL00001 and everything in it to 777 in your FTP program - or
@@ -144,13 +149,77 @@ UPDATES
   that it really is PS5 Cleanup) and goes where PS5 Cleanup is now.
   "Yes, replace" (recommended) deletes the old file only after the new
   one is fully checked; "No, keep both" puts it next to it. If anything
-  goes wrong, the old version stays unchanged. Nothing is started
-  automatically: quit PS5 Cleanup and then start the new file.
+  goes wrong, the old version stays unchanged. Afterwards "Start the new
+  version" starts the new version right away - the old one quits. Only
+  the file just checked is started. This button exists from 1.6 on; when
+  updating from 1.5 to 1.6, quit PS5 Cleanup and start the new file
+  yourself.
   Updating from 1.2: the updater in 1.2 may put the new file next to the
   old one instead of replacing it. In that case simply delete the old file
   ps5cleanup_v1.2.elf yourself. From 1.3 on, the update replaces it
   properly.
 
+
+NEW IN 1.6
+----------
+New
+- Start the new version right away: after "Get update", the button
+  "Start the new version" starts the version you just downloaded - on
+  the TV, in the app and in the browser. Only the checked, unchanged
+  file is started. Applies to updates from 1.6 on.
+- ShadowMount+ backports: every backport is its own entry in the block
+  of its game. While the game is installed or its game file is in a
+  ShadowMount+ search folder, the backport stays locked. Once the game
+  is gone, it is offered as a leftover.
+
+Improved
+- Every deleted entry is checked again: if a program recreates something
+  right away, the entry shows as "partly removed".
+- Fewer "content unclear" entries: the most common leftovers from your
+  feedback now show up with their program (e.g. VIVR, Playtendoh,
+  EglantinePS5, Itemzflow, Y2JB Installer, Orbit Store, garlic-savemgr,
+  Leonida Loader, LegacyJB, PS5SX2, ViceTuner, PS5 Download Manager,
+  Prospero Manager).
+- The download folder of Overdrive and Jobee'sLair (/data/downloads) is
+  named as such.
+- Payload Manager: a program file whose name says nothing belongs to its
+  program through its folder.
+- Emulator folders with your games, keys and saves are red and can only
+  be selected one by one.
+- Games are found more thoroughly: also inside program folders and
+  deeper in folders on the USB drive and the M.2.
+- Scanning with progress: reading the program files is its own step with
+  a percentage (feedback #812).
+- Deleting large entries: PS5 Cleanup shows how long an entry has been
+  running and how many files it has. Long names are no longer cut off.
+- If a folder is only briefly unreadable, PS5 Cleanup tries up to three
+  times.
+- Less memory: a file that is read in full now needs its size in memory
+  only once instead of up to three times (feedback #866). If a file is
+  too large, PS5 Cleanup says so instead of crashing.
+- The background part is now called ps5cleanup.elf instead of
+  payload.elf - under the old name it could be caught by tools that
+  close programs with that name.
+- Start: if a previous instance does not quit, the start waits at most
+  30 seconds.
+
+Fixed
+- Program folders that only their program may open (e.g. from isShelf,
+  Padrino Store, Jobee'sLair, BlackBox) stayed with "Permission denied".
+  PS5 Cleanup now deletes them as their owner (feedback #843, #1039).
+- The app could crash from lack of memory with very many entries.
+- App update while the app is open: the app files were renewed while it
+  was running. Now the update waits until the app is closed.
+- Unreadable folders stopped the scan or caused "Error in the process".
+  They are now locked (feedback #899, #1095, #234). If the folder of a
+  tile cannot be read, its updates and add-ons stay untouched as well -
+  also on the M.2 and the extended storage.
+- If only an empty folder was left after deleting, PS5 Cleanup stopped
+  for safety. Now it says exactly that (feedback #969).
+- A tile could not be removed from the list if one of its paths was
+  already gone (feedback #364).
+- The Windows recycle bin on the USB drive was read as a program.
+- "Did you know?": "your biggest game" only knew the selected games.
 
 NEW IN 1.5
 ----------
@@ -225,7 +294,7 @@ Fixed
 Known limitation: an add-on or update on the M.2 SSD or a USB drive
 that belongs to a ShadowMount game with its tile on the internal SSD
 does not show up yet. After the game is deleted it appears as a
-leftover at the next check. Planned for 1.6.
+leftover at the next check. Noted for a later version.
 
 NEW IN 1.4
 ----------
@@ -464,9 +533,11 @@ Result
 
 Log
   Options, "Save log" shows the log (Square) and saves it to the USB
-  drive - at any time, even without deleting anything and in test mode. As
-  soon as something is deleted, PS5 Cleanup also saves it as a file by
-  itself (ps5cleanup_log_<date>_<time>.txt): on the USB drive; if there is
+  drive - at any time, even without deleting anything and in test mode.
+  PS5 Cleanup also saves it as a file by itself
+  (ps5cleanup_log_<date>_<time>.txt) - with a USB drive right at start,
+  otherwise at the latest before deleting. If it cannot be saved anywhere,
+  PS5 Cleanup does not delete. It is saved on the USB drive; if there is
   none, or it is full or not writable, on the internal storage in the
   folder /data/PS5-Cleanup-Logs; if that is full too, on the M.2 in the
   folder PS5-Cleanup-Logs. Every run gets its own file. Up to 1.3 the
@@ -554,7 +625,7 @@ Language
   English.
 
 Files
-  ps5cleanup_v1.5.elf          the PS5 app (starts in test mode)
+  ps5cleanup_v1.6.elf          the PS5 app (starts in test mode)
   README_EN.txt                this guide (English)
   LIESMICH.txt                 this guide (German)
   LEEME.txt                    this guide (Spanish)
@@ -564,7 +635,7 @@ Files
                                license of the former Windows version
   SHA256.txt                   checksums of the files
   Separate download (optional):
-  PS5Cleanup_App_1.5.zip       the app with its own tile, starts PS5
+  PS5Cleanup_App_1.6.zip       the app with its own tile, starts PS5
                                Cleanup by itself (see AS AN APP)
   The source code is on GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup

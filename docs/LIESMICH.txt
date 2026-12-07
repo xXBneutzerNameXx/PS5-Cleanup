@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.5 by da_Chris86
+﻿PS5 CLEANUP 1.6 by da_Chris86
 =============================
 
 Bringt eine PS5 mit Jailbreak in einen Zustand wie frisch eingerichtet -
@@ -8,12 +8,12 @@ und die Laufwerks-Kopplung fasst das Programm nicht an. Für alle PS5-Modelle
 
 WELCHE DATEI IST WAS? - BITTE ZUERST LESEN!
 -------------------------------------------
-  ps5cleanup_v1.5.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
+  ps5cleanup_v1.6.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
                             steht "TESTMODUS"): Sie zeigt alles an und
                             löscht nichts. Gelöscht wird erst, wenn du den
                             Testmodus in den Optionen ausschaltest UND das
                             Löschen ausdrücklich bestätigst.
-  PS5Cleanup_App_1.5.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
+  PS5Cleanup_App_1.6.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
                             App mit eigener Kachel unter Medien (braucht
                             ShadowMount+). Die App bringt die ELF mit:
                             Kachel antippen genügt, sie startet PS5
@@ -44,9 +44,7 @@ ZWEI WEGE
     Platz danach frei ist.
 
 GETESTET auf einer PS5 Pro (CFI-7021) mit Firmware 12.00. Laut euren
-Rückmeldungen läuft PS5 Cleanup auf Firmware 4.03 bis 13.60. Für 7.61
-und 9.00 gibt es noch keine überwiegend positiven Rückmeldungen, dass
-PS5 Cleanup dort funktioniert.
+Rückmeldungen läuft PS5 Cleanup auf Firmware 4.03 bis 13.60.
 
 RÜCKMELDUNGEN
   Am Ende fragt PS5 Cleanup kurz, ob alles geklappt hat - freiwillig,
@@ -63,7 +61,7 @@ RÜCKMELDUNGEN
 
 SO GEHT'S (PS5-App, direkt auf der PS5)
 ---------------------------------------
-1. Jailbreak laden und ps5cleanup_v1.5.elf über deinen Payload-Lader
+1. Jailbreak laden und ps5cleanup_v1.6.elf über deinen Payload-Lader
    oder den Payload Manager starten. Ein USB-Laufwerk ist nicht nötig -
    steckt eins, kommt das Protokoll darauf.
    Im Payload Manager geht es auch als eigene Quelle: Settings -> Manage
@@ -116,21 +114,28 @@ IM BROWSER BEDIENEN (am Handy oder PC)
   PS5 Cleanup ist auch die Seite weg.
 
 ALS APP (freiwillig, mit ShadowMount+)
-  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.5.zip nach /data/homebrew/
+  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.6.zip nach /data/homebrew/
      auf die PS5 kopieren (FTP oder Dateimanager).
   2. ShadowMount+ trägt die Kachel "PS5 Cleanup" unter Medien ein.
+     Dafür muss ShadowMount+ laufen - hast du mit PS5 Cleanup
+     ShadowMount-Kacheln gelöscht, ShadowMount+ erst wieder laden oder
+     die PS5 neu starten.
   3. Kachel antippen - fertig. Die App bringt PS5 Cleanup (die ELF) mit
      und startet es selbst über den ELF-Loader des Jailbreaks (Port 9021).
      Du musst keine ELF mehr von Hand laden. Läuft PS5 Cleanup schon,
      verbindet sich die App direkt damit.
   Antwortet der ELF-Loader nicht, steht in der Kachel "PS5 Cleanup nicht
-  gestartet". Dann ps5cleanup_v1.5.elf wie gewohnt selbst laden - die App
+  gestartet". Dann ps5cleanup_v1.6.elf wie gewohnt selbst laden - die App
   macht danach von selbst weiter. Meldet die Konsole beim Antippen
   "CE-107750-0", fehlt das Start-Recht: im FTP-Programm für den Ordner
   PSCL00001 samt Inhalt die Rechte auf 777 setzen - oder einmal die ELF
   laden, sie setzt die Rechte selbst.
-  Neue Version: die neuere ELF einmal laden - die App bringt sich selbst
-  auf den neuen Stand (App-Dateien und die ELF darin), kein Kopieren nötig.
+  Neue Version: die neuere ELF einmal aus dem Hauptordner des USB-Sticks
+  oder über den Payload Manager laden - die App bringt sich selbst auf
+  den neuen Stand (App-Dateien und die ELF darin), kein Kopieren nötig.
+  Ist die App dabei geöffnet, folgt das Update, sobald du sie schließt.
+  Wird die ELF nur übers Netz an den ELF-Loader geschickt, bleibt die
+  ELF in der App alt - die App sagt dann, was zu tun ist.
   Unten rechts steht, ob du in der App oder in der ELF bist.
   Ist die App installiert, läuft eine von Hand geladene ELF nur im
   Hintergrund - bedient wird über die App. Willst du wieder nur die ELF
@@ -153,13 +158,84 @@ UPDATES
   jetzt liegt. "Ja, ersetzen" (empfohlen) löscht die alte Datei erst,
   wenn die neue fertig geprüft ist; "Nein, zusätzlich ablegen" legt sie
   daneben. Geht etwas schief, bleibt die alte Version unverändert.
-  Gestartet wird nichts von selbst: PS5 Cleanup beenden und danach die
-  neue Datei starten.
+  Danach startet "Neue Version starten" die neue Version gleich - die
+  alte beendet sich dabei. Gestartet wird nur die eben geprüfte Datei.
+  Diesen Knopf gibt es ab 1.6; beim Update von 1.5 auf 1.6: PS5 Cleanup
+  beenden und die neue Datei selbst starten.
   Update von 1.2 aus: Der Updater in 1.2 kann die neue Datei neben die
   alte legen, statt sie zu ersetzen. Dann die alte Datei
   ps5cleanup_v1.2.elf einfach selbst löschen. Ab 1.3 ersetzt das Update
   richtig.
 
+
+NEU IN 1.6
+----------
+Neu
+- Neue Version direkt starten: Nach "Update holen" startet der Knopf
+  "Neue Version starten" die eben geladene Version sofort - am
+  Fernseher, in der App und im Browser. Gestartet wird nur die geprüfte,
+  unveränderte Datei. Gilt für Updates ab 1.6.
+- Backports von ShadowMount+: Jeder Backport steht als eigener Eintrag
+  im Block seines Spiels. Solange das Spiel installiert ist oder seine
+  Spieldatei in einem Suchordner von ShadowMount+ liegt, bleibt der
+  Backport gesperrt. Ist das Spiel weg, wird er als Rest angeboten.
+
+Verbessert
+- Jeder gelöschte Eintrag wird nachgeprüft: Legt ein Programm etwas
+  sofort wieder an, steht er als "teilweise entfernt" da.
+- Weniger "Inhalt unklar": Die häufigsten Reste aus den Rückmeldungen
+  stehen jetzt bei ihrem Programm (u. a. VIVR, Playtendoh, EglantinePS5,
+  Itemzflow, Y2JB Installer, Orbit Store, garlic-savemgr, Leonida
+  Loader, LegacyJB, PS5SX2, ViceTuner, PS5 Download Manager, Prospero
+  Manager).
+- Der Download-Ordner von Overdrive und Jobee'sLair (/data/downloads)
+  wird als solcher benannt.
+- Payload Manager: Eine Programmdatei, deren Name nichts verrät, gehört
+  über ihren Ordner zu ihrem Programm.
+- Emulator-Ordner mit deinen Spielen, Schlüsseln und Spielständen sind
+  rot und nur einzeln wählbar.
+- Spiele werden gründlicher gefunden: auch in Programmordnern und tiefer
+  in Ordnern auf USB-Laufwerk und M.2.
+- Nachschauen mit Fortschritt: Das Lesen der Programmdateien ist ein
+  eigener Schritt mit Prozentanzeige (Rückmeldung #812).
+- Löschen großer Einträge: PS5 Cleanup zeigt, seit wann ein Eintrag
+  läuft und wie viele Dateien er hat. Lange Namen werden nicht mehr
+  abgeschnitten.
+- Ist ein Ordner nur kurz nicht lesbar, versucht PS5 Cleanup es bis zu
+  dreimal.
+- Weniger Arbeitsspeicher: Eine ganz gelesene Datei braucht nur noch
+  einmal statt bis zu dreimal ihre Größe an Arbeitsspeicher (Rückmeldung
+  #866). Ist eine Datei zu groß, meldet PS5 Cleanup das, statt
+  abzustürzen.
+- Der Hintergrundteil heißt jetzt ps5cleanup.elf statt payload.elf -
+  unter dem alten Namen konnte er von Werkzeugen, die so benannte
+  Programme beenden, mit erwischt werden.
+- Start: Beendet sich eine vorherige Instanz nicht, wartet der Start
+  höchstens 30 Sekunden.
+
+Behoben
+- Programmordner, die nur ihrem Programm gehören (z. B. von isShelf,
+  Padrino Store, Jobee'sLair, BlackBox), blieben mit "Permission denied"
+  stehen. PS5 Cleanup löscht sie jetzt als ihr Besitzer (Rückmeldungen
+  #843, #1039).
+- Die App konnte bei sehr vielen Einträgen wegen Speichermangels
+  abstürzen.
+- App-Update bei geöffneter App: Die Dateien der App wurden erneuert,
+  während sie lief. Jetzt wartet das Update, bis die App geschlossen
+  ist.
+- Nicht lesbare Ordner brachen das Nachschauen ab oder lösten "Fehler im
+  Ablauf" aus. Sie werden jetzt gesperrt (Rückmeldungen #899, #1095,
+  #234). Ist der Ordner einer Kachel nicht lesbar, bleiben ihre Updates
+  und Zusatzinhalte ebenfalls unangetastet - auch auf der M.2 und dem
+  erweiterten Speicher.
+- Blieb nach dem Löschen nur ein leerer Ordner stehen, hielt PS5 Cleanup
+  mit einem Sicherheitsstopp an. Jetzt steht genau das da (Rückmeldung
+  #969).
+- Eine Kachel ließ sich nicht austragen, wenn einer ihrer Pfade schon
+  fehlte (Rückmeldung #364).
+- Der Windows-Papierkorb auf dem USB-Laufwerk wurde als Programm
+  gelesen.
+- "Wusstest du?": "dein größtes Spiel" kannte nur die gewählten Spiele.
 
 NEU IN 1.5
 ----------
@@ -236,7 +312,8 @@ Behoben
 Bekannte Einschränkung: Ein Zusatzinhalt oder Update auf M.2-SSD oder
 USB-Laufwerk, das zu einem ShadowMount-Spiel mit Kachel auf der internen
 SSD gehört, erscheint noch nicht. Nach dem Löschen des Spiels taucht es
-beim nächsten Nachschauen als Rest auf. Geplant für 1.6.
+beim nächsten Nachschauen als Rest auf. Vorgemerkt für eine spätere
+Version.
 
 NEU IN 1.4
 ----------
@@ -494,8 +571,10 @@ Ergebnis
 Protokoll
   Optionen, "Protokoll speichern" zeigt das Protokoll (Quadrat) und
   speichert es auf das USB-Laufwerk - jederzeit, auch ohne Löschen und im
-  Testmodus. Sobald gelöscht wird, speichert PS5 Cleanup es zusätzlich von
-  selbst als Datei (ps5cleanup_log_<Datum>_<Uhrzeit>.txt): auf dem
+  Testmodus. Außerdem speichert PS5 Cleanup es von selbst als Datei
+  (ps5cleanup_log_<Datum>_<Uhrzeit>.txt) - mit USB-Laufwerk gleich beim
+  Start, sonst spätestens vor dem Löschen. Lässt es sich nirgends
+  speichern, löscht PS5 Cleanup nicht. Gespeichert wird auf dem
   USB-Laufwerk; fehlt es oder ist es voll oder nicht beschreibbar, auf der
   internen Platte im Ordner /data/PS5-Cleanup-Logs; ist auch die voll, auf
   der M.2 im Ordner PS5-Cleanup-Logs. Jeder Lauf bekommt eine eigene
@@ -586,7 +665,7 @@ Sprache
   und Portugiesisch ist das Protokoll Englisch.
 
 Dateien
-  ps5cleanup_v1.5.elf          die PS5-App (startet im Testmodus)
+  ps5cleanup_v1.6.elf          die PS5-App (startet im Testmodus)
   LIESMICH.txt                 diese Anleitung
   README_EN.txt                diese Anleitung auf Englisch
   LEEME.txt                    diese Anleitung auf Spanisch
@@ -596,7 +675,7 @@ Dateien
                                MIT-Lizenz der früheren Windows-Fassung
   SHA256.txt                   Prüfsummen der Dateien
   Eigener Download (freiwillig):
-  PS5Cleanup_App_1.5.zip       die App mit eigener Kachel, startet PS5
+  PS5Cleanup_App_1.6.zip       die App mit eigener Kachel, startet PS5
                                Cleanup selbst (siehe ALS APP)
   Den Quellcode gibt es auf GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup

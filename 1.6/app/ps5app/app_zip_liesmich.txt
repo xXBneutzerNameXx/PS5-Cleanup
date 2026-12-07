@@ -1,0 +1,30 @@
+PS5 Cleanup {VERSION} - App (English below)
+
+1. Kopiere den Ordner PSCL00001 per FTP oder Dateimanager nach /data/homebrew/. ShadowMount+ trägt die Kachel "PS5 Cleanup" unter Medien ein -
+   dafür muss ShadowMount+ laufen (nach dem Löschen von ShadowMount-Kacheln mit PS5 Cleanup erst wieder laden oder die PS5 neu starten).
+2. Kachel antippen - fertig. Die App bringt PS5 Cleanup (die ELF) mit und startet es selbst über den ELF-Loader des Jailbreaks
+   (Port 9021). Eine eigene ELF musst du nicht mehr laden.
+3. Meldet die Konsole beim Start "CE-107750-0", fehlt das Start-Recht: setze im FTP-Programm für den Ordner PSCL00001 samt Inhalt
+   die Rechte auf 777 - oder lade einmal die ELF (ps5cleanup_v{VERSION}.elf), sie setzt die Rechte selbst.
+4. Antwortet der ELF-Loader nicht, steht dort "PS5 Cleanup nicht gestartet". Dann die ELF selbst laden, über den
+   Payload-Lader oder den Payload Manager - die App macht danach von selbst weiter.
+5. Solange die App installiert ist, läuft eine von Hand geladene ELF nur im Hintergrund - bedient wird über die App.
+6. Update: die neuere ELF einmal aus dem Hauptordner des USB-Sticks oder über den Payload Manager laden - die App bringt sich
+   selbst auf den neuen Stand. Wird die ELF nur übers Netz an den ELF-Loader geschickt, bleibt die ELF in der App alt; die App sagt dann, was zu tun ist.
+7. Entfernen: in der App Optionen -> "PS5 Cleanup deinstallieren" (entfernt alles, auch die Kachel). Danach läuft die ELF
+   wieder allein.
+
+1. Copy the folder PSCL00001 to /data/homebrew/ via FTP or a file manager. ShadowMount+ adds the tile "PS5 Cleanup" under Media -
+   ShadowMount+ must be running for this (after deleting ShadowMount tiles with PS5 Cleanup, load it again or restart the PS5).
+2. Tap the tile - done. The app brings PS5 Cleanup (the ELF) with it and starts it by itself through the jailbreak's ELF loader
+   (port 9021). You no longer need to load an ELF yourself.
+3. If the console shows "CE-107750-0" at start, the launch permission is missing: set the permissions of the folder PSCL00001 and
+   everything in it to 777 in your FTP program - or load the ELF (ps5cleanup_v{VERSION}.elf) once, it sets them itself.
+4. If the ELF loader does not answer, the app shows "PS5 Cleanup not started". Then load the ELF yourself with your payload
+   loader or the Payload Manager - the app continues by itself.
+5. While the app is installed, an ELF loaded by hand only runs in the background - you use it through the app.
+6. Update: load the newer ELF once from the top folder of a USB stick or through the Payload Manager - the app brings itself
+   up to date.
+   If the ELF is only sent over the network to the ELF loader, the ELF inside the app stays old; the app then tells you what to do.
+7. To remove: in the app, Options -> "Uninstall PS5 Cleanup" (removes everything, including the tile). After that the ELF
+   runs on its own again.
