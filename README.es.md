@@ -214,6 +214,6 @@ Gracias a [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonio
 
 Gracias a todos los que ayudan con registros y comentarios, y a todos los que confían en PS5 Cleanup.
 
-Desarrollado por da_Chris86 con Claude (Anthropic). Revisión de código independiente: OpenAI Codex. Idea, requisitos y pruebas en la consola real: da_Chris86.
+Desarrollado por da_Chris86 con Claude (Anthropic). Revisión de código independiente: Claude Code. Idea, requisitos y pruebas en la consola real: da_Chris86.
 
 **Uso bajo tu propia responsabilidad: lo eliminado desaparece para siempre.** Haz antes una copia de las partidas guardadas, fotos, videos y todo lo que sea importante para ti. Proyecto comunitario no oficial, sin relación con Sony. PlayStation y PS5 son marcas comerciales de Sony Interactive Entertainment Inc.

@@ -705,5 +705,5 @@ versão para Windows está sob a licença MIT. Detalhes e componentes de
 outros autores em HINWEISE_LIZENZEN.txt.
 
 Desenvolvido por da_Chris86 com Claude (Anthropic). Revisão de código
-independente: OpenAI Codex. A ideia, os requisitos e os testes no
+independente: Claude Code. A ideia, os requisitos e os testes no
 console real são de da_Chris86.

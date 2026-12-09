@@ -715,5 +715,5 @@ Windows version is licensed under the MIT License. Details and components
 by other authors in HINWEISE_LIZENZEN.txt.
 
 Developed by da_Chris86 with Claude (Anthropic). Independent code review:
-OpenAI Codex. Idea, requirements and the tests on the real console come
+Claude Code. Idea, requirements and the tests on the real console come
 from da_Chris86.

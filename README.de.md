@@ -238,7 +238,7 @@ Die PS5-App (`1.7/`, `ps5cleanup_v1.7.elf`, `PS5Cleanup_App_1.7.zip`) steht unte
 
 Danke an alle, die mit Protokollen und Rückmeldungen helfen – und für euer Vertrauen in PS5 Cleanup.
 
-Entwickelt von da_Chris86 mit Claude (Anthropic). Unabhängige Code-Prüfung: OpenAI Codex. Idee, Vorgaben und die Tests an der echten Konsole kommen von mir.
+Entwickelt von da_Chris86 mit Claude (Anthropic). Unabhängige Code-Prüfung: Claude Code. Idee, Vorgaben und die Tests an der echten Konsole kommen von mir.
 
 **Benutzung auf eigene Gefahr – Gelöschtes ist endgültig weg.** Spielstände, Bilder, Videos und alles andere, was dir wichtig ist, vorher sichern.
 Inoffizielles Community-Projekt, keine Verbindung zu Sony. PlayStation und PS5 sind Marken von Sony Interactive Entertainment Inc.

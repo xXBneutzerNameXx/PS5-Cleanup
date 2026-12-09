@@ -768,7 +768,7 @@ Windows-Fassung steht unter der MIT-Lizenz. Details und Bestandteile
 anderer Urheber in HINWEISE_LIZENZEN.txt.
 
 Entwickelt von da_Chris86 mit Claude (Anthropic). Unabhängige
-Code-Prüfung: OpenAI Codex. Idee, Vorgaben und die Tests an der echten
+Code-Prüfung: Claude Code. Idee, Vorgaben und die Tests an der echten
 Konsole kommen von da_Chris86.
 
 This is an unofficial, independent community project by da_Chris86. It is

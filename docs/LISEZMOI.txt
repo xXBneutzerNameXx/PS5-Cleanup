@@ -591,5 +591,5 @@ l'ancienne version Windows est sous licence MIT. Détails et composants
 d'autres auteurs dans HINWEISE_LIZENZEN.txt.
 
 Développé par da_Chris86 avec Claude (Anthropic). Revue de code
-indépendante : OpenAI Codex. L'idée, les exigences et les tests sur la
+indépendante : Claude Code. L'idée, les exigences et les tests sur la
 vraie console viennent de da_Chris86.

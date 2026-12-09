@@ -570,5 +570,5 @@ codice della vecchia versione per Windows è distribuito sotto la licenza
 MIT. Dettagli e componenti di altri autori in HINWEISE_LIZENZEN.txt.
 
 Sviluppato da da_Chris86 con Claude (Anthropic). Revisione del codice
-indipendente: OpenAI Codex. L'idea, i requisiti e i test sulla vera
+indipendente: Claude Code. L'idea, i requisiti e i test sulla vera
 console sono di da_Chris86.
