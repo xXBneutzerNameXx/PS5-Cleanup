@@ -1,0 +1,61 @@
+# Ausnahmen für test/doku/pruef_anleitungen.py: Sprache<TAB>zitierter Begriff<TAB>Grund (Pflicht)
+# z. B.: de	Datenbank neu aufbauen	Sonys Menü im abgesicherten Modus, kein Text der App
+de	Datenbank neu aufbauen	Sonys Menü im abgesicherten Modus, kein Text der App
+de	DATENBANK NEU AUFBAUEN	Überschrift der Anleitung zu Sonys Menüpunkt
+de	PS5 zurücksetzen	Sonys Menü, kein Text der App
+de	Systemsoftware neu installieren	Sonys Menü, kein Text der App
+de	CE-107750-0	Fehlercode der Konsole
+de	Permission denied	Fehlermeldung des Systems (steht so im Protokoll)
+de	ALS APP	Abschnitt dieser Anleitung
+de	RÜCKMELDUNGEN	Abschnitt dieser Anleitung
+de	Wusstest du?	Überschrift der Warte-Hinweise (vom Prüfskript nicht als Text der App erkannt)
+de	1 Datei / 1 Ordner	Verlauf NEU IN 1.5: beschreibt die damalige Korrektur
+de	1 Dateien / 1 Ordnern	Verlauf NEU IN 1.5: der alte, falsche Text
+de	Bleibt (gesperrt)	Verlauf NEU IN 1.5: Text der App zu jener Version
+de	teilweise gelöscht	Verlauf NEU IN 1.5: Text der App zu jener Version
+en	Rebuild Database	Sony's menu in safe mode, not an app text
+en	REBUILD DATABASE	heading of this guide about Sony's menu item
+en	Reset PS5	Sony's menu, not an app text
+en	Reinstall System Software	Sony's menu, not an app text
+en	CE-107750-0	error code of the console
+en	Permission denied	system error message (as in the log)
+en	AS AN APP	section of this guide
+en	Did you know?	heading of the waiting hints (not found as an app text by the check)
+en	1 file / 1 folder	history NEW IN 1.5: describes the fix back then
+en	1 files / 1 folders	history NEW IN 1.5: the old, wrong text
+en	Stays (locked)	history NEW IN 1.5: app text of that version
+en	partly deleted	history NEW IN 1.5: app text of that version
+en	Error in the process	history NEW IN 1.6: the former error text
+es	Reconstruir base de datos	menú de Sony en modo seguro, no es texto de la app
+es	RECONSTRUIR BASE DE DATOS	título de esta guía sobre el menú de Sony
+es	Restablecer PS5	menú de Sony, no es texto de la app
+es	CE-107750-0	código de error de la consola
+es	Permission denied	mensaje de error del sistema (así en el registro)
+es	COMO APP	sección de esta guía
+es	¿Sabías que...?	título de los consejos de espera (la comprobación no lo encuentra como texto de la app)
+es	Error en el proceso	historial NOVEDADES EN 1.6: el antiguo texto de error
+es	eliminada en parte	historial NOVEDADES EN 1.6: texto de esa versión
+es	eliminado en parte	historial NOVEDADES EN 1.5: texto de esa versión
+es	intento 2 de 3	historial NOVEDADES EN 1.5: el texto antiguo
+pt	Recriar banco de dados	menu da Sony no modo de segurança, não é texto do app
+pt	RECRIAR BANCO DE DADOS	título deste guia sobre o menu da Sony
+pt	Redefinir PS5	menu da Sony, não é texto do app
+pt	CE-107750-0	código de erro do console
+pt	Permission denied	mensagem de erro do sistema (assim no registro)
+pt	COMO APP	seção deste guia
+pt	Você sabia?	título das dicas de espera (a verificação não o encontra como texto do app)
+pt	o seu maior jogo	histórico NOVIDADES NA 1.6: dica daquela versão
+pt	Erro no processo	histórico NOVIDADES NA 1.6: o antigo texto de erro
+pt	excluída em parte	histórico NOVIDADES NA 1.6: texto daquela versão
+pt	excluído em parte	histórico NOVIDADES NA 1.5: texto daquela versão
+pt	tentativa 2 de 3	histórico NOVIDADES NA 1.5: o texto antigo
+fr	Reconstruire la base de données	menu de Sony en mode sans échec, pas un texte de l'application
+fr	RECONSTRUIRE LA BASE DE DONNÉES	titre de ce guide sur le menu de Sony
+fr	Réinitialiser la PS5	menu de Sony, pas un texte de l'application
+fr	Réinstaller le logiciel système	menu de Sony, pas un texte de l'application
+fr	Permission denied	message d'erreur du système (tel quel dans le journal)
+it	Ricostruisci database	menu di Sony in modalità provvisoria, non è un testo dell'app
+it	RICOSTRUISCI DATABASE	titolo di questa guida sul menu di Sony
+it	Ripristina la PS5	menu di Sony, non è un testo dell'app
+it	Reinstalla il software di sistema	menu di Sony, non è un testo dell'app
+it	Permission denied	messaggio di errore del sistema (così nel registro)

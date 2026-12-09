@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.6 by da_Chris86
+﻿PS5 CLEANUP 1.7 by da_Chris86
 =============================
 
 Brings a jailbroken PS5 back to a freshly-set-up state - without
@@ -8,12 +8,12 @@ licenses, system software or the disc drive pairing. For all PS5 models
 
 WHICH FILE IS WHICH? - PLEASE READ FIRST!
 -----------------------------------------
-  ps5cleanup_v1.6.elf ...... the PS5 app. It starts in TEST MODE ("TEST
+  ps5cleanup_v1.7.elf ...... the PS5 app. It starts in TEST MODE ("TEST
                             MODE" at the top): it shows everything and
                             deletes nothing. It only deletes once you
                             switch test mode off in the Options AND
                             explicitly confirm the deletion.
-  PS5Cleanup_App_1.6.zip ... OPTIONAL, separate download: PS5 Cleanup as
+  PS5Cleanup_App_1.7.zip ... OPTIONAL, separate download: PS5 Cleanup as
                             an app with its own tile under Media (needs
                             ShadowMount+). The app brings the ELF with
                             it: just tap the tile, it starts PS5 Cleanup
@@ -40,7 +40,8 @@ TWO WAYS
     licenses are never touched, and the Jailbreak section always stays.
     You add the M.2 and extended storage one by one. Beforehand it shows
     exactly how many games and entries are deleted on each drive and how
-    much space is free afterwards.
+    much space is free afterwards. Tiles whose game stays on another drive
+    are counted separately.
 
 TESTED on a PS5 Pro (CFI-7021) with firmware 12.00. According to your
 feedback, PS5 Cleanup runs on firmware 4.03 to 13.60.
@@ -59,7 +60,7 @@ FEEDBACK
 
 HOW TO USE (PS5 app, directly on the PS5)
 -----------------------------------------
-1. Load your jailbreak and start ps5cleanup_v1.6.elf with your payload
+1. Load your jailbreak and start ps5cleanup_v1.7.elf with your payload
    loader or Payload Manager. No USB drive needed - if one is plugged in,
    the log is saved there.
    In the Payload Manager it also works as its own source: Settings ->
@@ -108,7 +109,7 @@ CONTROL IN A BROWSER (on your phone or PC)
   browser. When PS5 Cleanup quits, the page is gone too.
 
 AS AN APP (optional, with ShadowMount+)
-  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.6.zip to
+  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.7.zip to
      /data/homebrew/ on your PS5 (FTP or file manager).
   2. ShadowMount+ adds the tile "PS5 Cleanup" under Media.
      ShadowMount+ must be running for this - if you deleted ShadowMount
@@ -124,7 +125,7 @@ AS AN APP (optional, with ShadowMount+)
   ELF is only sent over the network to the ELF loader, the ELF inside
   the app stays old - the app then tells you what to do.
   If the ELF loader does not answer, the tile shows "PS5 Cleanup not
-  started". Then load ps5cleanup_v1.6.elf yourself as usual - the app
+  started". Then load ps5cleanup_v1.7.elf yourself as usual - the app
   continues by itself. If the console shows "CE-107750-0" when you tap
   the tile, the launch permission is missing: set the permissions of the
   folder PSCL00001 and everything in it to 777 in your FTP program - or
@@ -159,6 +160,61 @@ UPDATES
   ps5cleanup_v1.2.elf yourself. From 1.3 on, the update replaces it
   properly.
 
+
+NEW IN 1.7
+----------
+New
+- French and Italian in the ELF, the app and browser control. The
+  language follows your PS5; Square on the start screen switches it.
+- Locked folders are taken over: if PS5 Cleanup gets stuck at a folder
+  inside a program folder - neither by itself nor as its owner - it
+  becomes the owner, opens it and deletes it. On every level and for
+  every owner, with no special rule for single tools. If the folder stays
+  for another reason, it gets its owner and permissions back. Sony areas
+  and mounted folders stay off-limits. Every takeover is in the log.
+- Start page: what is new instead of the download list, "How it works"
+  as three tiles.
+
+Improved
+- "Clean up everything" counts the same on every drive: the games whose
+  data really goes and, separately, tiles whose game stays elsewhere
+  (e.g. on the USB stick). The warning uses the same numbers.
+- Older logs stay after a selection and are listed one by one under PS5
+  Cleanup - you decide if they go (see Log under DETAILS).
+- Tiles with a shared game group (e.g. two tiles of one tool) now show up
+  when no files are left. They are removed through Sony.
+- Half-registered tiles without files: if Sony refuses, PS5 Cleanup takes
+  them out of Sony's list itself - now also with a package ID, but only
+  if no file is left on any drive.
+- Triggers that other tools leave in Sony's list only hold back the
+  removal if they concern the tables PS5 Cleanup changes (#1290, #1098).
+  If a tile stays on purpose, the log gives the reason (#1277).
+- A program file ending in -PS5 (e.g. nexHEN-PS5.elf) stands with its
+  data folder under Apps.
+- Updates and add-ons on the M.2 or extended storage stand in the block
+  of their ShadowMount game (the known limitation of 1.5 and 1.6).
+- Program folders with a non-empty backup folder (e.g. backup,
+  savexport, dump) are red.
+- The app update also renews name and picture of the tile.
+- Copies of system folders (NPXS...) on the M.2 or USB can be deleted,
+  unless they are mounted.
+- PS5 LiteJB is recognised as a jailbreak entry point.
+- Long names move to a second line, get smaller first and only then
+  shortened.
+
+Fixed
+- Folders with unusual permissions stayed with "Permission denied" or a
+  safety stop: root folders with permissions 000 (#1293), read-only
+  folders, the collection folder homebrew without a program ID (#1189)
+  and folders with mixed owners. Now they go on the first try.
+- An empty read-only folder on the USB drive stayed (#1293).
+- Scanning could hang while the log was written to a slow drive.
+- Log: some lines were half translated in Spanish, Portuguese, French
+  and Italian. It is now German or English throughout.
+
+Known limitation: a tool that keeps running in the background (e.g.
+nexHEN) creates its folder again right away, so its entry is only partly
+removed. Restart the PS5, don't load the tool, delete again.
 
 NEW IN 1.6
 ----------
@@ -418,7 +474,7 @@ IMPORTANT
 - If the program reports an error while scanning, nothing is deleted -
   just scan again. Better to cancel than to delete with an incomplete
   list.
-- If an M.2 is installed but the program reports "no M.2 found": do not
+- If an M.2 is installed but the program reports "No M.2 SSD found": do not
   delete, restart the PS5 instead.
 - Use at your own risk. Errors are possible. Back up saved data, pictures,
   videos and anything else important to you first.
@@ -435,10 +491,11 @@ Disc drive pairing
   The program reads and shows the pairing status. It never touches system
   software or system settings. The original PS5 has a built-in drive
   without pairing, Digital Editions have none.
-  The display tells apart: "Paired online", "Factory paired", "Paired",
-  "No pairing", "Pairing not finished" and "Unpairing not finished"
-  (started but not completed) and "Not queried" (no valid answer). The
-  PS5 cannot tell whether a drive was ever paired with another console.
+  The display tells apart: "Disc drive paired (online)", "Disc drive
+  paired (factory)", "Disc drive paired", "No disc drive paired", "Pairing
+  not finished" and "Unpairing not finished" (started but not completed)
+  and "Pairing not readable" (no valid answer). The PS5 cannot tell
+  whether a drive was ever paired with another console.
 
 Closing programs
   When it starts, PS5 Cleanup closes the game that is currently open -
@@ -504,15 +561,15 @@ Playden
 
 Jailbreak protection
   The entry points your jailbreak starts from are detected and never
-  ticked automatically - neither by selecting the whole area nor by
-  "Clean up everything". Ticking or deleting them shows a warning.
-  Detected: YouTube (Y2JB), Netflix ('N Hack), Lua jailbreak (the known
-  Lua games and their saves), PS2 save jailbreak (Okage, Star Wars Racer
-  Revenge, Jak X), Ren'Py jailbreak (yarpe), WebKit Autoloader (tile and
-  the browser's offline storage, also PSH5/Goldengames) and the browser
-  storage. Only what the jailbreak needs to start is protected. Jailbreak
-  tools (etaHEN, Payload Manager, autoloader settings, update packages,
-  ELF files) stay selectable as usual.
+  ticked automatically - neither by selecting the whole area nor by "Clean
+  up everything". Ticking or deleting them shows a warning. Detected:
+  YouTube (Y2JB), Netflix ('N Hack), Lua jailbreak (the known Lua games
+  and their saves), PS2 save jailbreak (Okage, Star Wars Racer Revenge,
+  Jak X), Ren'Py jailbreak (yarpe), PS5 LiteJB, WebKit Autoloader (tile
+  and the browser's offline storage, also PSH5/Goldengames) and the
+  browser storage. Only what the jailbreak needs to start is protected.
+  Jailbreak tools (etaHEN, Payload Manager, autoloader settings, update
+  packages, ELF files) stay selectable as usual.
 
 Test mode
   At start, test mode is on and "TEST MODE" is shown at the top. The app
@@ -532,9 +589,9 @@ Result
   right below it. "Try again" scans again and ticks exactly what is left.
 
 Log
-  Options, "Save log" shows the log (Square) and saves it to the USB
-  drive - at any time, even without deleting anything and in test mode.
-  PS5 Cleanup also saves it as a file by itself
+  Options, "Save log" shows the log (Square) and saves it to the USB drive
+  - at any time, even without deleting anything and in test mode. PS5
+  Cleanup also saves it as a file by itself
   (ps5cleanup_log_<date>_<time>.txt) - with a USB drive right at start,
   otherwise at the latest before deleting. If it cannot be saved anywhere,
   PS5 Cleanup does not delete. It is saved on the USB drive; if there is
@@ -542,13 +599,15 @@ Log
   folder /data/PS5-Cleanup-Logs; if that is full too, on the M.2 in the
   folder PS5-Cleanup-Logs. Every run gets its own file. Up to 1.3 the
   folders were called PS5-Cleanup-Protokolle - old logs are treated the
-  same way. The folders are never offered for deletion. If PS5 Cleanup
-  removes itself completely (Uninstall, or "Remove" at the end), its logs
-  on the internal storage and the M.2 go with it - those on the USB drive
-  always stay. If the removal does not fully work, all logs stay. Only
-  "Clean up everything" removes old logs on the internal storage - never
-  the current one, never those on the USB drive or the M.2. Fetch them
-  over FTP or with a file manager.
+  same way. The folders themselves are never offered for deletion; older
+  logs in them are listed one by one under PS5 Cleanup and only go if you
+  tick them - never the current one. If PS5 Cleanup removes itself
+  completely (Uninstall, or "Remove" at the end), its logs on the internal
+  storage and the M.2 go with it - those on the USB drive always stay. If
+  the removal does not fully work, all logs stay. "Clean up everything"
+  removes old logs on the internal storage and the M.2 as well - never the
+  current one, never those on the USB drive. Fetch them over FTP or with a
+  file manager.
 
 Privacy - what PS5 Cleanup keeps and sends
   On the PS5, PS5 Cleanup keeps nothing except its own tile (and the
@@ -618,24 +677,26 @@ System folder
   left over are deleted there - never Sony's files.
 
 Language
-  The language follows the PS5 system language (German, Spanish or
-  Portuguese, otherwise English). Square on the start screen switches it
-  (Deutsch -> English -> Español -> Português), also after scanning
-  (then it scans again). With Spanish and Portuguese the log is in
-  English.
+  The language follows the PS5 system language (German, Spanish,
+  Portuguese, French or Italian, otherwise English). Square on the start
+  screen switches it (Deutsch -> English -> Español -> Português ->
+  Français -> Italiano), also after scanning (then it scans again). With
+  Spanish, Portuguese, French and Italian the log is in English.
 
 Files
-  ps5cleanup_v1.6.elf          the PS5 app (starts in test mode)
+  ps5cleanup_v1.7.elf          the PS5 app (starts in test mode)
   README_EN.txt                this guide (English)
   LIESMICH.txt                 this guide (German)
   LEEME.txt                    this guide (Spanish)
   LEIAME.txt                   this guide (Portuguese)
+  LISEZMOI.txt                 this guide (French)
+  LEGGIMI.txt                  this guide (Italian)
   LICENSE                      the license of the PS5 app (GPL-3.0)
   HINWEISE_LIZENZEN.txt        components by other authors and the MIT
                                license of the former Windows version
   SHA256.txt                   checksums of the files
   Separate download (optional):
-  PS5Cleanup_App_1.6.zip       the app with its own tile, starts PS5
+  PS5Cleanup_App_1.7.zip       the app with its own tile, starts PS5
                                Cleanup by itself (see AS AN APP)
   The source code is on GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup
