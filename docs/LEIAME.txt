@@ -8,12 +8,12 @@ modelos de PS5 (PS5, Slim, Pro, com unidade de disco ou Digital Edition).
 
 QUAL ARQUIVO É QUAL? - LEIA ISTO PRIMEIRO!
 ------------------------------------------
-  ps5cleanup_v1.7.elf ...... o app para o PS5. Ele inicia no MODO TESTE
+  ps5cleanup_v1.8.elf ...... o app para o PS5. Ele inicia no MODO TESTE
                             ("MODO TESTE" no topo): mostra tudo e não
                             exclui nada. Só exclui quando você desativa o
                             modo de teste em Opções E confirma a exclusão
                             de forma explícita.
-  PS5Cleanup_App_1.7.zip ... OPCIONAL, download separado: o PS5 Cleanup
+  PS5Cleanup_App_1.8.zip ... OPCIONAL, download separado: o PS5 Cleanup
                             como app com ícone próprio em Mídia (precisa
                             do ShadowMount+). O app traz o ELF dentro:
                             basta tocar no ícone e ele inicia o PS5
@@ -30,6 +30,12 @@ IMPORTANTE: NADA DE "RECRIAR BANCO DE DADOS"
   necessária.
 - NUNCA escolha "Redefinir PS5" nem "Redefinir PS5 (Reinstalar software
   do sistema)".
+- Melhor resultado: reinicie o PS5, carregue só o seu jailbreak e inicie
+  o PS5 Cleanup - sem ShadowMount, Kraken Mount ou outros payloads do
+  seu autoloader. O PS5 Cleanup fecha sozinho os programas em execução
+  antes de excluir, mas se o ShadowMount não parar a tempo, tudo o que
+  diz respeito ao ShadowMount fica intocado por segurança. Não é um
+  erro: reinicie e exclua de novo.
 
 DUAS FORMAS
   - Escolher eu mesmo: você marca entradas avulsas. Se um jogo ou uma
@@ -46,8 +52,9 @@ DUAS FORMAS
     fica livre depois. Ícones cujo jogo fica em outra unidade são contados
     à parte.
 
-TESTADO em um PS5 Pro (CFI-7021) com firmware 12.00. Segundo os
-comentários recebidos, o PS5 Cleanup funciona com firmware 4.03 a 13.60.
+TESTADO em um PS5 Pro (CFI-7021) com firmware 12.00 e em um segundo PS5
+Pro (CFI-7121) com firmware 13.60. Segundo os comentários recebidos, o
+PS5 Cleanup funciona com firmware 4.03 a 13.60.
 
 COMENTÁRIOS
   No final o PS5 Cleanup pergunta rapidamente se tudo funcionou. É
@@ -63,7 +70,7 @@ COMENTÁRIOS
 
 COMO USAR (app para o PS5, direto no PS5)
 -----------------------------------------
-1. Carregue o seu jailbreak e inicie o ps5cleanup_v1.7.elf com o seu
+1. Carregue o seu jailbreak e inicie o ps5cleanup_v1.8.elf com o seu
    carregador de payloads ou com o Payload Manager. Não precisa de
    pendrive: se houver um conectado, o registro é salvo nele.
    No Payload Manager ele também funciona como fonte própria: Settings ->
@@ -117,7 +124,7 @@ CONTROLE PELO NAVEGADOR (no celular ou no PC)
   some.
 
 COMO APP (opcional, com o ShadowMount+)
-  1. Copie a pasta PSCL00001 de PS5Cleanup_App_1.7.zip para
+  1. Copie a pasta PSCL00001 de PS5Cleanup_App_1.8.zip para
      /data/homebrew/ no seu PS5 (FTP ou gerenciador de arquivos).
   2. O ShadowMount+ adiciona o ícone "PS5 Cleanup" em Mídia.
      Para isso o ShadowMount+ precisa estar rodando: se você excluiu
@@ -134,7 +141,7 @@ COMO APP (opcional, com o ShadowMount+)
   fechá-lo. Se o ELF só for enviado pela rede ao carregador de ELF, o
   ELF dentro do app fica antigo e o app diz o que fazer.
   Se o carregador de ELF não responder, o ícone mostra "PS5 Cleanup não
-  iniciado". Então carregue você mesmo o ps5cleanup_v1.7.elf como sempre
+  iniciado". Então carregue você mesmo o ps5cleanup_v1.8.elf como sempre
   e o app continua sozinho. Se o console mostrar "CE-107750-0" ao tocar
   no ícone, falta a permissão de inicialização: defina as permissões da
   pasta PSCL00001 e de tudo dentro dela como 777 no seu programa de FTP,
@@ -169,6 +176,111 @@ ATUALIZAÇÕES
   novo ao lado do antigo em vez de substituí-lo. Nesse caso exclua você
   mesmo o arquivo antigo ps5cleanup_v1.2.elf. A partir da 1.3 a
   atualização o substitui corretamente.
+
+
+NOVIDADES NA 1.8
+----------------
+Novo
+- Jogos e apps abertos são fechados antes: se um jogo ou app que você
+  quer excluir ainda estiver aberto, o PS5 Cleanup o fecha antes de
+  excluir. O próprio PS5 Cleanup continua aberto.
+- Programas e dados atribuídos com mais precisão: arquivos de programa
+  que um app coloca fora da própria pasta agora aparecem no bloco desse
+  app, como o motor do PS5 Backup Center ou o auxiliar do Roblox. Isso é
+  reconhecido pelo próprio arquivo de programa, para qualquer app e sem
+  lista fixa.
+- Atualização do sistema baixada: se houver uma atualização do sistema
+  pronta, mas ainda não instalada, o PS5 Cleanup mostra um aviso e
+  indica a forma da própria Sony para excluí-la (Notificações > OPTIONS
+  > Excluir). O PS5 Cleanup não exclui nada na pasta de atualização.
+- Nomes para restos sem nome: se não restar nenhum nome no console, o
+  PS5 Cleanup usa o nome oficial do jogo ou o nome dos catálogos
+  homebrew ProsperoStore e JobeesLair. A lista vem incluída e é
+  atualizada uma vez por dia quando o PS5 está online. Nenhum dado é
+  enviado.
+- Novidades no app: o quadro "Novidades em …" da página inicial e da
+  janela de atualização vem atualizado do servidor. Sem internet, fica o
+  texto incluído.
+
+Melhorado
+- Navegador igual à TV: página inicial, perguntas, janelas e textos no
+  navegador agora são iguais aos da TV, nos seis idiomas.
+- Restos antigos com data: nos restos de um jogo excluído antes sem
+  passar pela Sony, agora aparece desde quando estão lá.
+- nexHEN e HyperHEN continuam rodando durante a exclusão, como já faziam
+  etaHEN e onionHEN. Até agora eram fechados toda vez, mesmo sem estarem
+  selecionados.
+- Lista de início do autoloader: a pasta ps5_autoloader aparece em
+  Outros e não mais junto a um jailbreak ao qual não pertence.
+- Linha de espera ao verificar: com muitíssimas pastas aparece com menos
+  frequência e diz quanto falta.
+- Resultado mais claro: se algo ficar, o motivo agora aparece completo
+  na entrada, em até quatro linhas. Avisos em vermelho sempre ficam
+  visíveis.
+- klogsrv continua rodando durante a exclusão, como o servidor FTP e o
+  Payload Manager; assim uma captura do log do kernel não é mais
+  interrompida.
+- Quando o ShadowMount não para a tempo: o final diz claramente que não
+  é um erro e o que fazer - em vez de "não pôde ser removida por
+  completo" e o pedido do registro (#1468).
+- ps4mount como app: se o PS5 Cleanup roda como app, o ps4mount não se
+  deixa parar (ele acha que o app é um jogo aberto). O registro agora
+  diz como fazer: fechar o PS5 Cleanup, parar o ps4mount na sua página
+  web (ícone PS4Mount ou navegador, porta 8770) com "Stop (before rest
+  mode)", abrir o PS5 Cleanup e excluir de novo (#1637).
+- A leitura dos programas para após 60 segundos em armazenamento lento,
+  em vez de demorar muito; o registro avisa (#1391).
+
+Corrigido
+- Desligamento brusco do PS5 (todas as versões ELF desde a 1.1): se
+  você saía do PS5 Cleanup como ELF, voltava a ele e depois saía ou o
+  fechava de novo, o PS5 podia desligar na hora. A ELF agora abre a
+  tela dela como um app normal: é o mesmo programa que o app com ícone
+  próprio. Se você aperta o ícone enquanto o PS5 Cleanup já está
+  aberto, ele vem direto para a frente.
+- As opções respondem na hora: a marcação no menu de opções segue cada
+  toque de botão sem atraso (app e ELF).
+- Voltar para uma ELF mais antiga (1.7 ou anterior): primeiro remova o
+  PS5 Cleanup 1.8 (no fim de uma exclusão escolha "Remover"); senão a
+  ELF mais antiga não abre.
+- Um ícone ficava como se o jogo ainda estivesse aberto embora estivesse
+  fechado (#1736): se um programa auxiliar como o Kraken Mount era
+  fechado antes do jogo, as montagens dele ficavam presas na área do
+  jogo. Quando nenhum programa do jogo está mais rodando, o PS5 Cleanup
+  agora libera esses restos e exclui o ícone. Nada dentro deles é
+  apagado.
+- Uma loja não podia ser excluída (Device busy, #1630, #1647, #1368):
+  quando o PS5
+  Cleanup rodava como app enquanto uma loja ou outro app ainda estava
+  aberto, ele segurava seus arquivos. Agora ele é fechado antes de
+  excluir.
+- Jogos antigos ficavam presos (#1443): se o número de um jogo antigo
+  também aparecia como compra em outro jogo (bundle ou versão PS4 e
+  PS5), o PS5 Cleanup não mudava nada. Agora o resto é removido da
+  lista; os dados de compra do outro jogo ficam intocados.
+- O backport ficava após excluir o seu jogo: um backport fica protegido
+  enquanto o seu jogo estiver instalado - mas, ao excluir o jogo, o
+  backport ficava como resto, também com "Limpar tudo". Agora ele vai
+  junto com o seu jogo. Só fica se o jogo ficar (p. ex., uma segunda
+  cópia num M.2 mantido). Ele é excluído por último, e só quando o jogo
+  realmente não existe mais.
+- Pastas com arquivos de atualização restantes de um jogo excluído há
+  muito tempo contavam como jogo e ficavam.
+- Travamento ao verificar a seleção em casos raros.
+- Pastas de ferramentas e coleções às vezes eram atribuídas a um jogo só
+  porque um arquivo nelas citava o seu número (#1363, #1372).
+- Pasta de jogo vazia: quando a Sony removia o ícone mas deixava a pasta
+  vazia, o PS5 Cleanup esperava 5 minutos por jogo. Agora segue após 20
+  segundos e remove a pasta (#1498, #1277).
+- Jogos de PS4 e PS5 ficavam quando o seu número também constava na
+  tabela de conteúdo adicional da Sony, por exemplo por causa de um DLC
+  comprado. Agora o ícone é removido; as linhas de conteúdo adicional
+  ficam intactas, como as notas de compra (#1585, #1670).
+
+Limitações conhecidas
+- Se um jogo aparece num lugar do banco de dados da Sony que o PS5
+  Cleanup ainda não conhece, ele fica de propósito. O registro indica o
+  lugar.
 
 
 NOVIDADES NA 1.7
@@ -654,6 +766,10 @@ Comentários (opcional)
   na Cloudflare:
   https://feedback.ps5cleanup.workers.dev (aviso de privacidade lá, em
   /datenschutz).
+  Se você pedir, seu comentário é apagado: abra um issue no GitHub
+  (https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues) e informe o
+  número dele, mostrado depois do envio (ou, aproximadamente, o horário
+  e o modelo).
 
 Pasta do sistema
   Ícones homebrew criam uma pasta vazia na área do sistema protegida
@@ -673,7 +789,7 @@ Idioma
   espanhol, português, francês e italiano o registro fica em inglês.
 
 Arquivos
-  ps5cleanup_v1.7.elf          o app para o PS5 (inicia no modo teste)
+  ps5cleanup_v1.8.elf          o app para o PS5 (inicia no modo teste)
   LEIAME.txt                   este guia (português)
   LEEME.txt                    este guia (espanhol)
   README_EN.txt                este guia (inglês)
@@ -686,7 +802,7 @@ Arquivos
                                alemão e inglês)
   SHA256.txt                   somas de verificação dos arquivos
   Download separado (opcional):
-  PS5Cleanup_App_1.7.zip       o app com ícone próprio, inicia o PS5
+  PS5Cleanup_App_1.8.zip       o app com ícone próprio, inicia o PS5
                                Cleanup sozinho (veja COMO APP)
   O código-fonte está no GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup

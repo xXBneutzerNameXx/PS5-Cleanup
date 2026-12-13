@@ -1,0 +1,155 @@
+# Homebrew-Namen aus den Rückmeldungen von PS5 Cleanup (Stand 09.12.2026) - nur Nummern, die nicht offiziell vergeben sind,
+# und geprüfte Homebrews auf offiziellen Nummern. "A | B" = zwei Programme mit derselben Nummer (beide werden genannt).
+# Erzeugt von Claude aus der Rückmelde-Datenbank; Spalten: Kennung, Name(n), Zahl der Meldungen
+BORC00007	Crisis evil 2	1
+BORC00014	Street Fighter Beats Of Rage Remix 2	1
+BORC00024	Mega Man War Of the Past	1
+CHRM00000	Chromium PS5	1
+CRST00001	GTA SA MOD KAIZO-2.2 | CRICKET2007	2
+CUSA99900	Streets Of Rage MOD	1
+EMSN00001	EmuSuNi	1
+ETHN13600	etaHEN Toolbox	12
+FAKE10101	Shadow Mount+	2
+FAKE77031	Playden	5
+GRPN00001	Grapnel	1
+LAPY20011	PS5-Xplorer	5
+LAPY20016	Avatar Changer PS5	2
+LAPY69432	EliVier Explorer	1
+LNCH00005	Launcher5	2
+LSOI00001	Los Santos Online Plugin Installer	2
+NAVI00001	Navi5	1
+ORBT00001	Orbit Store	1
+PKGI13337	FPKGi	3
+POOP10001	poopicker	2
+PPSA01453	BlackBox	8
+PPSA09111	Trofy	1
+PPSA11016	Blur5	1
+PPSA11018	PC5	3
+PPSA11453	BlackBox	14
+PPSA16387	HITMAN 3	1
+PPSA20011	PS5-Xplorer	4
+PPSA26370	Subway Surfers	2
+PPSA26371	Geometry Dash Lite	1
+PPSA42674	RPCS3	1
+PPSA47770	Afterglow	1
+PPSA47989	ProsperoSunshine	1
+PPSA50011	PS5X360	7
+PPSA52005	KamTape for PS5	1
+PPSA64064	DK64 Rekongpiled	1
+PPSA67670	PayLoader	1
+PPSA69426	Signal Companion	1
+PPSA71420	HixFlix	1
+PPSA76526	Solanum	1
+PPSA76677	RommPS	2
+PPSA77023	Parasite Eve 2	1
+PPSA78572	Pulsar	1
+PPSA80608	multiMAN	3
+PPSA83600	TrinityX360	2
+PPSA83602	PS5Buddy	1
+PPSA87500	Game Shop	1
+PPSA90121	Call of Duty 3	1
+PPSA90210	Prospero Themes	2
+PPSA92000	RecompStore	7
+PPSA92008	Pokémon Prosperous Platinum	1
+PPSA92878	Breeze	1
+PPSA93004	Dragon Ball Z Budokai 3	1
+PPSA93339	Zelda Ocarina Of Time Oberon | Longshot Oberon	5
+PPSA94004	Grand Theft Auto IV	2
+PPSA94011	Pokopia PS5	2
+PPSA95290	Mortal Kombat Komplete Edition	2
+PPSA95310	Army of Two: The Devil's Cartel	1
+PPSA96024	Chiral-FTP	1
+PPSA97358	XPSemu	2
+PPSA97510	PSXS5	1
+PPSA97630	TorBox Downloader	1
+PPSA97979	Home Screen Manager	3
+PPSA98260	SmartTube	6
+PPSA98427	CD Player	1
+PPSA98510	SwanStationPS5	1
+PPSA98515	EglantinePS5	1
+PPSA98520	FuckDLPSGame Store	1
+PPSA99000	ProsperoStore	10
+PPSA99001	ProsperoRadio	1
+PPSA99003	ProsperoTV	2
+PPSA99004	ProsperoAI	1
+PPSA99008	ProsperoEden | Prospero.Eden Encore	4
+PPSA99016	ProsperoEden	1
+PPSA99020	Second Coat: London	1
+PPSA99025	Longshot	5
+PPSA99030	Forever Launcher	1
+PPSA99039	EVO Player	1
+PPSA99050	Homebrew UI Lab	1
+PPSA99051	PS5Library	1
+PPSA99058	Overdrive	5
+PPSA99059	Padrino Store | Slipstream	12
+PPSA99061	Spot5	1
+PPSA99062	ORION Media Center	1
+PPSA99064	Mupen64Plus PS5	1
+PPSA99079	BGH - BawertL's Game Hub	1
+PPSA99109	Prospero Explorer	1
+PPSA99169	RetroArch	5
+PPSA99170	MihawkOS	1
+PPSA99171	Need for Speed - Underground 2 # GBA	1
+PPSA99177	Orbit Store	10
+PPSA99180	PKG Folderizer | Port World	10
+PPSA99186	ProsperoEden Switch UI	1
+PPSA99193	Mario Kart World: Pit Stop	2
+PPSA99198	LONGSHOT PLUS	6
+PPSA99200	Donkey Kong Bananza	3
+PPSA99203	PS5SX2	4
+PPSA99207	Parallax Browser	1
+PPSA99210	GBCXY	1
+PPSA99230	Reload PS2 Disc	2
+PPSA99232	Onimusha - Warlords	1
+PPSA99247	PSFlyCast	1
+PPSA99255	Grand Theft Auto: San Andreas	1
+PPSA99257	PS5 Browser	2
+PPSA99288	Nuvio Max'd	2
+PPSA99303	PS5SX3	2
+PPSA99310	Mario 64	1
+PPSA99318	Art Swap	1
+PPSA99320	Ship of Harkinian	2
+PPSA99332	Uncharted 2: Among Thieves™	1
+PPSA99350	Steam Remote Play	1
+PPSA99360	PS5-ECAM | PS5CEMU-HAR	2
+PPSA99420	Kodi | LZ4 Compression	4
+PPSA99471	Jobee'sLair	6
+PPSA99474	Twispero	1
+PPSA99484	Lamplight	1
+PPSA99501	YouTube TV	1
+PPSA99505	Jelly5	1
+PPSA99541	isShelf	1
+PPSA99562	Patch Radar	1
+PPSA99576	PS5SD	1
+PPSA99581	PS5LM Plus	1
+PPSA99594	Alembic	1
+PPSA99600	Cloud Play	2
+PPSA99606	GETSU RAIDER	1
+PPSA99620	TLOZ Ocarina of Time 4k	1
+PPSA99643	sm64coopdx	1
+PPSA99670	Link's Awakening	1
+PPSA99690	Forza Horizon	1
+PPSA99764	Porpoise	1
+PPSA99810	PSBox Cloud Gaming	1
+PPSA99842	Trophy Manager	2
+PPSA99850	Vitrine	2
+PPSA99922	Snes9x PS5	1
+PPSA99991	YouTube Max’d	2
+PPSA99996	Nuvio Pro	1
+PPSA99997	Nuvio	1
+PPSA99998	Pegasus DL+	3
+PRWB00001	ProsperoWeb	2
+PSLB09999	PS5 Library	1
+PSPL47000	PS Play 3.0	1
+PSPS69691	Elf Arsenal	2
+RLPS10001	Relapse	5
+RLPS10003	dr.yenyen	1
+RLPS10004	Payload Host	3
+SCUS00000	Friday Night Funkin'	1
+SLES53857	Need For Speed Most Wanted Mustafaa lee	1
+SLES55636	PES 2011 By Mustafa	1
+SLIB00001	Spectrum Library	1
+SLUS00067	Castlevania	1
+SLUS21207	Dragon Quest VIII: Journey of the Cursed King	1
+SLUS21678	DBZ - Crossover V5	1
+SMSR00002	Sonic SMS Remake 2	1

@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.7 by da_Chris86
+﻿PS5 CLEANUP 1.8 by da_Chris86
 =============================
 
 Remet une PS5 jailbreakée dans l'état d'une console fraîchement
@@ -9,13 +9,13 @@ Slim, Pro, avec lecteur de disque ou en Digital Edition).
 
 QUEL FICHIER SERT À QUOI ? - À LIRE EN PREMIER !
 -----------------------------------------------
-  ps5cleanup_v1.7.elf ...... l'application pour la PS5. Elle démarre en
+  ps5cleanup_v1.8.elf ...... l'application pour la PS5. Elle démarre en
                             MODE TEST ("MODE TEST" en haut) : elle montre
                             tout et ne supprime rien. Elle ne supprime
                             que si tu désactives le mode test dans les
                             Options ET que tu confirmes expressément la
                             suppression.
-  PS5Cleanup_App_1.7.zip ... FACULTATIF, téléchargement séparé : PS5
+  PS5Cleanup_App_1.8.zip ... FACULTATIF, téléchargement séparé : PS5
                             Cleanup en tant qu'application avec sa propre
                             vignette dans Multimédia (nécessite
                             ShadowMount+). L'application apporte l'ELF
@@ -34,6 +34,12 @@ IMPORTANT : PAS DE "RECONSTRUIRE LA BASE DE DONNÉES"
   reconstruction n'est pas nécessaire.
 - Ne choisis JAMAIS "Réinitialiser la PS5" ni "Réinstaller le logiciel
   système".
+- Meilleur résultat : redémarre la PS5, charge seulement ton jailbreak
+  et lance PS5 Cleanup - sans ShadowMount, Kraken Mount ni autres
+  payloads de ton autoloader. PS5 Cleanup ferme lui-même les programmes
+  en cours avant de supprimer, mais si ShadowMount ne s'arrête pas à
+  temps, tout ce qui concerne ShadowMount reste intact par sécurité. Ce
+  n'est pas une erreur : redémarre et supprime à nouveau.
 
 DEUX FAÇONS DE FAIRE
   - Choisir moi-même : coche des entrées une par une. Si un jeu ou un
@@ -51,8 +57,9 @@ DEUX FAÇONS DE FAIRE
     ensuite. Les vignettes dont le jeu reste sur un autre stockage sont
     comptées à part.
 
-TESTÉ sur une PS5 Pro (CFI-7021) avec le firmware 12.00. D'après vos
-retours, PS5 Cleanup fonctionne du firmware 4.03 au 13.60.
+TESTÉ sur une PS5 Pro (CFI-7021) avec le firmware 12.00 et sur une
+deuxième PS5 Pro (CFI-7121) avec le firmware 13.60. D'après vos retours,
+PS5 Cleanup fonctionne du firmware 4.03 au 13.60.
 
 TON AVIS
   À la fin, PS5 Cleanup demande brièvement si tout a fonctionné - c'est
@@ -68,7 +75,7 @@ TON AVIS
 
 MODE D'EMPLOI (application PS5, directement sur la PS5)
 -------------------------------------------------------
-1. Charge ton jailbreak et lance ps5cleanup_v1.7.elf avec ton chargeur
+1. Charge ton jailbreak et lance ps5cleanup_v1.8.elf avec ton chargeur
    de payloads ou le Payload Manager. Pas besoin de clé USB - s'il y en
    a une, le journal y est enregistré.
    Dans le Payload Manager, cela marche aussi comme source à part :
@@ -125,7 +132,7 @@ COMMANDE PAR NAVIGATEUR (sur ton téléphone ou ton PC)
   PS5 Cleanup se ferme, la page disparaît aussi.
 
 EN TANT QU'APPLICATION (facultatif, avec ShadowMount+)
-  1. Copie le dossier PSCL00001 de PS5Cleanup_App_1.7.zip dans
+  1. Copie le dossier PSCL00001 de PS5Cleanup_App_1.8.zip dans
      /data/homebrew/ sur ta PS5 (FTP ou gestionnaire de fichiers).
   2. ShadowMount+ ajoute la vignette PS5 Cleanup dans Multimédia.
      ShadowMount+ doit tourner pour cela - si tu as supprimé des vignettes
@@ -144,7 +151,7 @@ EN TANT QU'APPLICATION (facultatif, avec ShadowMount+)
   l'application reste l'ancien - l'application t'indique alors quoi
   faire.
   Si le chargeur d'ELF ne répond pas, la vignette affiche "PS5 Cleanup
-  non démarré". Charge alors ps5cleanup_v1.7.elf toi-même comme
+  non démarré". Charge alors ps5cleanup_v1.8.elf toi-même comme
   d'habitude - l'application continue toute seule. Si la console affiche
   le code d'erreur CE-107750-0 quand tu touches la vignette, il manque
   l'autorisation de lancement : mets les droits du dossier PSCL00001 et
@@ -177,6 +184,118 @@ MISES À JOUR
   Ensuite "Lancer la nouvelle version" démarre tout de suite la nouvelle
   version - l'ancienne se ferme. Seul le fichier qui vient d'être vérifié
   est lancé.
+
+
+NOUVEAUTÉS DE LA 1.8
+--------------------
+Nouveau
+- Les jeux et apps ouverts sont fermés avant : si un jeu ou une app que
+  tu veux supprimer est encore ouvert, PS5 Cleanup le ferme avant de
+  supprimer. PS5 Cleanup lui-même reste ouvert.
+- Programmes et données attribués plus précisément : les fichiers de
+  programme qu'une app dépose hors de son propre dossier apparaissent
+  maintenant dans le bloc de cette app, comme le moteur de PS5 Backup
+  Center ou l'assistant de Roblox. C'est reconnu grâce au fichier de
+  programme lui-même, pour chaque app et sans liste fixe.
+- Mise à jour système téléchargée : si une mise à jour système attend
+  mais n'est pas encore installée, PS5 Cleanup affiche un avertissement
+  et indique la façon de Sony de la supprimer (Notifications > OPTIONS >
+  Supprimer). PS5 Cleanup ne supprime rien dans le dossier de mise à
+  jour.
+- Des noms pour les restes sans nom : s'il ne reste aucun nom sur la
+  console, PS5 Cleanup prend le nom officiel du jeu ou celui des
+  catalogues homebrew ProsperoStore et JobeesLair. La liste est intégrée
+  et mise à jour une fois par jour quand la PS5 est en ligne. Aucune
+  donnée n'est envoyée.
+- Nouveautés dans l'app : l'encadré "Nouveau dans …" de la page
+  d'accueil et de la fenêtre de mise à jour arrive à jour depuis le
+  serveur. Sans internet, le texte intégré reste.
+
+Amélioré
+- Navigateur comme la TV : page d'accueil, questions, fenêtres et textes
+  du navigateur sont maintenant identiques à ceux de la TV, dans les six
+  langues.
+- Anciens restes avec date : pour les restes d'un jeu supprimé autrefois
+  sans passer par Sony, il est maintenant indiqué depuis quand ils sont
+  là.
+- nexHEN et HyperHEN continuent de tourner pendant la suppression, comme
+  etaHEN et onionHEN. Jusqu'ici ils étaient fermés à chaque fois, même
+  s'ils n'étaient pas sélectionnés.
+- Liste de démarrage de l'autoloader : le dossier ps5_autoloader est
+  listé sous Autres et plus auprès d'un jailbreak auquel il n'appartient
+  pas.
+- Ligne d'attente pendant l'analyse : avec énormément de dossiers, elle
+  apparaît moins souvent et indique où en est l'analyse.
+- Résultat plus clair : si quelque chose reste, la raison est maintenant
+  affichée en entier à l'entrée, sur quatre lignes au plus. Les
+  avertissements rouges restent toujours visibles.
+- klogsrv continue de tourner pendant la suppression, comme le serveur
+  FTP et Payload Manager ; une capture du journal du noyau ne
+  s'interrompt donc plus.
+- Quand ShadowMount ne s'arrête pas à temps : la fin dit clairement que
+  ce n'est pas une erreur et ce qu'il faut faire - au lieu de "n'a pas
+  pu être retirée entièrement" et de la demande de journal (#1468).
+- ps4mount comme application : si PS5 Cleanup tourne comme application,
+  ps4mount refuse de s'arrêter (il prend l'application pour un jeu
+  ouvert). Le journal dit maintenant comment faire : fermer PS5 Cleanup,
+  arrêter ps4mount sur sa page web (vignette PS4Mount ou navigateur,
+  port 8770) avec le bouton Stop (before rest mode), rouvrir PS5 Cleanup
+  et supprimer à nouveau (#1637).
+- La lecture des programmes s'arrête après 60 secondes sur un stockage
+  lent au lieu de durer très longtemps ; le journal l'indique (#1391).
+
+Corrigé
+- Arrêt brutal de la PS5 (toutes les versions ELF depuis la 1.1) : si
+  tu quittais PS5 Cleanup en ELF, y revenais puis le quittais ou le
+  fermais à nouveau, la PS5 pouvait s'éteindre aussitôt. L'ELF lance
+  maintenant son écran comme une application normale : c'est le même
+  programme que l'application avec sa propre vignette. Si tu appuies
+  sur la vignette alors que PS5 Cleanup est déjà ouvert, il passe
+  directement au premier plan.
+- Les options réagissent tout de suite : la sélection dans le menu des
+  options suit chaque appui sans délai (application et ELF).
+- Revenir à une ELF plus ancienne (1.7 ou avant) : retire d'abord PS5
+  Cleanup 1.8 (à la fin d'une suppression, choisis « Retirer »), sinon
+  l'ELF plus ancienne ne démarre pas.
+- Une vignette restait avec « le jeu est en cours » alors que le jeu
+  était fermé (#1736) : si un programme d'aide comme Kraken Mount était
+  fermé avant le jeu, ses montages restaient bloqués dans la zone du
+  jeu. Quand plus aucun programme du jeu ne tourne, PS5 Cleanup libère
+  maintenant ces restes et supprime la vignette. Rien n'est supprimé à
+  l'intérieur.
+- Une boutique restait avec « Device busy » (#1630, #1647, #1368) :
+  quand PS5 Cleanup tournait comme application alors qu'une boutique ou
+  une autre app était encore ouverte, celle-ci retenait ses fichiers.
+  Elle est maintenant fermée avant la suppression.
+- D'anciens jeux restaient bloqués (#1443) : si le numéro d'un ancien
+  jeu figurait aussi comme achat dans un autre jeu (bundle ou version
+  PS4 et PS5), PS5 Cleanup ne changeait rien du tout. Maintenant le
+  reste est retiré de la liste ; les données d'achat de l'autre jeu
+  restent intactes.
+- Le backport restait après la suppression de son jeu : un backport est
+  protégé tant que son jeu est installé - mais quand le jeu était
+  supprimé, le backport restait comme reste, même avec "Tout nettoyer".
+  Maintenant il part avec son jeu. Il ne reste que si le jeu reste (p.
+  ex. une deuxième copie sur un M.2 conservé). Il est supprimé en
+  dernier, et seulement quand le jeu a vraiment disparu.
+- Des dossiers avec des fichiers de mise à jour restants d'un jeu
+  supprimé depuis longtemps comptaient comme jeu et restaient.
+- Plantage lors de la vérification de la sélection dans de rares cas.
+- Les dossiers d'outils et de collection étaient parfois attribués à un
+  jeu seulement parce qu'un fichier qu'ils contenaient citait son numéro
+  (#1363, #1372).
+- Dossier de jeu vide : quand Sony retirait la vignette mais laissait le
+  dossier vide, PS5 Cleanup attendait 5 minutes par jeu. Maintenant il
+  continue au bout de 20 secondes et retire le dossier (#1498, #1277).
+- Des jeux PS4 et PS5 restaient quand leur numéro figurait aussi dans la
+  table de contenu additionnel de Sony, par exemple à cause d'un DLC
+  acheté. Maintenant la vignette est retirée ; les lignes de contenu
+  additionnel restent intactes, comme les notes d'achat (#1585, #1670).
+
+Limites connues
+- Si un jeu figure à un endroit de la base de données de Sony que PS5
+  Cleanup ne connaît pas encore, il reste - exprès. Le journal indique
+  l'endroit.
 
 
 NOUVEAUTÉS DE LA 1.7
@@ -538,6 +657,9 @@ Ton avis (facultatif)
   brièvement l'adresse internet - elle n'est pas enregistrée. La page
   tourne sur Cloudflare : https://feedback.ps5cleanup.workers.dev (avis
   de confidentialité là-bas, sous /datenschutz).
+  Sur demande, ton avis est supprimé : ouvre une issue sur GitHub
+  (https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues) et indique son
+  numéro, affiché après l'envoi (ou à peu près l'heure et le modèle).
 
 Dossier système
   Les vignettes homebrew créent un dossier vide dans la zone système
@@ -558,7 +680,7 @@ Langue
   en anglais.
 
 Fichiers
-  ps5cleanup_v1.7.elf          l'application PS5 (démarre en mode test)
+  ps5cleanup_v1.8.elf          l'application PS5 (démarre en mode test)
   LISEZMOI.txt                 ce guide (français)
   README_EN.txt                ce guide (anglais)
   LIESMICH.txt                 ce guide (allemand)
@@ -571,7 +693,7 @@ Fichiers
                                allemand et en anglais)
   SHA256.txt                   sommes de contrôle des fichiers
   Téléchargement séparé (facultatif) :
-  PS5Cleanup_App_1.7.zip       l'application avec sa propre vignette,
+  PS5Cleanup_App_1.8.zip       l'application avec sa propre vignette,
                                lance PS5 Cleanup toute seule (voir EN
                                TANT QU'APPLICATION)
   Le code source est sur GitHub :

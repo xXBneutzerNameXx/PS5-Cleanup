@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.7 by da_Chris86
+﻿PS5 CLEANUP 1.8 by da_Chris86
 =============================
 
 Bringt eine PS5 mit Jailbreak in einen Zustand wie frisch eingerichtet -
@@ -8,12 +8,12 @@ und die Laufwerks-Kopplung fasst das Programm nicht an. Für alle PS5-Modelle
 
 WELCHE DATEI IST WAS? - BITTE ZUERST LESEN!
 -------------------------------------------
-  ps5cleanup_v1.7.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
+  ps5cleanup_v1.8.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
                             steht "TESTMODUS"): Sie zeigt alles an und
                             löscht nichts. Gelöscht wird erst, wenn du den
                             Testmodus in den Optionen ausschaltest UND das
                             Löschen ausdrücklich bestätigst.
-  PS5Cleanup_App_1.7.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
+  PS5Cleanup_App_1.8.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
                             App mit eigener Kachel unter Medien (braucht
                             ShadowMount+). Die App bringt die ELF mit:
                             Kachel antippen genügt, sie startet PS5
@@ -28,6 +28,12 @@ WICHTIG: KEIN "DATENBANK NEU AUFBAUEN"
   installierte Spiele aus PKG-Dateien (PS4 und PS5) - sie müssen danach
   neu installiert werden. Mit PS5 Cleanup ist der Neuaufbau nicht nötig.
 - NIE "PS5 zurücksetzen" oder "Systemsoftware neu installieren" wählen.
+- Bestes Ergebnis: PS5 neu starten, nur den Jailbreak laden und PS5
+  Cleanup starten - ohne ShadowMount, Kraken Mount oder andere Payloads
+  aus dem Autoloader. PS5 Cleanup schließt laufende Programme vor dem
+  Löschen selbst. Hält ShadowMount aber nicht rechtzeitig an, bleibt zur
+  Sicherheit alles unangetastet, was ShadowMount betrifft. Das ist kein
+  Fehler - einfach neu starten und noch einmal löschen.
 
 ZWEI WEGE
   - Selbst auswählen: einzelne Einträge anhaken. Macht ein Spiel oder Tool
@@ -44,8 +50,9 @@ ZWEI WEGE
     Platz danach frei ist. Kacheln, deren Spiel auf einem anderen Speicher
     bleibt, zählen getrennt.
 
-GETESTET auf einer PS5 Pro (CFI-7021) mit Firmware 12.00. Laut euren
-Rückmeldungen läuft PS5 Cleanup auf Firmware 4.03 bis 13.60.
+GETESTET auf einer PS5 Pro (CFI-7021) mit Firmware 12.00 und einer
+zweiten PS5 Pro (CFI-7121) mit Firmware 13.60. Laut euren Rückmeldungen
+läuft PS5 Cleanup auf Firmware 4.03 bis 13.60.
 
 RÜCKMELDUNGEN
   Am Ende fragt PS5 Cleanup kurz, ob alles geklappt hat - freiwillig,
@@ -62,7 +69,7 @@ RÜCKMELDUNGEN
 
 SO GEHT'S (PS5-App, direkt auf der PS5)
 ---------------------------------------
-1. Jailbreak laden und ps5cleanup_v1.7.elf über deinen Payload-Lader
+1. Jailbreak laden und ps5cleanup_v1.8.elf über deinen Payload-Lader
    oder den Payload Manager starten. Ein USB-Laufwerk ist nicht nötig -
    steckt eins, kommt das Protokoll darauf.
    Im Payload Manager geht es auch als eigene Quelle: Settings -> Manage
@@ -115,7 +122,7 @@ IM BROWSER BEDIENEN (am Handy oder PC)
   PS5 Cleanup ist auch die Seite weg.
 
 ALS APP (freiwillig, mit ShadowMount+)
-  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.7.zip nach /data/homebrew/
+  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.8.zip nach /data/homebrew/
      auf die PS5 kopieren (FTP oder Dateimanager).
   2. ShadowMount+ trägt die Kachel "PS5 Cleanup" unter Medien ein.
      Dafür muss ShadowMount+ laufen - hast du mit PS5 Cleanup
@@ -126,7 +133,7 @@ ALS APP (freiwillig, mit ShadowMount+)
      Du musst keine ELF mehr von Hand laden. Läuft PS5 Cleanup schon,
      verbindet sich die App direkt damit.
   Antwortet der ELF-Loader nicht, steht in der Kachel "PS5 Cleanup nicht
-  gestartet". Dann ps5cleanup_v1.7.elf wie gewohnt selbst laden - die App
+  gestartet". Dann ps5cleanup_v1.8.elf wie gewohnt selbst laden - die App
   macht danach von selbst weiter. Meldet die Konsole beim Antippen
   "CE-107750-0", fehlt das Start-Recht: im FTP-Programm für den Ordner
   PSCL00001 samt Inhalt die Rechte auf 777 setzen - oder einmal die ELF
@@ -167,6 +174,110 @@ UPDATES
   alte legen, statt sie zu ersetzen. Dann die alte Datei
   ps5cleanup_v1.2.elf einfach selbst löschen. Ab 1.3 ersetzt das Update
   richtig.
+
+
+NEU IN 1.8
+----------
+Neu
+- Laufende Spiele und Apps werden vorher geschlossen: Ist ein Spiel oder
+  eine App, die gelöscht werden soll, noch geöffnet, schließt PS5
+  Cleanup sie vor dem Löschen. PS5 Cleanup selbst bleibt offen.
+- Programme und Daten genauer zugeordnet: Programmdateien, die eine App
+  außerhalb ihres eigenen Ordners ablegt, stehen jetzt im Block dieser
+  App - etwa die Engine des PS5 Backup Center oder der Helfer von
+  Roblox. Erkannt wird das an der Programmdatei selbst, für jede App,
+  ohne feste Liste.
+- Heruntergeladenes Systemupdate: Liegt ein Systemupdate bereit, ist
+  aber noch nicht installiert, zeigt PS5 Cleanup eine Warnung und nennt
+  Sonys eigenen Weg zum Löschen (Benachrichtigungen > OPTIONS >
+  Löschen). PS5 Cleanup selbst löscht im Update-Ordner nichts.
+- Namen für namenlose Reste: Findet sich auf der Konsole kein Name mehr,
+  nimmt PS5 Cleanup den offiziellen Spielnamen oder den Namen aus den
+  Homebrew-Katalogen ProsperoStore und JobeesLair. Die Liste ist
+  eingebaut und wird einmal am Tag aktualisiert, wenn die PS5 online
+  ist. Dabei werden keine Daten mitgeschickt.
+- Neuigkeiten in der App: Das Kästchen "Neu in …" auf der Startseite und
+  im Update-Fenster kommt aktuell vom Server. Ohne Internet bleibt der
+  eingebaute Text.
+
+Verbessert
+- Browser wie Fernseher: Startseite, Fragen, Fenster und Texte sind im
+  Browser jetzt gleich wie am Fernseher, in allen sechs Sprachen.
+- Alte Reste mit Datum: Bei Resten eines Spiels, das früher an Sony
+  vorbei gelöscht wurde, steht jetzt, seit wann sie liegen.
+- nexHEN und HyperHEN laufen beim Löschen weiter, wie schon etaHEN und
+  onionHEN. Bisher wurden sie jedes Mal beendet, auch wenn sie nicht
+  ausgewählt waren.
+- Autoloader-Startliste: Der Ordner ps5_autoloader steht unter Sonstiges
+  und nicht mehr bei einem Jailbreak, zu dem er nicht gehört.
+- Wartezeile beim Nachschauen: Bei sehr vielen Ordnern erscheint sie
+  seltener und sagt, wie weit das Nachschauen ist.
+- Ergebnis klarer: Bleibt etwas stehen, steht der Grund jetzt
+  vollständig beim Eintrag, auf bis zu vier Zeilen. Rote Warnungen
+  bleiben immer sichtbar.
+- klogsrv läuft beim Löschen weiter, wie FTP-Server und Payload Manager.
+  Eine Mitschrift des Kernel-Protokolls bricht dadurch nicht mehr ab.
+- Wenn ShadowMount nicht rechtzeitig anhält: Das Ende sagt klar, dass
+  das kein Fehler ist und was zu tun ist - statt "ließ sich nicht ganz
+  entfernen" und der Bitte ums Protokoll (#1468).
+- ps4mount als App: Läuft PS5 Cleanup als App, lässt sich ps4mount nicht
+  anhalten (es hält die App für ein offenes Spiel). Das Protokoll sagt
+  jetzt, wie es geht: PS5 Cleanup schließen, ps4mount auf seiner
+  Web-Seite (Kachel PS4Mount oder Browser, Port 8770) mit "Stop (before
+  rest mode)" anhalten, PS5 Cleanup wieder öffnen und noch einmal
+  löschen (#1637).
+- Programme lesen hört auf langsamem Speicher nach 60 Sekunden auf,
+  statt sehr lange zu dauern; das Protokoll sagt es (#1391).
+
+Behoben
+- Harter Absturz der PS5 (alle ELF-Fassungen seit 1.1): Wurde PS5
+  Cleanup als ELF verlassen, zurückgeholt und danach noch einmal
+  verlassen oder beendet, konnte die PS5 sofort ausgehen. Die ELF
+  startet ihre Oberfläche jetzt als ganz normale App - es ist dasselbe
+  Programm wie die App mit eigener Kachel. Drückst du die Kachel,
+  während PS5 Cleanup schon läuft, kommt es direkt nach vorne.
+- Optionen reagieren sofort: Die Markierung im Optionsmenü folgt jedem
+  Tastendruck ohne Verzögerung (App und ELF).
+- Zurück auf eine ältere ELF (1.7 oder früher): erst PS5 Cleanup 1.8
+  entfernen (am Ende einer Löschung "Entfernen" wählen), sonst startet
+  die ältere ELF nicht.
+- Kachel blieb mit "Spiel läuft gerade" stehen, obwohl das Spiel zu war
+  (#1736): Wurde ein Hilfsprogramm wie Kraken Mount vor dem Spiel
+  beendet, blieben seine Einbindungen im Bereich des Spiels hängen.
+  Läuft kein Programm des Spiels mehr, löst PS5 Cleanup diese Reste
+  jetzt und löscht die Kachel. Darin wird nichts gelöscht.
+- Store ließ sich nicht löschen (Device busy, #1630, #1647, #1368): Lief PS5
+  Cleanup als App, während ein Store oder eine andere App noch offen
+  war, hielt diese ihre Dateien fest. Jetzt wird sie vor dem Löschen
+  geschlossen.
+- Alte Spiele blieben hängen (#1443): Stand die Nummer eines alten
+  Spiels auch als Kaufvermerk bei einem anderen Spiel (Bundle oder PS4-
+  und PS5-Fassung), änderte PS5 Cleanup gar nichts. Jetzt wird der Rest
+  ausgetragen, die Kaufdaten des anderen Spiels bleiben unangetastet.
+- Backport blieb nach dem Löschen seines Spiels liegen: Ein Backport ist
+  geschützt, solange sein Spiel installiert ist - wurde das Spiel aber
+  gelöscht, blieb der Backport als Rest liegen, auch bei "Alles
+  bereinigen". Jetzt geht er mit seinem Spiel. Er bleibt nur, wenn das
+  Spiel bleibt (z. B. eine zweite Kopie auf einer behaltenen M.2).
+  Gelöscht wird er zuletzt, und erst wenn das Spiel wirklich weg ist.
+- Ordner mit übrig gebliebenen Update-Dateien eines längst gelöschten
+  Spiels galten als Spiel und blieben liegen.
+- Absturz beim Prüfen der Auswahl in seltenen Fällen.
+- Werkzeug- und Sammelordner wurden manchmal einem Spiel zugeordnet, nur
+  weil eine Datei darin dessen Nummer nannte (#1363, #1372).
+- Leerer Spielordner: Hat Sony die Kachel entfernt, den leeren
+  Spielordner aber stehen lassen, wartete PS5 Cleanup 5 Minuten je
+  Spiel. Jetzt geht es nach 20 Sekunden weiter und entfernt den Ordner
+  (#1498, #1277).
+- PS4- und PS5-Spiele blieben stehen, deren Nummer zusätzlich in Sonys
+  Zusatzinhalt-Tabelle stand, etwa wegen eines gekauften DLC. Jetzt wird
+  die Kachel ausgetragen; die Zusatzinhalt-Zeilen bleiben unangetastet,
+  wie Kaufvermerke (#1585, #1670).
+
+Bekannte Einschränkungen
+- Steht ein Spiel an einer Stelle in Sonys Datenbank, die PS5 Cleanup
+  noch nicht kennt, bleibt es absichtlich. Das Protokoll nennt die
+  Stelle.
 
 
 NEU IN 1.7
@@ -717,6 +828,10 @@ Rückmeldung (freiwillig)
   Internet-Adresse - sie wird nicht gespeichert.
   Die Seite läuft bei Cloudflare: https://feedback.ps5cleanup.workers.dev
   (Datenschutz-Hinweis dort unter /datenschutz).
+  Auf Wunsch wird deine Rückmeldung gelöscht: Schreib dazu ein Issue
+  auf GitHub (https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues)
+  und nenne ihre Nummer, die nach dem Senden angezeigt wird (oder
+  ungefähr Uhrzeit und Modell).
 
 Systemordner
   Homebrew-Kacheln legen im schreibgeschützten Systembereich (/system_ex)
@@ -737,7 +852,7 @@ Sprache
   Italienisch ist das Protokoll Englisch.
 
 Dateien
-  ps5cleanup_v1.7.elf          die PS5-App (startet im Testmodus)
+  ps5cleanup_v1.8.elf          die PS5-App (startet im Testmodus)
   LIESMICH.txt                 diese Anleitung
   README_EN.txt                diese Anleitung auf Englisch
   LEEME.txt                    diese Anleitung auf Spanisch
@@ -749,7 +864,7 @@ Dateien
                                MIT-Lizenz der früheren Windows-Fassung
   SHA256.txt                   Prüfsummen der Dateien
   Eigener Download (freiwillig):
-  PS5Cleanup_App_1.7.zip       die App mit eigener Kachel, startet PS5
+  PS5Cleanup_App_1.8.zip       die App mit eigener Kachel, startet PS5
                                Cleanup selbst (siehe ALS APP)
   Den Quellcode gibt es auf GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup
