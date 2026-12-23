@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.8 by da_Chris86
+﻿PS5 CLEANUP 1.9 by da_Chris86
 =============================
 
 Bringt eine PS5 mit Jailbreak in einen Zustand wie frisch eingerichtet -
@@ -8,12 +8,12 @@ und die Laufwerks-Kopplung fasst das Programm nicht an. Für alle PS5-Modelle
 
 WELCHE DATEI IST WAS? - BITTE ZUERST LESEN!
 -------------------------------------------
-  ps5cleanup_v1.8.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
+  ps5cleanup_v1.9.elf ...... die PS5-App. Sie startet im TESTMODUS (oben
                             steht "TESTMODUS"): Sie zeigt alles an und
                             löscht nichts. Gelöscht wird erst, wenn du den
                             Testmodus in den Optionen ausschaltest UND das
                             Löschen ausdrücklich bestätigst.
-  PS5Cleanup_App_1.8.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
+  PS5Cleanup_App_1.9.zip ... FREIWILLIG, eigener Download: PS5 Cleanup als
                             App mit eigener Kachel unter Medien (braucht
                             ShadowMount+). Die App bringt die ELF mit:
                             Kachel antippen genügt, sie startet PS5
@@ -44,15 +44,19 @@ ZWEI WEGE
     Programm sie gehören, und Sicherungskopien, die Tools angelegt haben.
     Willst du davon etwas behalten, nimm "Selbst auswählen".
     Systemsoftware, Laufwerks-Kopplung, Konto und echte Lizenzen fasst PS5
-    Cleanup nie an, der Bereich Jailbreak bleibt immer. M.2 und
-    erweiterten Speicher schaltest du einzeln dazu. Vorher steht genau da,
+    Cleanup nie an, der Bereich Jailbreak bleibt immer.
+    Die M.2 schaltest du dazu; erweiterter Speicher und USB-Laufwerk
+    werden nie mitgelöscht. Vorher steht genau da,
     wie viele Spiele und Einträge je Speicher gelöscht werden und wie viel
     Platz danach frei ist. Kacheln, deren Spiel auf einem anderen Speicher
     bleibt, zählen getrennt.
 
-GETESTET auf einer PS5 Pro (CFI-7021) mit Firmware 12.00 und einer
-zweiten PS5 Pro (CFI-7121) mit Firmware 13.60. Laut euren Rückmeldungen
-läuft PS5 Cleanup auf Firmware 4.03 bis 13.60.
+GETESTET: 1.9 auf zwei PS5 Pro: CFI-7121 mit Firmware 13.60 und CFI-7021
+mit Firmware 12.00. Laut euren Rückmeldungen läuft PS5 Cleanup auf
+Firmware 4.03 bis 13.60.
+Firmware 14.00 bis 14.22 ist noch nicht getestet. Dort schaut PS5 Cleanup
+nur nach und sichert - Löschen, Zurückholen und Deinstallieren kommen mit
+einem Update. Auf 14.23 und neuer startet PS5 Cleanup noch nicht.
 
 RÜCKMELDUNGEN
   Am Ende fragt PS5 Cleanup kurz, ob alles geklappt hat - freiwillig,
@@ -69,7 +73,7 @@ RÜCKMELDUNGEN
 
 SO GEHT'S (PS5-App, direkt auf der PS5)
 ---------------------------------------
-1. Jailbreak laden und ps5cleanup_v1.8.elf über deinen Payload-Lader
+1. Jailbreak laden und ps5cleanup_v1.9.elf über deinen Payload-Lader
    oder den Payload Manager starten. Ein USB-Laufwerk ist nicht nötig -
    steckt eins, kommt das Protokoll darauf.
    Im Payload Manager geht es auch als eigene Quelle: Settings -> Manage
@@ -81,18 +85,19 @@ SO GEHT'S (PS5-App, direkt auf der PS5)
    Der Testmodus ist an, es wird nichts gelöscht. Stimmt die Liste, den
    Testmodus in den Optionen ausschalten.
 4. Kreuz = "Selbst auswählen": Einträge anhaken, dann Quadrat = "Weiter
-   zum Löschen". Auf der Seite "Bestätigen" steht links, was gelöscht
+   zum Löschen". Auf der Bestätigungsseite steht links, was gelöscht
    wird, rechts, was auf jeden Fall bleibt. Zum Löschen Kreuz 2 Sekunden
    gedrückt halten (Loslassen bricht ab).
-   Oder Dreieck = "Alles bereinigen": mit Kreuz M.2 bzw. erweiterten
-   Speicher dazuschalten, mit Dreieck LÖSCHEN eintippen, dann Dreieck =
+   Oder Dreieck = "Alles bereinigen": mit Kreuz die M.2 dazuschalten,
+   mit Dreieck LÖSCHEN eintippen, dann Dreieck =
    "Bereinigen".
-5. Am Ende zeigt die Ergebnisseite jeden Eintrag. Bleibt etwas übrig,
-   steht der Grund direkt darunter; "Noch einmal versuchen" schaut neu
-   nach und hakt an, was übrig ist. Dann Kreuz = Neu starten (empfohlen)
-   oder Kreis = Beenden - vorher kommt die freiwillige Rückmeldung. Nach
-   dem Neustart den Jailbreak wie gewohnt starten. Keinen
-   Datenbank-Neuaufbau machen (siehe oben).
+5. Am Ende zeigt die Ergebnisseite jeden Eintrag. Ist alles weg: Kreuz =
+   "Neu starten" (empfohlen) oder Kreis = "Beenden". Bleibt etwas übrig,
+   steht der Grund direkt darunter; dann Kreuz = "Noch einmal versuchen"
+   (schaut neu nach und hakt an, was übrig ist), Dreieck = "Fehler melden"
+   oder Kreis = "Beenden". Vor dem Beenden oder Neustart kommt die
+   freiwillige Rückmeldung. Nach dem Neustart den Jailbreak wie gewohnt
+   starten. Keinen Datenbank-Neuaufbau machen (siehe oben).
 
 TASTEN
   Kreuz ............ wählen, Haken setzen, bestätigen
@@ -105,6 +110,9 @@ TASTEN
                      "Nochmal nachschauen"
   L2 / R2 .......... eine Seite weiter
   Rechts / Links ... in einen Block hinein (Teile wählen) bzw. hinaus
+  Touchpad ......... "Sichern & Wiederherstellen" (Backup), von fast jeder
+                     Seite (nicht während Nachschauen/Löschen und nicht
+                     auf der Ergebnisseite)
   Options .......... Optionen; beim Nachschauen und Löschen: Protokoll
   Die Tastenleiste unten zeigt immer, was auf der jeweiligen Seite geht.
 
@@ -113,16 +121,16 @@ IM BROWSER BEDIENEN (am Handy oder PC)
   steht unten rechts auf der Startseite (meist Port 9100; ist er belegt,
   der nächste freie bis 9109) und in den Optionen unter "Bedienung im
   Browser" auch als QR-Code. Handy oder PC müssen im selben Heimnetz sein
-  wie die PS5. Keine Anmeldung, nichts zu installieren.
-  Die Seite zeigt dasselbe wie der Fernseher: dieselben Schritte,
-  derselbe Testmodus, dieselben Bestätigungen ("Löschen" 2 Sekunden
-  gedrückt halten, bei "Alles bereinigen" LÖSCHEN eintippen). Was du im
-  Browser anhakst, sieht man auch am Fernseher; dort steht oben
-  "IM BROWSER", solange jemand im Browser ist. Mit dem Ende von
+  wie die PS5. Keine Anmeldung, nichts zu installieren. Die Seite zeigt
+  dasselbe wie der Fernseher: dieselben Schritte, derselbe Testmodus. Nur
+  das Bestätigen beim Löschen ist anders: Statt Kreuz 2 Sekunden zu
+  halten, setzt du den Haken "Ich habe geprüft, was gelöscht wird" und
+  klickst dann "Jetzt löschen". Bei "Alles bereinigen" LÖSCHEN eintippen.
+  Was du im Browser anhakst, sieht man auch am Fernseher. Mit dem Ende von
   PS5 Cleanup ist auch die Seite weg.
 
 ALS APP (freiwillig, mit ShadowMount+)
-  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.8.zip nach /data/homebrew/
+  1. Den Ordner PSCL00001 aus PS5Cleanup_App_1.9.zip nach /data/homebrew/
      auf die PS5 kopieren (FTP oder Dateimanager).
   2. ShadowMount+ trägt die Kachel "PS5 Cleanup" unter Medien ein.
      Dafür muss ShadowMount+ laufen - hast du mit PS5 Cleanup
@@ -133,7 +141,7 @@ ALS APP (freiwillig, mit ShadowMount+)
      Du musst keine ELF mehr von Hand laden. Läuft PS5 Cleanup schon,
      verbindet sich die App direkt damit.
   Antwortet der ELF-Loader nicht, steht in der Kachel "PS5 Cleanup nicht
-  gestartet". Dann ps5cleanup_v1.8.elf wie gewohnt selbst laden - die App
+  gestartet". Dann ps5cleanup_v1.9.elf wie gewohnt selbst laden - die App
   macht danach von selbst weiter. Meldet die Konsole beim Antippen
   "CE-107750-0", fehlt das Start-Recht: im FTP-Programm für den Ordner
   PSCL00001 samt Inhalt die Rechte auf 777 setzen - oder einmal die ELF
@@ -176,6 +184,117 @@ UPDATES
   richtig.
 
 
+SICHERN & WIEDERHERSTELLEN
+--------------------------
+  Touchpad (in der Tastenleiste "Backup", im Browser der Knopf "Backup")
+  öffnet "Sichern & Wiederherstellen" von fast jeder Seite aus. Nicht
+  während Nachschauen oder Löschen und nicht auf der Ergebnisseite - dort
+  kommt nur ein kurzer Hinweis. Bei einer Frage vor dem Löschen
+  (Bestätigung, LÖSCHEN eintippen) bricht das Touchpad die Frage ab, deine
+  Auswahl bleibt. Die Seite sieht aus wie die Liste beim Bereinigen:
+  Bereiche, Kachelbilder, Haken.
+  - Sichern: Spielstände, Trophäen, Bilder und Videos, Apps und Homebrews
+    samt ihren Daten und Einstellungen - auf das USB-Laufwerk oder die
+    M.2-SSD, im Ordner PS5-Cleanup-Sicherung, getrennt je Konsole. Spiele
+    werden nicht gesichert, der Jailbreak-Einstieg nur, wenn du ihn selbst
+    anhakst. Ohne USB-Laufwerk und ohne M.2 gibt es kein Ziel - dann kommt
+    nur ein Hinweis (der erweiterte Speicher ist kein Ziel). Vorher ist
+    nichts angehakt, du hakst selbst an; schon Gesichertes wird nicht
+    noch einmal kopiert.
+  - Zurückholen (zweiter Reiter, Touchpad): anhaken, was zurück soll. Was
+    auf der PS5 fehlt, kommt dazu. Was dort anders ist, wird durch den Stand aus der Sicherung ersetzt - ist es auf der
+    PS5 neuer, fragt PS5 Cleanup vorher. Trophäen werden nie
+    überschrieben. Holst du später noch etwas dazu, bleibt das vorher
+    Zurückgeholte. Nach "Alles bereinigen" öffnet sich die Seite gleich
+    beim Zurückholen.
+  - Testmodus: Sichern geht auch im Testmodus (es wird nur kopiert, auf
+    der PS5 bleibt alles). Zurückholen geht erst, wenn der Testmodus aus
+    ist - drückst du im Reiter Zurückholen Dreieck, sagt die App, dass der
+    Testmodus an ist und du ihn zum Zurückholen mit der Options-Taste
+    ausschalten musst.
+  - Wurde eine Sicherung nicht fertig (Abbrechen, Ruhemodus, Neustart),
+    sagt PS5 Cleanup das beim nächsten Öffnen - dann einfach noch einmal
+    sichern.
+  - Spielstände behalten in der Sicherung zwei Stände. Mit der
+    Pfeiltaste nach rechts holst du statt des neuesten den Stand davor
+    zurück.
+  - "Sicherung löschen" löscht die Sicherung dieser PS5 ganz - auf dem
+    USB-Laufwerk und der M.2 -, nur nach Rückfrage.
+
+
+NEU IN 1.9
+----------
+Neu
+- Sichern & Wiederherstellen: Spielstände, Trophäen, Bilder und Videos,
+  Apps und Homebrews auf das USB-Laufwerk oder die M.2 sichern und
+  gezielt zurückholen - auch nach "Alles bereinigen". Siehe SICHERN &
+  WIEDERHERSTELLEN.
+- Genauere Zuordnung: Viele Dateien und Ordner, die bisher unter
+  "Sonstiges" standen, gehören jetzt ihrem Programm - erkannt an den
+  Programmdateien selbst und an den Rückmeldungen der Nutzer.
+- "Alles bereinigen" bietet zum Mitlöschen nur noch die M.2 an;
+  erweiterter Speicher und USB-Laufwerk bleiben dabei immer unangetastet.
+- Store-Bildercache und Infos zu Spielen auf USB-Platten: beim einzelnen
+  Anhaken eine Warnung, dass ohne PSN danach Kachelbilder fehlen können.
+- Arabisch, Russisch, Polnisch, Türkisch: die Texte am Fernseher, in der
+  App und im Browser; das Protokoll bleibt Englisch. Die Schrift enthält
+  jetzt Kyrillisch; arabische Buchstaben werden verbunden und von rechts
+  nach links gesetzt.
+- Sammelordner aufgeteilt: Ordner wie games, saves, roms oder backups im
+  Datenordner eines Programms werden in ihre Dinge zerlegt. Was eindeutig
+  zu genau einem Ding gehört, etwa seine Cloud-Kopie, kommt mit in dessen
+  Eintrag. Was zu mehr als einem Ding passen könnte, und Sammelordner mit
+  Verknüpfungen oder sehr vielen Dingen bleiben zur Sicherheit beim
+  Programm.
+- Neue Bereichs-Symbole in der Übersicht.
+- PS5NAS (/data/ps5share) gehört zu seiner Kachel; die Zeile nennt den
+  Passwort-Tresor.
+Verbessert
+- Schneller nachschauen: Mit USB-Laufwerk merkt sich PS5 Cleanup, welche
+  Programmdateien es schon gelesen hat, und liest nur geänderte neu; die
+  Größen werden parallel gezählt. Die Übersicht kommt erst,
+  wenn die Größen gezählt sind (höchstens 30 s - der Rest wird im
+  Hintergrund gezählt).
+- Sichern & Wiederherstellen ohne Ziel: Ohne USB-Laufwerk und ohne M.2
+  zeigt das Touchpad einen Hinweis statt einer leeren Seite. Der
+  erweiterte Speicher ist kein Sicherungsziel.
+- Spiele auf dem erweiterten Speicher: Ihre Kachel-Infos auf der internen
+  SSD stehen jetzt im Block des Spiels.
+- Bilder und Videos ohne App: Sonys Dienst löscht sie nur in einer App.
+  Läuft PS5 Cleanup nur im Hintergrund (App zu, Bedienung im Browser),
+  sagt der Eintrag jetzt genau das - und die Ergebnisseite, wie es geht:
+  PS5 Cleanup über die Kachel öffnen und noch einmal löschen.
+- Spielstand eines laufenden Spiels: Ein Spielstand lässt sich nicht
+  löschen, solange sein Spiel offen ist (auch im Hintergrund). Die
+  Ergebnisseite sagt das jetzt, statt ums Protokoll zu bitten.
+- Ergebnisseite: Zeilen mit Bildern und Videos stehen wie in der Liste da
+  (Spiel und Teil).
+- Kästchen "Neu in …": kommt nur noch vom Server und zeigt so nie eine
+  alte Version.
+- Protokoll nach dem Ruhemodus: War das USB-Laufwerk beim Aufwachen kurz
+  weg, wird die Protokolldatei wieder geöffnet und läuft weiter.
+- Überschriften in allen Sprachen werden richtig großgeschrieben
+  (Polnisch, Türkisch, Russisch), und Größen unter 1 KB sind übersetzt.
+- "PS5 Cleanup" wird nie auf zwei Zeilen getrennt.
+Behoben
+- Hängender USB-Stick: Eine Programmdatei auf einem langsamen oder
+  defekten USB-Stick konnte das Nachschauen minutenlang aufhalten
+  (#2031, #2162). Nach 20 s gilt sie jetzt als nicht lesbar.
+- Ruhemodus beim Nachschauen: Danach konnte bei allem auf dem
+  USB-Laufwerk 0 Byte stehen. PS5 Cleanup wartet nach dem Aufwachen bis
+  zu 30 s auf das Laufwerk und schaut noch einmal nach; kommt es nicht
+  wieder, steht das im Protokoll.
+- Sichern: War Sonys Liste zu einem Eintrag nicht lesbar, galt er
+  trotzdem als gesichert. Jetzt heißt es "nicht gesichert".
+- "Die Tastatur ließ sich nicht öffnen", wenn man im Browser bei "Alles
+  bereinigen" auf Dreieck drückte, bevor LÖSCHEN richtig eingetippt war.
+  Jetzt kommt nur der Hinweis, das Wort einzutippen.
+- Ein Programmordner mit Sicherungsordner darin warnte bei seinem
+  Einstellungs-Eintrag vor Sicherungen, obwohl die Sicherungen schon ein
+  eigener Eintrag waren.
+- Browser und Fernseher: Braucht ein Name drei Zeilen, beginnt der Text
+  darunter tiefer, statt ihn zu berühren.
+
 NEU IN 1.8
 ----------
 Neu
@@ -217,13 +336,13 @@ Verbessert
   bleiben immer sichtbar.
 - klogsrv läuft beim Löschen weiter, wie FTP-Server und Payload Manager.
   Eine Mitschrift des Kernel-Protokolls bricht dadurch nicht mehr ab.
-- Wenn ShadowMount nicht rechtzeitig anhält: Das Ende sagt klar, dass
-  das kein Fehler ist und was zu tun ist - statt "ließ sich nicht ganz
-  entfernen" und der Bitte ums Protokoll (#1468).
+- Wenn ShadowMount nicht rechtzeitig anhält: Die Ergebnisseite sagt
+  klar, dass das kein Fehler ist und was zu tun ist - statt "ließ sich
+  nicht ganz entfernen" und der Bitte ums Protokoll (#1468).
 - ps4mount als App: Läuft PS5 Cleanup als App, lässt sich ps4mount nicht
   anhalten (es hält die App für ein offenes Spiel). Das Protokoll sagt
   jetzt, wie es geht: PS5 Cleanup schließen, ps4mount auf seiner
-  Web-Seite (Kachel PS4Mount oder Browser, Port 8770) mit "Stop (before
+  Webseite (Kachel PS4Mount oder Browser, Port 8770) mit "Stop (before
   rest mode)" anhalten, PS5 Cleanup wieder öffnen und noch einmal
   löschen (#1637).
 - Programme lesen hört auf langsamem Speicher nach 60 Sekunden auf,
@@ -592,10 +711,13 @@ KANN WEG (du wählst aus)
 [7] Jailbreak - nur, was dein Jailbreak zum Starten braucht. Nur einzeln
     wählbar, nie bei "Alles bereinigen".
 Leere Bereiche werden nicht angezeigt. Einträge außerhalb der internen
-SSD (M.2, erweiterter Speicher, USB-Laufwerk): Sind welche gewählt, kommt
-eine eigene Rückfrage. Dateien auf einem USB-Laufwerk sind nur einzeln
-wählbar. Bei "Alles bereinigen" schaltest du M.2 und erweiterten
-Speicher selbst dazu - von sich aus bleiben sie unberührt.
+SSD (M.2, erweiterter Speicher, USB-Laufwerk): Sind welche gewählt,
+kommt eine eigene Rückfrage. Dateien auf einem USB-Laufwerk sind nur
+einzeln wählbar. Bei "Alles bereinigen" schaltest du die M.2 selbst dazu
+- von sich aus bleibt sie unberührt. Der erweiterte Speicher bleibt
+immer unberührt: Spiele darauf bleiben, ihre Kachel-Infos, Kachelbilder,
+Spielstände und Trophäen auf der internen SSD gehen aber mit (ohne PSN
+fehlt danach womöglich das Kachelbild).
 
 
 WICHTIG
@@ -630,7 +752,7 @@ WICHTIG
 - Benutzung auf eigene Gefahr. Fehler sind möglich. Spielstände, Bilder,
   Videos und alles andere, was dir wichtig ist, vorher sichern.
 - Bei Problemen: In den Optionen speichert "Protokoll speichern" das
-  Protokoll auf das USB-Laufwerk (Quadrat zeigt es an). Bitte schick es
+  Protokoll auf dem USB-Laufwerk (Quadrat zeigt es an). Bitte schick es
   mir mit (siehe "RÜCKMELDUNGEN" und "Protokoll" unter DETAILS).
 
 
@@ -708,6 +830,18 @@ Zuordnung (welche Daten gehören zu welcher Kachel?)
   nie über das Programm einer anderen App zugeordnet - ein Programm nennt
   oft fremde Tools, die es nur benutzt.
 
+Sammelordner
+  Legt ein Programm Spiele, Spielstände, ROMs oder Sicherungen in
+  Sammelordnern in seinem Datenordner unter /data ab, etwa games, saves,
+  roms oder backups, ist jedes Ding darin ein eigener Eintrag. Was
+  eindeutig zu genau einem Ding gehört, etwa seine Cloud-Kopie, kommt mit
+  in dessen Eintrag. Was zu mehr als einem Ding passen könnte, bleibt beim
+  Programm, ebenso alles Übrige im Datenordner. Ein Sammelordner mit
+  Verknüpfungen darin oder mit sehr vielen Dingen bleibt ganz beim
+  Programm. Ordner des Jailbreaks, von ShadowMount und von Playden werden
+  nicht aufgeteilt. Die Einstellungen des Programms bleiben ein eigener
+  Eintrag.
+
 Playden
   Steam-Spiele werden erkannt und samt Eintrag in Playdens Spieleliste
   entfernt, ihre Spielstände stehen mit Bild und Namen unter
@@ -733,6 +867,10 @@ Testmodus
   Beim Start ist der Testmodus an, oben steht "TESTMODUS". Die App zeigt
   alles wie beim echten Löschen, die Knöpfe zum Löschen sind aber
   gesperrt - drückst du sie, sagt die App, dass der Testmodus an ist.
+  Ebenso gesperrt ist das Zurückholen einer Sicherung: Dreieck im Reiter
+  Zurückholen zeigt nur den Hinweis, den Testmodus mit der Options-Taste
+  auszuschalten. Sichern geht dagegen auch im Testmodus (es wird nur
+  kopiert, auf der PS5 bleibt alles).
   Ausschalten: Optionen, "Testmodus". Die App merkt sich das nicht.
 
 Löschen anhalten
@@ -750,7 +888,7 @@ Ergebnis
 
 Protokoll
   Optionen, "Protokoll speichern" zeigt das Protokoll (Quadrat) und
-  speichert es auf das USB-Laufwerk - jederzeit, auch ohne Löschen und im
+  speichert es auf dem USB-Laufwerk - jederzeit, auch ohne Löschen und im
   Testmodus. Außerdem speichert PS5 Cleanup es von selbst als Datei
   (ps5cleanup_log_<Datum>_<Uhrzeit>.txt) - mit USB-Laufwerk gleich beim
   Start, sonst spätestens vor dem Löschen. Lässt es sich nirgends
@@ -771,11 +909,18 @@ Protokoll
 
 Datenschutz - was PS5 Cleanup speichert und sendet
   Auf der PS5 legt PS5 Cleanup nichts ab außer seiner eigenen Kachel
-  (und der App, wenn du sie kopierst) und seinen Protokollen
-  (USB-Laufwerk, sonst auf der PS5) - keine Einstellungen, keine Listen,
-  kein Merken zwischen zwei Starts. "Deinstallieren" in der App (mit der
-  ELF allein "Entfernen" am Ende des Löschens) entfernt all das wieder
-  (Protokolle auf dem USB-Laufwerk bleiben).
+  (und der App, wenn du sie kopierst), seinen Protokollen (USB-Laufwerk,
+  sonst auf der PS5), einer Merkliste auf dem USB-Laufwerk
+  (ps5cleanup_merkliste.txt: Pfad, Größe, Datum und Prüfwert jeder
+  Programmdatei, die Ordnernamen, die das Programm nennt, die
+  Kstuff-NG-Fassung und ein Stempel der Programmversion - damit das
+  nächste Nachschauen schneller geht) und deiner Sicherung, wenn du
+  sicherst. Keine Einstellungen. "Deinstallieren" in der App (mit der
+  ELF allein "Entfernen" am Ende des Löschens) entfernt das auf der
+  Konsole wieder; Protokolle, Merkliste und Sicherung auf dem
+  USB-Laufwerk bleiben, ebenso eine Sicherung auf der M.2. Die Merkliste
+  steht bei PS5 Cleanup in der Liste und lässt sich dort löschen; beim
+  nächsten Nachschauen wird sie neu angelegt.
   - Update-Hinweis: Beim Start fragt PS5 Cleanup einmal bei GitHub
     (api.github.com) nach der neuesten Version. Gesendet wird nur diese
     Anfrage - wie beim Öffnen einer Webseite sieht GitHub dabei die
@@ -787,7 +932,14 @@ Datenschutz - was PS5 Cleanup speichert und sendet
     antwortet nur Geräten aus dem Heimnetz. Ins Internet geht dabei
     nichts. Im Browser bleibt nichts außer den Kachelbildern im
     Zwischenspeicher (höchstens 10 Minuten).
-  - Rückmeldung: siehe unten. Ohne dein "Senden" geht nichts raus.
+  - Startseite und Namensliste: Beim Start und beim Wechsel der Sprache
+    holt PS5 Cleanup vom Rückmelde-Server (feedback.ps5cleanup.workers.dev)
+    die Hinweise für die Startseite und die aktuelle Liste der
+    Homebrew-Namen. Gesendet werden nur die Anfrage, Versionsangaben und
+    das Sprachkürzel - wie beim Öffnen einer Webseite sieht der Server
+    dabei die Internet-Adresse. Ohne Internet passiert nichts.
+  - Rückmeldung: siehe unten. Ohne dein "Senden" geht keine Rückmeldung
+    raus.
 
 Rückmeldung (freiwillig)
   Die Seite kommt am Ende vor "Neu starten" oder "Beenden" und jederzeit
@@ -804,18 +956,21 @@ Rückmeldung (freiwillig)
   - Zahlen: Einträge je Bereich, gewählt, gelöscht, Fehler, Speicher,
     freigeräumter Platz, Dauer; ob "Selbst ausgewählt" oder "Alles
     bereinigen"
-  - bei Fehlern bis zu 5 Kürzel: Schritt, Art des Eintrags, Speicherort
-    und Fehlercode
+  - nicht lesbare Ordner nur als Bereich, Grund und Anzahl - ohne Pfade
+  - Zähler aus Sonys Titel-Liste
+  - bei Fehlern bis zu 16 Kürzel: Schritt, Art des Eintrags, Speicherort
+    und Fehlercode, dazu das Kürzel des Programms
   - deine Antwort ("alles gut" oder "etwas hat nicht geklappt"), bei
-    "nicht geklappt" auf Wunsch ein Tipp, was (Etwas fehlt, Falsch
+    "nicht geklappt" auf Wunsch, was nicht ging (Etwas fehlt, Falsch
     zugeordnet, Löschen ging nicht, Hängt / stürzt ab), und, wenn du
     willst, ein kurzer Text (bis 200 Zeichen)
   - mit Internet: die Namen der nachgeladenen Programme, die gerade
     laufen - nur die Namen, keine Pfade
   - mit Internet zusätzlich das bereinigte Protokoll. Darin stehen Namen
     von Spielen und Apps und Ordnerpfade deiner Konsole; entfernt sind
-    vorher IP-, E-Mail- und MAC-Adressen, Seriennummern und die
-    Benutzer-Kennung.
+    vorher IP-, E-Mail- und MAC-Adressen, Seriennummern, die
+    Benutzer-Kennung und die Kennung der Konsole im Namen des
+    Sicherungsordners.
   Nie dabei: Konten, Passwörter, IP- und MAC-Adressen, Seriennummer.
   Mit Internet sendet die PS5 erst, wenn du "Senden" wählst. Ohne
   Internet zeigt sie einen QR-Code - darin stehen nur die Angaben und
@@ -845,26 +1000,31 @@ Systemordner
 
 Sprache
   Die Sprache richtet sich nach der Systemsprache der PS5 (Deutsch,
-  Spanisch, Portugiesisch, Französisch oder Italienisch, sonst Englisch).
-  Quadrat auf der Startseite schaltet um (Deutsch -> English -> Español ->
-  Português -> Français -> Italiano), auch nach dem Nachschauen (dann wird
-  neu nachgeschaut). Bei Spanisch, Portugiesisch, Französisch und
-  Italienisch ist das Protokoll Englisch.
+  Spanisch, Portugiesisch, Französisch, Italienisch, Arabisch, Russisch,
+  Polnisch oder Türkisch, sonst Englisch). Quadrat auf der Startseite
+  schaltet um (Deutsch -> English -> Español -> Português -> Français ->
+  Italiano -> العربية -> Русский -> Polski -> Türkçe), auch nach dem
+  Nachschauen (dann wird neu nachgeschaut). Außer bei Deutsch und Englisch
+  ist das Protokoll Englisch.
 
 Dateien
-  ps5cleanup_v1.8.elf          die PS5-App (startet im Testmodus)
+  ps5cleanup_v1.9.elf          die PS5-App (startet im Testmodus)
   LIESMICH.txt                 diese Anleitung
   README_EN.txt                diese Anleitung auf Englisch
   LEEME.txt                    diese Anleitung auf Spanisch
   LEIAME.txt                   diese Anleitung auf Portugiesisch
   LISEZMOI.txt                 diese Anleitung auf Französisch
   LEGGIMI.txt                  diese Anleitung auf Italienisch
+  README_AR.txt                diese Anleitung auf Arabisch
+  README_RU.txt                diese Anleitung auf Russisch
+  README_PL.txt                diese Anleitung auf Polnisch
+  README_TR.txt                diese Anleitung auf Türkisch
   LICENSE                      die Lizenz der PS5-App (GPL-3.0)
   HINWEISE_LIZENZEN.txt        Bestandteile anderer Urheber und die
                                MIT-Lizenz der früheren Windows-Fassung
   SHA256.txt                   Prüfsummen der Dateien
   Eigener Download (freiwillig):
-  PS5Cleanup_App_1.8.zip       die App mit eigener Kachel, startet PS5
+  PS5Cleanup_App_1.9.zip       die App mit eigener Kachel, startet PS5
                                Cleanup selbst (siehe ALS APP)
   Den Quellcode gibt es auf GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup

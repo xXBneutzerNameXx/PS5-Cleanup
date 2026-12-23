@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "version": "1.9",
+ "programm": "PS5 Cleanup",
+ "konsole": "PS5",
+ "konto": "u1",
+ "firmware": "13.60",
+ "eintraege": [
+  {
+   "schluessel": "2:/user/home/u1/savedata_prospero/PPSA01327",
+   "bereich": 2,
+   "block": "ASTRO PLAYROOM",
+   "text": "Spielstand ASTRO PLAYROOM",
+   "staende": [
+    {
+     "zeit": 1797600000,
+     "ablage": "staende/1-20261218-120000",
+     "zeilen": "",
+     "dateien": [
+      {
+       "pfad": "/user/home/u1/savedata_prospero/PPSA01327/s.dat",
+       "modus": 420,
+       "uid": 0,
+       "gid": 0,
+       "zeit": 1,
+       "groesse": 10,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "2:/user/home/u1/savedata_prospero/PPSA99999",
+   "bereich": 2,
+   "block": "Top Game",
+   "text": "Spielstand Top Game",
+   "staende": [
+    {
+     "zeit": 1797600000,
+     "ablage": "staende/1-20261218-120000",
+     "zeilen": "",
+     "dateien": [
+      {
+       "pfad": "/user/home/u1/savedata_prospero/PPSA99999/s.dat",
+       "modus": 420,
+       "uid": 0,
+       "gid": 0,
+       "zeit": 1,
+       "groesse": 10,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "2:/user/home/u1/savedata_prospero/PPSA99999_2",
+   "bereich": 2,
+   "block": "Top Game",
+   "text": "Spielstand Top Game (zweiter)",
+   "staende": [
+    {
+     "zeit": 1797600000,
+     "ablage": "staende/1-20261218-120000",
+     "zeilen": "",
+     "dateien": [
+      {
+       "pfad": "/user/home/u1/savedata_prospero/PPSA99999_2/s.dat",
+       "modus": 420,
+       "uid": 0,
+       "gid": 0,
+       "zeit": 1,
+       "groesse": 10,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "3:/user/home/u1/trophy/data/NPWR99999_00",
+   "bereich": 3,
+   "block": "L.A. Noire",
+   "text": "Trophäen L.A. Noire",
+   "staende": [
+    {
+     "zeit": 1797600000,
+     "ablage": "staende/1-20261218-120000",
+     "zeilen": "",
+     "dateien": [
+      {
+       "pfad": "/user/home/u1/trophy/data/NPWR99999_00/s.dat",
+       "modus": 420,
+       "uid": 0,
+       "gid": 0,
+       "zeit": 1,
+       "groesse": 10,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "4:/user/av_contents/photo/NPXS40087/PPSA99999",
+   "bereich": 4,
+   "block": "Top Game",
+   "text": "Aufnahmen von Top Game: 2 Screenshots",
+   "staende": [
+    {
+     "zeit": 1797600000,
+     "ablage": "staende/1-20261218-120000",
+     "zeilen": "",
+     "dateien": [
+      {
+       "pfad": "/user/av_contents/photo/NPXS40087/PPSA99999/s.dat",
+       "modus": 420,
+       "uid": 0,
+       "gid": 0,
+       "zeit": 1,
+       "groesse": 10,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

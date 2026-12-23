@@ -1,0 +1,655 @@
+﻿PS5 CLEANUP 1.9 – yapan: da_Chris86
+===================================
+
+Jailbreak'li bir PS5'i ilk kurulumdaki gibi bir duruma geri getirir –
+yeniden kurmadan ve sıfırlamadan. Program hesabına, lisanslarına, sistem
+yazılımına ve disk sürücüsü eşleştirmesine asla dokunmaz. Tüm PS5
+modelleri için (PS5, Slim, Pro – disk sürücülü ya da Digital Edition).
+
+HANGİ DOSYA NE İŞE YARAR? – ÖNCE BUNU OKU!
+------------------------------------------
+  ps5cleanup_v1.9.elf        PS5 uygulaması. TEST MODUNDA başlar (üstte
+                             "TEST MODU"): her şeyi gösterir ve hiçbir şey
+                             silmez. Ancak test modunu Seçenekler'de
+                             kapatıp silmeyi AYRICA açıkça onayladığında
+                             siler.
+  PS5Cleanup_App_1.9.zip     İSTEĞE BAĞLI, ayrı indirme: Medya altında
+                             kendi simgesi olan bir uygulama olarak PS5
+                             Cleanup (ShadowMount+ gerekir). Uygulama
+                             ELF'i kendi içinde getirir: simgeye dokunman
+                             yeterli, PS5 Cleanup'ı kendisi başlatır.
+                             Aşağıda "UYGULAMA OLARAK" bölümüne bak.
+                             Uygulama olmadan her şey eskisi gibi çalışır.
+  Emin değil misin, başka model ya da başka firmware mı? Test modunu açık
+  bırak ve önce sunulanlara acele etmeden bak.
+
+ÖNEMLİ: "VERİTABANINI YENİDEN OLUŞTUR" SEÇENEĞİNİ KULLANMA
+----------------------------------------------------------
+- Sony'nin "Veritabanını Yeniden Oluştur" seçeneği (güvenli mod,
+  "Önbelleği Temizle ve Veritabanını Yeniden Oluştur" altında), PKG
+  dosyalarından kendin kurduğun oyunları siler (PS4 ve PS5) – sonra
+  bunları yeniden kurman gerekir. PS5 Cleanup ile yeniden oluşturmaya
+  gerek yoktur.
+- ASLA "PS5 Sistemini Sıfırla" ya da "PS5 Sistemini Sıfırla (Sistem
+  Yazılımını Yeniden Kur)" seçme.
+- En iyi sonuç: PS5'i yeniden başlat, sadece jailbreak'ini yükle ve PS5
+  Cleanup'ı başlat – ShadowMount, Kraken Mount ya da autoloader'ındaki
+  diğer payload'lar olmadan. PS5 Cleanup silmeden önce çalışan programları
+  kendisi kapatır, ama ShadowMount zamanında durmazsa ShadowMount ile
+  ilgili her şey güvenlik için dokunulmadan kalır. Bu bir hata değil –
+  sadece yeniden başlat ve tekrar sil.
+
+İKİ YOL
+  - Kendin seç: tek tek öğeleri işaretlersin. Bir oyun ya da bir araç
+    sorun çıkarıyorsa, sadece onun verilerini, kayıtlı verilerini ya da
+    kupalarını sil. Geri kalan her şey kalır. Önceden hiçbir şey işaretli
+    değildir.
+  - Her şeyi temizle: dahili SSD'deki her şey bir kerede, ilk kurulumdaki
+    gibi – sahibi kesin olmayan artıklar ve araçların yaptığı yedek
+    kopyalar dahil. Bunlardan bir şeyi tutmak istiyorsan "Kendin seç"
+    kullan. Sistem yazılımı, sürücü eşleştirmesi, hesap ve gerçek
+    lisanslara asla dokunulmaz ve "Jailbreak" bölümü her zaman kalır.
+    M.2'yi ekleyebilirsin; genişletilmiş depolama ve USB sürücüler
+    asla dahil edilmez. Önceden her
+    sürücüde kaç oyun ve öğenin silineceği ve sonra ne kadar yerin boş
+    kalacağı tam olarak gösterilir. Oyunu başka bir sürücüde kalan
+    simgeler ayrı sayılır.
+
+TEST EDİLDİ: 1.9, iki PS5 Pro üzerinde: firmware 13.60 ile CFI-7121
+ve firmware 12.00 ile CFI-7021.
+Geri bildirimlere göre PS5 Cleanup 4.03 ile 13.60 arasındaki
+firmware'lerde çalışıyor.
+14.00 ile 14.22 arası sistem yazılımları henüz test edilmedi. Orada PS5
+Cleanup yalnızca bakar ve yedekler - silme, geri yükleme ve kaldırma bir
+güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor.
+
+GERİ BİLDİRİM
+  Sonunda PS5 Cleanup kısaca her şeyin işe yarayıp yaramadığını sorar –
+  isteğe bağlıdır, "Geri bildirim olmadan" her zaman mümkündür.
+  PS5 internete bağlıysa geri bildirim doğrudan gönderilir. İnternet yoksa
+  bir QR kodu gösterilir: telefonunla tara, "İşe yaradı" ya da "İşe
+  yaramadı"ya dokun – bitti, hesap ve bilgisayar gerekmez. Neyin
+  gönderildiği o ekranın sağında "GÖNDERİLECEK OLAN" altında ve burada
+  AYRINTILAR altında "Geri bildirim" başlığında yazar. Daha fazla ayrıntı
+  için GitHub'ı kullan (issues ya da tartışmalar) – en iyisi model,
+  firmware ve günlükle birlikte (AYRINTILAR altında "Günlük" başlığına
+  bak). Bu silme yapmadan da çalışır.
+
+
+KULLANIM (PS5 uygulaması, doğrudan PS5'te)
+------------------------------------------
+1. Jailbreak'ini yükle ve ps5cleanup_v1.9.elf'i payload yükleyicinle ya da
+   Payload Manager ile başlat. USB sürücüsüne gerek yok – takılıysa günlük
+   oraya kaydedilir.
+   Payload Manager'da ayrıca kendi kaynağı olarak da çalışır: Settings ->
+   Manage Sources -> Add Source, sonra şunu gir:
+   https://raw.githubusercontent.com/xXBneutzerNameXx/PS5-Cleanup/main/payloads.json
+2. İlk başlatmada "PS5 Cleanup" simgesi görünür. Başlangıç ekranı konsolu,
+   disk sürücüsü eşleştirmesini ve jailbreak'i bir bakışta gösterir.
+3. ✕ = "Tara". Sonra tüm alanları boyutlarıyla görürsün. Test modu açık,
+   hiçbir şey silinmez. Liste doğruysa test modunu Seçenekler'de kapat.
+4. ✕ = "Kendin seç": öğeleri işaretle, sonra □ = "Silmeye devam et". Onay
+   ekranı solda neyin silineceğini, sağda neyin her durumda kalacağını
+   gösterir. Silmek için ✕ tuşunu 2 saniye basılı tut (bırakmak = iptal).
+   Ya da △ = "Her şeyi temizle": M.2'yi ✕ ile ekle,
+   △ ile DELETE yaz, sonra △ = "Temizle".
+5. Sonunda sonuç ekranı her öğeyi gösterir. Her şey silindiyse: ✕ =
+   "Yeniden başlat" (önerilir) ya da ○ = "Çık". Bir şey kaldıysa nedeni
+   hemen altında yazar; o zaman ✕ = "Tekrar dene" (yeniden tarar ve
+   kalanları işaretler), △ = "Sorun bildir" ya da ○ = "Çık". Çıkmadan ya
+   da yeniden başlatmadan önce isteğe bağlı geri bildirim gelir. Yeniden
+   başlattıktan sonra jailbreak'ini her zamanki gibi başlat. Veritabanını
+   yeniden oluşturma (yukarıya bak).
+
+DÜĞMELER
+  ✕                seç, işaretle, onayla
+  ○                geri; başlangıç ekranında basılı tut = çık
+  △                "Her şeyi temizle"; listede: hepsi açık/kapalı
+  □                dil (başlangıç ekranı); seçimde: "Silmeye devam et"
+  L1 / R1          alan değiştir (oyunlar, uygulamalar, kayıtlı veriler
+                   ...); başlangıç ekranında taramadan sonra R1 = "Yeniden
+                   tara"
+  L2 / R2          bir sayfa ileri
+  Sağ / Sol        bir bloğun içine gir (parçaları seç) ya da geri çık
+  Dokunmatik yüzey "Yedekle ve geri yükle" (Backup), neredeyse her
+                   ekrandan (tarama/silme sırasında ve sonuç ekranında
+                   değil)
+  Options          seçenekler; tarama ve silme sırasında: günlük
+  Alttaki düğme çubuğu o ekranda neyin çalıştığını her zaman gösterir.
+
+TARAYICIDAN KONTROL (telefonda ya da bilgisayarda)
+  Her şey tarayıcıda da çalışır – fareyle, klavyeyle ya da parmakla. Adres
+  başlangıç ekranının sağ altında yazar (genellikle port 9100; doluysa
+  9109'a kadar bir sonraki boş port) ve Seçenekler'de "Tarayıcıdan
+  kontrol" altında QR kodu olarak da bulunur. Telefon ya da bilgisayar PS5
+  ile aynı ev ağında olmalı. Oturum açma yok, kurulacak bir şey yok.
+  Sayfa televizyondakiyle aynısını gösterir: aynı adımlar, aynı test modu.
+  Yalnızca silme onayı farklıdır: ✕ tuşunu 2 saniye basılı tutmak yerine
+  "Neyin silineceğini kontrol ettim" kutusunu işaretler, sonra
+  "Şimdi sil"e tıklarsın. "Her şeyi temizle" için DELETE yaz. Tarayıcıda
+  işaretlediğin şey televizyonda da görünür. PS5 Cleanup kapandığında
+  sayfa da gider.
+
+UYGULAMA OLARAK (isteğe bağlı, ShadowMount+ ile)
+  1. PS5Cleanup_App_1.9.zip içindeki PSCL00001 klasörünü PS5'inde
+     /data/homebrew/ içine kopyala (FTP ya da dosya yöneticisi).
+  2. ShadowMount+ "PS5 Cleanup" simgesini Medya altına ekler. Bunun için
+     ShadowMount+ çalışıyor olmalı – ShadowMount simgelerini PS5 Cleanup
+     ile sildiysen ShadowMount+'ı yeniden yükle ya da PS5'i yeniden
+     başlat.
+  3. Simgeye dokun – bitti. Uygulama PS5 Cleanup'ı (ELF) kendi içinde
+     getirir ve jailbreak'in ELF yükleyicisi üzerinden (port 9021) kendisi
+     başlatır. Artık ELF'i kendin yüklemen gerekmez. PS5 Cleanup zaten
+     çalışıyorsa uygulama doğrudan ona bağlanır.
+  Yeni sürüm: daha yeni ELF'i bir kez USB belleğin ana klasöründen ya da
+  Payload Manager üzerinden yükle – uygulama kendini günceller (uygulama
+  dosyaları ve içindeki ELF), kopyalamaya gerek yok. Uygulama o anda
+  açıksa güncelleme, onu kapattığında gelir. ELF yalnızca ağ üzerinden ELF
+  yükleyicisine gönderilirse uygulamanın içindeki ELF eski kalır –
+  uygulama o zaman ne yapacağını söyler.
+  ELF yükleyicisi yanıt vermezse simge "PS5 Cleanup başlatılmadı"
+  gösterir. O zaman ps5cleanup_v1.9.elf'i her zamanki gibi kendin yükle –
+  uygulama kendiliğinden devam eder. Simgeye dokunduğunda konsol
+  "CE-107750-0" gösteriyorsa başlatma izni eksiktir: FTP programında
+  PSCL00001 klasörünün ve içindeki her şeyin izinlerini 777 yap – ya da
+  ELF'i bir kez yükle, izinleri kendisi ayarlar.
+  Sağ altta uygulamada mı yoksa ELF'te mi olduğun görünür. Uygulama
+  kuruluyken elle yüklenen bir ELF yalnızca arka planda çalışır – onu
+  uygulama üzerinden kullanırsın. Yeniden sadece ELF'i kullanmak için:
+  uygulamada "PS5 Cleanup'ı kaldır" seç.
+
+KALDIRMA
+  Yalnızca uygulamada: Seçenekler, "PS5 Cleanup'ı kaldır": PS5 Cleanup'ın
+  kendisini kaldırır – programı, simgesini, başlatma klasörünü, içindeki
+  ELF ile uygulamayı, kendi verilerini ve dahili depolama ile M.2'deki
+  günlükleri. Oyunların ve verilerin olduğu gibi kalır. USB sürücüsündeki
+  günlüklere asla dokunulmaz. Bir şey kaldırılamazsa PS5 Cleanup
+  başlatılabilir kalır ve günlüklerini saklar, böylece ne olduğunu
+  görebilirsin.
+
+GÜNCELLEMELER
+  Başlangıçta PS5 Cleanup yeni bir sürüm olup olmadığını kontrol eder.
+  Varsa üstte yeni sürüm bildirimi, Seçenekler'de de "Güncellemeyi al" (△)
+  görünür. Yeni sürüm indirilir ve kontrol edilir (boyut, sağlama toplamı,
+  gerçekten PS5 Cleanup olup olmadığı) ve PS5 Cleanup'ın şu an bulunduğu
+  yere konur. "Evet, değiştir" (önerilir) eski dosyayı ancak yenisi
+  tamamen kontrol edildikten sonra siler; "Hayır, ikisini de tut" yenisini
+  yanına koyar. Bir şey ters giderse eski sürüm değişmeden kalır. Ardından
+  "Yeni sürümü başlat" yeni sürümü hemen başlatır – eskisi kapanır.
+  Yalnızca az önce kontrol edilen dosya başlatılır.
+  Yeni sürümü başlatma düğmesi 1.6'dan beri var; 1.5'ten 1.6'ya
+  güncellerken PS5 Cleanup'tan çık ve yeni dosyayı kendin başlat. 1.2'den
+  güncellerken 1.2'deki güncelleyici yeni dosyayı eskisinin yerine koymak
+  yerine yanına koyabilir. Bu durumda eski ps5cleanup_v1.2.elf dosyasını
+  kendin sil. 1.3'ten itibaren güncelleme onu düzgünce değiştirir.
+
+
+YEDEKLEME VE GERİ YÜKLEME
+-------------------------
+  Dokunmatik yüzey (düğme çubuğunda "Backup", tarayıcıda "Backup" düğmesi)
+  neredeyse her ekrandan "Yedekle ve geri yükle"yi açar. Tarama ya da
+  silme sırasında ve sonuç ekranında açmaz - orada yalnızca kısa bir uyarı
+  çıkar. Silmeden önceki bir soruda (onay, DELETE yazma) dokunmatik yüzey
+  soruyu iptal eder; seçimin kalır. Sayfa temizleme listesi gibi görünür:
+  bölümler, simge resimleri, onay kutuları.
+  - Yedekleme: oyun kayıtları, kupalar, resimler ve videolar, uygulamalar
+    ve homebrew'lar verileri ve ayarlarıyla birlikte - USB sürücüsüne ya da
+    M.2 SSD'ye, PS5-Cleanup-Sicherung klasörüne, her konsol için ayrı.
+    Oyunlar yedeklenmez; jailbreak girişi yalnızca kendin işaretlersen
+    yedeklenir. USB sürücüsü ve M.2 yoksa hedef de yoktur - yalnızca bir
+    uyarı çıkar (genişletilmiş depolama hedef değildir). Önceden hiçbir
+    şey işaretli gelmez, sen işaretlersin; zaten yedeklenmiş olan yeniden kopyalanmaz.
+  - Geri yükleme (ikinci sekme, dokunmatik yüzey): geri gelmesi gerekeni
+    işaretle.
+    PS5'te eksik olan eklenir. Orada farklı olan
+    yedekteki durumla değiştirilir; PS5'teki daha yeniyse PS5 Cleanup
+    önce sorar. Kupaların üzerine asla yazılmaz. Sonra başka bir şey geri
+    yüklersen, önce geri gelen kalır. "Her şeyi temizle"den sonra sayfa
+    doğrudan geri yüklemede açılır.
+  - Test modu: yedekleme test modunda da çalışır (yalnızca kopyalanır,
+    PS5'te her şey olduğu gibi kalır). Geri yükleme ancak test modu
+    kapalıyken çalışır: geri yükleme sekmesinde △'ye basarsan uygulama
+    test modunun açık olduğunu ve geri yüklemek için onu Options
+    düğmesiyle kapatman gerektiğini söyler.
+  - Bir yedekleme bitmediyse (iptal, dinlenme modu, yeniden başlatma) PS5
+    Cleanup bunu bir sonraki sefer söyler - o zaman yeniden yedekle.
+  - Kayıtlar yedekte iki sürüm tutar. Sağ ok tuşuyla en yenisi yerine
+    bir öncekini geri yüklersin.
+  - "Yedeği sil" bu PS5'in yedeğini tamamen siler - USB sürücüde ve
+    M.2'de -, yalnızca sorduktan sonra.
+
+
+1.9'DAKİ YENİLİKLER
+-------------------
+Yeni
+- Yedekle ve geri yükle: oyun kayıtları, kupalar, resimler ve videolar,
+  uygulamalar ve homebrew'lar USB sürücüsüne ya da M.2'ye yedeklenir ve tek
+  tek geri yüklenir - "Her şeyi temizle"den sonra da. Bkz. YEDEKLEME VE
+  GERİ YÜKLEME.
+- Daha doğru atama: eskiden "Diğer" altında duran birçok dosya ve klasör
+  artık kendi programına ait - programın kendi dosyalarından ve
+  kullanıcı geri bildirimlerinden tanınıyor.
+- "Her şeyi temizle" ek sürücü olarak yalnızca M.2'yi sunar;
+  genişletilmiş depolama ve USB sürücüleri her zaman dokunulmadan kalır.
+- Mağaza resim önbelleği ve USB sürücülerindeki oyunlar hakkında bilgi:
+  tek tek işaretlenince PSN olmadan simge resimlerinin eksik
+  kalabileceğine dair bir uyarı gösterilir.
+- Arapça, Rusça, Lehçe, Türkçe: TV'de, uygulamada ve tarayıcıda metinler;
+  günlük İngilizce kalır. Yazı tipi artık Kiril alfabesini içeriyor;
+  Arapça harfler birleştirilir ve sağdan sola yazılır.
+- Koleksiyon klasörleri bölünür: bir programın veri klasöründeki games,
+  saves, roms veya backups gibi klasörler öğelerine ayrılır. Açıkça
+  yalnızca bir öğeye ait olan, örneğin onun bulut kopyası, onunla birlikte
+  gider. Birden fazla öğeye ait olabilecek şeyler ile bağlantı ya da çok
+  fazla öğe içeren koleksiyon klasörleri güvenlik için programda kalır.
+- Yeni alan simgeleri genel bakışta.
+- PS5NAS (/data/ps5share) kendi simgesine aittir; satır şifre kasasını
+  belirtir.
+İyileştirildi
+- Daha hızlı tarama: USB sürücüsü takılıyken PS5 Cleanup daha önce okuduğu
+  program dosyalarının not listesini tutar ve yalnızca değişenleri
+  yeniden okur; boyutlar birden çok iş parçacığıyla sayılır. Genel bakış
+  boyutlar sayılınca gelir (en fazla 30 sn – kalanı arka planda
+  sayılır).
+- Hedefsiz yedekleme ve geri yükleme: USB sürücüsü ve M.2 yoksa dokunmatik
+  yüzey boş bir sayfa yerine bir uyarı gösterir. Genişletilmiş depolama
+  bir yedekleme hedefi değildir.
+- Genişletilmiş depolamadaki oyunlar: dahili SSD'deki simge bilgileri
+  artık oyunun bloğunda görünür.
+- Uygulama olmadan resimler ve videolar: Sony'nin hizmeti bunları yalnızca
+  bir uygulamanın içinde siler. PS5 Cleanup yalnızca arka planda
+  çalışıyorsa (uygulama kapalı, tarayıcıdan kullanım), öğe artık tam
+  olarak bunu söyler - sonda da: PS5 Cleanup'ı simgesinden aç ve yeniden
+  sil.
+- Çalışan bir oyunun kaydı: oyunu açıkken (arka planda da) bir kayıt
+  silinemez. Sonda artık günlük istemek yerine bu yazar.
+- Sonuç sayfası: resim ve video satırları listedeki gibi görünür (oyun ve
+  parça).
+- "… SÜRÜMÜNDE YENİ" kutusu: yalnızca sunucudan gelir, böylece asla
+  eski bir sürüm göstermez.
+- Dinlenme modundan sonra günlük: uyanırken USB sürücüsü kısa bir süre
+  kaybolduysa, günlük dosyası yeniden açılır ve devam eder.
+- Tüm dillerdeki başlıklar doğru şekilde büyük harfle yazılır (Lehçe,
+  Türkçe, Rusça) ve 1 KB altındaki boyutlar çevrilmiştir.
+- "PS5 Cleanup" asla iki satıra bölünmez.
+Düzeltildi
+- Yanıt vermeyen USB bellek: yavaş ya da arızalı bir USB bellekteki program
+  dosyası taramayı dakikalarca durdurabiliyordu (#2031, #2162). Artık 20
+  sn sonra okunamaz sayılır.
+- Tarama sırasında dinlenme modu: sonrasında USB sürücüsündeki her şey 0
+  bayt görünebiliyordu. PS5 Cleanup artık uyandıktan sonra sürücüyü 30
+  sn'ye kadar bekler ve yeniden tarar; sürücü geri gelmezse bu günlükte
+  yazar.
+- Yedekleme: bir öğenin Sony'deki listesi okunamazsa öğe yine de yedeklenmiş
+  sayılıyordu. Artık yedeklenmedi olarak bildirilir.
+- "Klavye açılamadı": tarayıcıda "Her şeyi temizle" ekranında DELETE doğru
+  yazılmadan △ tuşuna basıldığında çıkıyordu. Artık yalnızca kelimeyi
+  yazman istenir.
+- İçinde yedek klasörü olan bir program klasörü, yedekler zaten ayrı bir
+  öğe olduğu halde ayarlar öğesinde yedekler için uyarı veriyordu.
+- Tarayıcı ve TV: bir ad üç satır gerektirdiğinde, altındaki metin ona
+  değmek yerine daha aşağıdan başlar.
+
+Eski sürümlerin değişiklikleri (1.8 ve öncesi), bilinen kısıtlamalar ve
+eski bir ELF'e dönüş dahil, İngilizce kılavuzda (README_EN.txt) ve
+GitHub'daki sürümler sayfasında yazılı.
+
+
+PROGRAMIN ASLA DOKUNMADIKLARI
+-----------------------------
+- Sistem yazılımı ve disk sürücüsü eşleştirmesi
+- Kullanıcı hesabı, etkinleştirme ve gerçek lisanslar
+- Sony sistem uygulamaları ve sistem ayarları
+PS5 uygulaması Sony'nin veritabanlarını yalnızca nokta atışı değiştirir:
+silinen kayıtlı verilerin girişleri, sildiğin bir oyunun bozuk eklenti
+bilgileri, bir aracın doğrudan Sony'nin uygulama listesine yazdığı ve
+silmek için seçtiğin simgeler ve dosyaları Sony dışında silinmiş oyunların
+girişleri. Bu değişikliklerin her biri önce kontrol edilir ve ya tamamen
+yapılır ya da hiç yapılmaz.
+
+
+NELER GİDEBİLİR (sen seçersin)
+------------------------------
+[1] Oyunlar – dahili SSD'de, M.2'de ve genişletilmiş depolamada (USB
+    sürücüsü), konumu gösterilir. Oyun, güncelleme ve her DLC ayrı ayrı
+    seçilebilir (oyun kendi güncellemesini ve DLC'sini de götürür). Oyun
+    imajları ve oyun dosyaları (.pkg) oyun sayılır.
+[2] Uygulamalar – normal uygulamalar ve homebrew araçları: simge, altında
+    verileri ve ELF dosyası (USB sürücüsünde de)
+[3] Kayıtlı veriler
+[4] Kupalar
+[5] Fotoğraf ve video
+[6] Diğer – oyunu olmayan güncellemeler ve eklentiler, silinmiş oyunların
+    artıkları, hata raporları, geçici dosyalar, bilinmeyen klasörler ve
+    kime ait olduğu kesin olmayan her şey
+[7] Jailbreak – sadece jailbreak'inin başlamak için ihtiyaç duyduğu
+    şeyler. Yalnızca tek tek seçilebilir, asla "Her şeyi temizle"nin
+    parçası değildir.
+Boş alanlar gösterilmez. Dahili SSD dışındaki öğeler (M.2, genişletilmiş
+depolama, USB sürücüsü): seçilmişlerse ayrı bir onay gelir. USB
+sürücüsündeki dosyalar yalnızca tek tek seçilebilir. "Her şeyi temizle"de
+M.2'yi kendin eklersin – yoksa dokunulmadan kalır. Genişletilmiş depolamaya
+hiçbir zaman dokunulmaz: üzerindeki oyunlar kalır, ancak bu oyunların dahili
+SSD'deki simge bilgileri, simge resimleri, oyun kayıtları ve kupaları
+silinir (PSN olmadan sonrasında simge resmi eksik olabilir).
+
+
+ÖNEMLİ
+------
+- Veritabanını yeniden oluşturma seçeneğini KULLANMA (yukarıya bak). PS5
+  Cleanup'ın değiştirmeden bırakmak zorunda kaldığı şeyler, sonunda sonuç
+  ekranında nedeniyle birlikte gösterilir.
+- Konsol birden kendiliğinden mi kapanıyor? Bazı değiştirilmiş PS4
+  paketleri, çoğunlukla sonradan DLC eklenmiş güncellemeler, bozuk eklenti
+  kayıtları içerir. PS5 bunları arka planda okuduğunda çöker ve kapanır –
+  oyun çalışmıyor olsa bile. PS5 Cleanup bu tür oyunları tarama sırasında
+  bulur ve "UYARI: bozuk eklenti kayıtları" ile gösterir. Çözüm: bu oyunu
+  PS5 Cleanup ile sil (önce kayıtlar onarılır) ve değiştirilmemiş bir
+  güncellemeyle yeniden kur.
+- Silinen veriler kalıcı olarak gider – önceden yedeklemediğin kayıtlı
+  veriler de.
+- PS5 Cleanup başlarken açık oyunu kapatır – önce kaydet.
+- Sen onaylamadan hiçbir şey silinmez (✕ tuşunu 2 saniye basılı tut ya da
+  DELETE yaz) – test modunda da asla. Her soruda güvenli seçenek önceden
+  seçilidir. Bir boyut henüz sayılmadıysa program önce onu sayar – bu
+  sırada HİÇBİR ŞEY silinmez. "Seçime geri dön" = hiçbir şey olmaz.
+- "Her şeyi temizle"den sonra jailbreak araçlarını yeniden kurman gerekir.
+  Jailbreak giriş noktaları asla buna dahil değildir – yalnızca onları tek
+  tek işaretlersen giderler.
+- Program tarama sırasında bir hata bildirirse hiçbir şey silinmez –
+  sadece yeniden tara. Eksik bir listeyle silmektense iptal etmek daha
+  iyidir.
+- Bir M.2 takılıysa ama program "M.2 SSD bulunamadı" bildiriyorsa: silme,
+  PS5'i yeniden başlat.
+- Riski sana aittir. Hatalar olabilir. Kayıtlı verileri, resimleri,
+  videoları ve senin için önemli olan her şeyi önce yedekle.
+- Sorun olursa: Seçenekler'de "Günlüğü kaydet" günlüğü USB sürücüsüne
+  kaydeder (□ gösterir). Lütfen bana gönder (AYRINTILAR altında "GERİ
+  BİLDİRİM" ve "Günlük" başlıklarına bak).
+
+
+AYRINTILAR (yalnızca tam olarak bilmek istiyorsan)
+--------------------------------------------------
+
+Disk sürücüsü eşleştirmesi
+  Slim ve Pro'da çıkarılabilir disk sürücüsü konsolla eşleştirilmiştir.
+  Program eşleştirme durumunu okur ve gösterir. Sistem yazılımına ve
+  sistem ayarlarına asla dokunmaz. Orijinal PS5'te eşleştirmesiz yerleşik
+  bir sürücü vardır, Digital Edition'larda sürücü yoktur.
+  Gösterim şunları ayırt eder: "Disk sürücüsü eşleştirilmiş (çevrimiçi)",
+  "Disk sürücüsü eşleştirilmiş (fabrika)", "Disk sürücüsü eşleştirilmiş",
+  "Eşleştirilmiş disk sürücüsü yok", "Eşleştirme tamamlanmadı" ve
+  "Eşleştirmeyi kaldırma tamamlanmadı" (başlatıldı ama bitmedi) ve
+  "Eşleştirme okunamıyor" (geçerli yanıt yok). PS5, bir sürücünün daha önce
+  başka bir konsolla eşleştirilip eşleştirilmediğini anlayamaz.
+
+Programları kapatma
+  PS5 Cleanup başlarken o anda açık olan oyunu kapatır – önce kaydet.
+  Silmeden önce PS5 Cleanup arka planda çalışan yüklü programları kapatır
+  – yoksa silinenleri hemen yeniden oluştururlar. Jailbreak (yükleyici,
+  kstuff, etaHEN, onionHEN, Byepervisor), nanoDNS, Payload Manager ve FTP
+  sunucuları çalışmaya devam eder – silmek için tam olarak bunlar
+  seçilmediyse. ShadowMount, ps4mount ve Playden kendi yollarıyla
+  durdurulur. PS5 Cleanup'ın kendisi her zaman çalışmaya devam eder. Sonra
+  ihtiyacın olanı yeniden yükle ya da PS5'i yeniden başlat (önerilir).
+
+ShadowMount oyunları
+  Menüde yalnızca bir simge vardır; oyunun kendisi M.2'de, dahili SSD'de
+  ya da USB sürücüsündedir. Oyun silinirse simge her zaman onunla birlikte
+  gider. Yalnızca simge silinirse, ShadowMount yeniden yüklenir yüklenmez
+  geri gelir. Bir oyun dosyası bir bağlantının arkasındaysa yalnızca simge
+  sunulur – asla diğer dosya değil. Game Compressor çalışırken ilgili oyun
+  kilitlidir.
+
+M.2 SSD
+  M.2'deki klasörler açılır: içlerindeki her oyun ve her dosya ayrı bir
+  öğedir. Klasörlerin kendisi kalır. Boş bir klasör yalnızca silme anında
+  hâlâ boşsa kaldırılır.
+
+Boyutlar
+  Taramadan hemen sonra program her öğenin boyutunu arka planda sayar ve
+  gösterir. "en az" şu demektir: tamamen sayılmadı (çok büyük ya da
+  okunamıyor).
+
+Kupalar
+  Her oyun tek bir blok olarak gösterilir. Üstte kupa listesi: oyunun
+  getirdiği kupaların açıklaması (adlar, metinler, resimler). Altında kupa
+  ilerlemesi: bir hesabın hangi kupaları kazandığı – birden fazla hesapta
+  her hesap için bir tane. İkisi farklı yerlerde saklanır ve ayrı ayrı
+  işaretlenebilir. İlerlemeyi silmek: PSN ile eşitlenmiş kupalar oyunu bir
+  sonraki başlatışında geri gelir, hiç eşitlenmemiş olanlar gider. "Her
+  şeyi temizle", kalan oyunların kupa listelerini silmez.
+
+Atama (hangi veri hangi simgeye ait?)
+  Bir simgenin altına yalnızca açıkça kanıtlanmış olanlar girer: onun
+  ID'sini taşıyan klasörler, onun adını taşıyan klasörler (büyük/küçük
+  harf, boşluk ve tireler göz ardı edilir, "+" "plus" sayılır), adı bir
+  oyunun baş harfleriyle ya da iç adıyla tam eşleşen klasörler (en az 4
+  karakter ve yalnızca bir oyun uyuyorsa), klasörünün yanında adı klasörün
+  adıyla başlayan bir dosya – ve programının kendisinin adını verdiği
+  şeyler. Bunun için PS5 Cleanup simgelerin program dosyalarını okur
+  (uygulama klasörleri, homebrew klasörleri, payload'lar); hiçbir şey
+  değiştirilmez. İki simge eşit derecede uyuyorsa ya da bir program
+  tamamen okunamadıysa hiçbir şey tahmin edilmez: öğe "Diğer" altında
+  kalır. Yalnızca tahmin edilen (kanıtlanmamış) her şey, uygulamanın
+  bloğunda kendi onay kutusuyla listelenir – bloğu işaretlemek onu
+  dışarıda bırakır, "Her şeyi temizle" onu alır. Artık kurulu olmayan bir
+  programın artıkları, açıkça ona aitse "Uygulamalar" altında o programla
+  birlikte kalır. ELF dosyaları asla başka bir uygulamanın programı
+  üzerinden atanmaz – bir program çoğu zaman yalnızca kullandığı başka
+  araçların adını verir.
+
+Koleksiyon klasörleri
+  Bir program oyunları, kayıtları, ROM'ları ya da yedekleri /data
+  altındaki veri klasörünün games, saves, roms ya da backups gibi
+  koleksiyon klasörlerinde tutuyorsa, içlerindeki her parça ayrı bir
+  öğedir. Açıkça yalnızca bir parçaya ait olan, örneğin onun bulut
+  kopyası, onunla birlikte gider. Birden fazla parçaya ait olabilecek
+  şeyler programda kalır, veri klasöründeki diğer her şey de. İçinde
+  bağlantı ya da çok fazla parça olan bir koleksiyon klasörü bütünüyle
+  programda kalır. Jailbreak'in, ShadowMount'un ve Playden'ın klasörleri
+  bölünmez. Programın ayarları ayrı bir öğe olarak kalır.
+
+Playden
+  Steam oyunları tanınır ve Playden'ın oyun listesindeki girişleriyle
+  birlikte kaldırılır; kayıtlı verileri "Kayıtlı veriler" altında resim ve
+  adla gösterilir. Playden'ın kendi verileri kırmızıyla işaretlidir, çünkü
+  onlar olmadan Playden artık başlamaz. Playden o sırada bir oyunu
+  kuruyorsa oyun değişmeden kalır – Playden'ın bitirmesini bekle, sonra
+  yeniden sil.
+
+Jailbreak koruması
+  Jailbreak'inin başladığı giriş noktaları tanınır ve asla otomatik
+  işaretlenmez – ne tüm alan seçildiğinde ne de "Her şeyi temizle"de.
+  Onları işaretlemek ya da silmek bir uyarı gösterir. Tanınanlar: YouTube
+  (Y2JB), Netflix ('N Hack), Lua jailbreak'i (bilinen Lua oyunları ve
+  kayıtları), PS2 kayıt jailbreak'i (Okage, Star Wars Racer Revenge, Jak
+  X), Ren'Py jailbreak'i (yarpe), PS5 LiteJB, WebKit Autoloader (simge ve
+  tarayıcının çevrimdışı depolaması, ayrıca PSH5/Goldengames) ve tarayıcı
+  deposu. Yalnızca jailbreak'inin başlamak için ihtiyaç duyduğu şeyler
+  korunur. Jailbreak araçları (etaHEN, Payload Manager, autoloader
+  ayarları, güncelleme paketleri, ELF dosyaları) her zamanki gibi
+  seçilebilir.
+
+Test modu
+  Başlangıçta test modu açıktır ve üstte "TEST MODU" yazar. Uygulama her
+  şeyi gerçek silmedeki gibi gösterir, ama silme düğmeleri kilitlidir –
+  onlara basarsan uygulama test modunun açık olduğunu söyler. Bir yedeği
+  geri yüklemek de kilitlidir: geri yükleme sekmesinde △ yalnızca test
+  modunu Options düğmesiyle kapatma uyarısını gösterir. Yedekleme ise test
+  modunda da çalışır (yalnızca kopyalanır, PS5'te her şey olduğu gibi
+  kalır). Test modunu kapatmak için: Seçenekler, "Test modu". Uygulama
+  bunu hatırlamaz.
+
+Silmeyi durdurma
+  Silme sırasında ○ tuşunu bir saniye basılı tutmak, silmeyi geçerli öğeden
+  sonra durdurur. Bir öğe asla yarıda kesilmez. Diğerlerinin hepsi
+  değişmeden kalır ve sonuç ekranında öyle listelenir. PS5 Cleanup o zaman
+  kendini kaldırmaz, böylece sonra devam edebilirsin.
+
+Sonuç
+  Sonuç ekranı her öğeyi gösterir: silindi, kısmen, değişmedi ya da hata.
+  Bir şey kaldıysa nedeni ve ne yapılacağı hemen altında yazar. "Tekrar
+  dene" yeniden tarar ve tam olarak kalanları işaretler.
+
+Günlük
+  Seçenekler, "Günlüğü kaydet" günlüğü gösterir (□) ve USB sürücüsüne
+  kaydeder – her zaman, silmeden ve test modunda bile. PS5 Cleanup onu
+  ayrıca kendiliğinden bir dosya olarak kaydeder
+  (ps5cleanup_log_<tarih>_<saat>.txt) – USB sürücüsü varsa hemen
+  başlangıçta, yoksa en geç silmeden önce. Hiçbir yere kaydedilemiyorsa
+  PS5 Cleanup silmez. USB sürücüsüne kaydedilir; yoksa, doluysa ya da
+  yazılamıyorsa dahili depolamada /data/PS5-Cleanup-Logs klasörüne; o da
+  doluysa M.2'de PS5-Cleanup-Logs klasörüne. Her çalıştırma kendi
+  dosyasını alır. 1.3'e kadar klasörlerin adı PS5-Cleanup-Protokolle idi –
+  eski günlükler aynı şekilde işlenir. Klasörlerin kendisi asla silinmek
+  üzere sunulmaz; içlerindeki eski günlükler PS5 Cleanup altında tek tek
+  listelenir ve yalnızca onları işaretlersen gider – geçerli olan asla.
+  PS5 Cleanup kendini tamamen kaldırırsa ("PS5 Cleanup'ı kaldır" ya da
+  sonunda "Kaldır"), dahili depolama ve M.2'deki günlükleri de onunla
+  gider – USB sürücüsündekiler her zaman kalır. Kaldırma tam olarak
+  çalışmazsa tüm günlükler kalır. "Her şeyi temizle" de dahili depolama ve
+  M.2'deki eski günlükleri kaldırır – geçerli olanı asla, USB
+  sürücüsündekileri asla. Onları FTP ile ya da bir dosya yöneticisiyle al.
+
+Gizlilik – PS5 Cleanup'ın sakladıkları ve gönderdikleri
+  PS5'te PS5 Cleanup kendi simgesi (ve kopyaladıysan uygulama),
+  günlükleri (USB sürücüsü, yoksa PS5'te), USB sürücüsünde bir not listesi
+  (ps5cleanup_merkliste.txt: her program dosyasının yolu, boyutu, tarihi
+  ve sağlama toplamı, programın andığı klasör adları, Kstuff-NG sürümü
+  ve program sürümünün damgası - bir sonraki tarama daha hızlı olsun
+  diye) ve yedekleme yaptıysan yedeğin dışında hiçbir şey saklamaz. Ayar
+  yok. Uygulamadaki "PS5 Cleanup'ı kaldır" (yalnızca ELF ile: silmenin
+  sonunda "Kaldır") bunları konsoldan kaldırır; USB sürücüsündeki
+  günlükler, not listesi ve yedek kalır, M.2'deki bir yedek de kalır. Not
+  listesi PS5 Cleanup altında listelenir ve oradan silinebilir; bir
+  sonraki taramada yeniden oluşturulur.
+  - Güncelleme bildirimi: başlangıçta PS5 Cleanup GitHub'a
+    (api.github.com) bir kez en son sürümü sorar. Yalnızca bu istek
+    gönderilir – herhangi bir web sitesini açarken olduğu gibi GitHub
+    internet adresini görür. İnternet yoksa hiçbir şey olmaz.
+  - Güncellemeyi al: yalnızca Seçenekler'de bunu seçersen. O zaman PS5
+    Cleanup yeni sürümü GitHub'dan indirir ve kaydetmeden önce kontrol
+    eder (GÜNCELLEMELER bölümüne bak). Otomatik olarak çalıştırılmaz.
+  - Tarayıcıdan kontrol: sayfa PS5'in kendisinden gelir ve yalnızca ev
+    ağındaki cihazlara yanıt verir. İnternete hiçbir şey gitmez.
+    Tarayıcıda, önbelleğindeki simge resimleri dışında (en fazla 10
+    dakika) hiçbir şey kalmaz.
+  - Başlangıç sayfası ve ad listesi: başlangıçta ve dili değiştirdiğinde
+    PS5 Cleanup geri bildirim sunucusundan (feedback.ps5cleanup.workers.dev)
+    başlangıç sayfası notlarını ve homebrew adlarının güncel listesini
+    alır. Yalnızca istek, sürüm bilgileri ve dil kodu gönderilir – herhangi
+    bir web sitesini açarken olduğu gibi sunucu internet adresini görür.
+    İnternet yoksa hiçbir şey olmaz.
+  - Geri bildirim: aşağıya bak. Sen "Gönder"i seçmeden hiçbir geri
+    bildirim gönderilmez.
+
+Geri bildirim (isteğe bağlı)
+  Ekran sonunda "Yeniden başlat" ya da "Çık"tan önce gelir ve istediğin
+  zaman Seçenekler'de "Geri bildirim ver" ile açılır. "Geri bildirim
+  olmadan" her zaman mümkündür. Ekran açıldığında PS5 geri
+  bildirim sunucusuna ulaşıp ulaşamadığını kısaca kontrol eder (yalnızca
+  istek gönderilir). Ekranın sağ tarafı gönderilecek şeyin ana kısımlarını
+  gösterir. Toplamda şunlar:
+  - PS5 Cleanup sürümü, normal ya da test sürümü, derleme damgası
+  - uygulama mı, ELF mi yoksa tarayıcı mı kullanıldığı; PS5 sistem dili
+    (yalnızca dil kodu, ülke yok)
+  - model numarası, firmware, disk sürücüsü eşleştirme durumu
+  - kurulu jailbreak giriş noktaları, bağlı depolama (M.2, genişletilmiş
+    depolama, USB sürücüsü), ShadowMount
+  - sayılar: alan başına öğeler, seçilen, silinen, hatalar, bellek
+    kullanımı, açılan alan, süre; "Kendin seç" mi yoksa "Her şeyi temizle"
+    mi
+  - okunamayan klasörler yalnızca alan, neden ve sayı olarak – yollar
+    olmadan
+  - Sony'nin başlık listesinden sayaçlar
+  - hatalarda en fazla 16 kısa kod: adım, öğe türü, konum ve hata kodu,
+    ayrıca programın kısa kodu
+  - cevabın (her şey yolunda ya da bir şey işe yaramadı); "işe yaramadı"
+    dediğinde isteğe bağlı olarak neyin işe yaramadığına bir dokunuş ("Bir
+    şey eksik", "Yanlış gruplandı", "Silme başarısız", "Takılma / çökme")
+    ve istersen kısa bir not (en fazla 200 karakter)
+  - internetle: yüklü ve çalışan programların adları – yalnızca adlar,
+    yollar yok
+  - internetle ayrıca temizlenmiş günlük. Oyun ve uygulama adlarını ve
+    konsolunun klasör yollarını içerir; IP, e-posta ve MAC adresleri, seri
+    numaraları, kullanıcı ID'si ve yedek klasörünün adındaki konsol ID'si
+    önceden kaldırılır.
+  Asla gönderilmez: hesaplar, şifreler, IP ve MAC adresleri, seri
+  numarası.
+  İnternet varken PS5 ancak "Gönder"i seçtiğinde gönderir. İnternet yoksa
+  bir QR kodu gösterir – yalnızca bilgileri ve sayıları içerir, günlüğü
+  değil (o USB sürücüsünde kalır). Telefonunda "Gönder"e dokunana kadar
+  hiçbir şey kaydedilmez. Birinin metin alanına yazdığı kişisel bilgileri
+  (IP, e-posta ve MAC adresleri, seri numaraları, uzun sayılar) PS5
+  göndermeden önce kaldırır – "Notun" tam olarak neyin gönderildiğini
+  gösterir. Her web sitesi ziyaretinde olduğu gibi sunucu internet adresini
+  kısa süre görür – kaydedilmez. Sayfa Cloudflare üzerinde çalışır:
+  https://feedback.ps5cleanup.workers.dev (gizlilik bildirimi orada
+  /datenschutz altında).
+  İstek üzerine geri bildirimin silinir: GitHub'da bir issue aç
+  (https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues) ve gönderdikten
+  sonra gösterilen numarasını yaz (ya da yaklaşık saati ve modeli).
+
+Sistem klasörü
+  Homebrew simgeleri, yazmaya karşı korumalı sistem alanında (/system_ex)
+  boş bir klasör oluşturur. PS5 Cleanup bunu simgeyle birlikte
+  kaldırabilmek için bu alanı ShadowMount ile aynı komutla yazılabilir
+  yapar ve ShadowMount gibi bir sonraki yeniden başlatmaya kadar öyle
+  bırakır. Yeniden başlatma yazma korumasını geri getirir. Orada yalnızca
+  seçilen simgelerin boş klasörleri ve Sony'nin önce gerçekten artık
+  kaldığını onayladığı başlatma klasörleri silinir – asla Sony'nin
+  dosyaları.
+
+Dil
+  Dil, PS5 sistem diline göre belirlenir (Almanca, İspanyolca, Portekizce,
+  Fransızca, İtalyanca, Arapça, Rusça, Lehçe ya da Türkçe, değilse
+  İngilizce). Başlangıç ekranında □ dili değiştirir (Deutsch -> English ->
+  Español -> Português -> Français -> Italiano -> العربية -> Русский ->
+  Polski -> Türkçe), taramadan sonra da (o zaman yeniden tarar). Almanca
+  ve İngilizce dışındaki tüm dillerde günlük İngilizcedir.
+
+Dosyalar
+  ps5cleanup_v1.9.elf          PS5 uygulaması (test modunda başlar)
+  README_TR.txt                bu kılavuz (Türkçe)
+  README_EN.txt                bu kılavuz (İngilizce, tüm sürümlerin
+                               geçmişiyle)
+  LIESMICH.txt                 bu kılavuz (Almanca)
+  LEEME.txt                    bu kılavuz (İspanyolca)
+  LEIAME.txt                   bu kılavuz (Portekizce)
+  LISEZMOI.txt                 bu kılavuz (Fransızca)
+  LEGGIMI.txt                  bu kılavuz (İtalyanca)
+  README_AR.txt                bu kılavuz (Arapça)
+  README_RU.txt                bu kılavuz (Rusça)
+  README_PL.txt                bu kılavuz (Lehçe)
+  LICENSE                      PS5 uygulamasının lisansı (GPL-3.0)
+  HINWEISE_LIZENZEN.txt        başka yazarların bileşenleri ve eski
+                               Windows sürümünün MIT lisansı (Almanca ve
+                               İngilizce)
+  SHA256.txt                   dosyaların sağlama toplamları
+  Ayrı indirme (isteğe bağlı):
+  PS5Cleanup_App_1.9.zip       kendi simgesi olan uygulama, PS5 Cleanup'ı
+                               kendisi başlatır (UYGULAMA OLARAK bölümüne
+                               bak)
+  Kaynak kodu GitHub'da:
+  https://github.com/xXBneutzerNameXx/PS5-Cleanup
+
+
+YASAL BİLGİLER
+--------------
+PS5 Cleanup, da_Chris86'nın resmi olmayan, bağımsız bir topluluk
+projesidir. Sony Interactive Entertainment ile bağlantılı değildir, onun
+tarafından onaylanmamış ya da desteklenmemiştir. PlayStation ve PS5, Sony
+Interactive Entertainment Inc.'in ticari markalarıdır.
+
+Lisans: PS5 uygulaması GNU General Public License v3.0 ya da daha yeni bir
+sürümü (GPL-3.0) altında lisanslanmıştır – Copyright (c) 2026 da_Chris86.
+Eski Windows sürümünün kodu MIT Lisansı altındadır. Ayrıntılar ve başka
+yazarların bileşenleri HINWEISE_LIZENZEN.txt içinde.
+
+da_Chris86 tarafından Claude (Anthropic) ile geliştirildi. Bağımsız kod
+incelemesi: Claude Code. Fikir, gereksinimler ve gerçek konsoldaki testler
+da_Chris86'dan.
+
+Çeviride bir hata mı fark ettin? GitHub'da bildir.
+

@@ -1,0 +1,136 @@
+# Ausnahmen für test/doku/pruef_anleitungen.py: Sprache<TAB>zitierter Begriff<TAB>Grund (Pflicht)
+# z. B.: de	Datenbank neu aufbauen	Sonys Menü im abgesicherten Modus, kein Text der App
+de	Datenbank neu aufbauen	Sonys Menü im abgesicherten Modus, kein Text der App
+de	DATENBANK NEU AUFBAUEN	Überschrift der Anleitung zu Sonys Menüpunkt
+de	PS5 zurücksetzen	Sonys Menü, kein Text der App
+de	Systemsoftware neu installieren	Sonys Menü, kein Text der App
+de	CE-107750-0	Fehlercode der Konsole
+de	Permission denied	Fehlermeldung des Systems (steht so im Protokoll)
+de	ALS APP	Abschnitt dieser Anleitung
+de	RÜCKMELDUNGEN	Abschnitt dieser Anleitung
+de	Wusstest du?	Überschrift der Warte-Hinweise (vom Prüfskript nicht als Text der App erkannt)
+de	1 Datei / 1 Ordner	Verlauf NEU IN 1.5: beschreibt die damalige Korrektur
+de	1 Dateien / 1 Ordnern	Verlauf NEU IN 1.5: der alte, falsche Text
+de	Bleibt (gesperrt)	Verlauf NEU IN 1.5: Text der App zu jener Version
+de	teilweise gelöscht	Verlauf NEU IN 1.5: Text der App zu jener Version
+en	Rebuild Database	Sony's menu in safe mode, not an app text
+en	REBUILD DATABASE	heading of this guide about Sony's menu item
+en	Reset PS5	Sony's menu, not an app text
+en	Reinstall System Software	Sony's menu, not an app text
+en	CE-107750-0	error code of the console
+en	Permission denied	system error message (as in the log)
+en	AS AN APP	section of this guide
+en	Did you know?	heading of the waiting hints (not found as an app text by the check)
+en	1 file / 1 folder	history NEW IN 1.5: describes the fix back then
+en	1 files / 1 folders	history NEW IN 1.5: the old, wrong text
+en	Stays (locked)	history NEW IN 1.5: app text of that version
+en	partly deleted	history NEW IN 1.5: app text of that version
+en	Error in the process	history NEW IN 1.6: the former error text
+es	Reconstruir base de datos	menú de Sony en modo seguro, no es texto de la app
+es	RECONSTRUIR BASE DE DATOS	título de esta guía sobre el menú de Sony
+es	Restablecer PS5	menú de Sony, no es texto de la app
+es	CE-107750-0	código de error de la consola
+es	Permission denied	mensaje de error del sistema (así en el registro)
+es	COMO APP	sección de esta guía
+es	¿Sabías que...?	título de los consejos de espera (la comprobación no lo encuentra como texto de la app)
+es	Error en el proceso	historial NOVEDADES EN 1.6: el antiguo texto de error
+es	eliminada en parte	historial NOVEDADES EN 1.6: texto de esa versión
+es	eliminado en parte	historial NOVEDADES EN 1.5: texto de esa versión
+es	intento 2 de 3	historial NOVEDADES EN 1.5: el texto antiguo
+pt	Recriar banco de dados	menu da Sony no modo de segurança, não é texto do app
+pt	RECRIAR BANCO DE DADOS	título deste guia sobre o menu da Sony
+pt	Redefinir PS5	menu da Sony, não é texto do app
+pt	CE-107750-0	código de erro do console
+pt	Permission denied	mensagem de erro do sistema (assim no registro)
+pt	COMO APP	seção deste guia
+pt	Você sabia?	título das dicas de espera (a verificação não o encontra como texto do app)
+pt	o seu maior jogo	histórico NOVIDADES NA 1.6: dica daquela versão
+pt	Erro no processo	histórico NOVIDADES NA 1.6: o antigo texto de erro
+pt	excluída em parte	histórico NOVIDADES NA 1.6: texto daquela versão
+pt	excluído em parte	histórico NOVIDADES NA 1.5: texto daquela versão
+pt	tentativa 2 de 3	histórico NOVIDADES NA 1.5: o texto antigo
+fr	Reconstruire la base de données	menu de Sony en mode sans échec, pas un texte de l'application
+fr	RECONSTRUIRE LA BASE DE DONNÉES	titre de ce guide sur le menu de Sony
+fr	Réinitialiser la PS5	menu de Sony, pas un texte de l'application
+fr	Réinstaller le logiciel système	menu de Sony, pas un texte de l'application
+fr	Permission denied	message d'erreur du système (tel quel dans le journal)
+it	Ricostruisci database	menu di Sony in modalità provvisoria, non è un testo dell'app
+it	RICOSTRUISCI DATABASE	titolo di questa guida sul menu di Sony
+it	Ripristina la PS5	menu di Sony, non è un testo dell'app
+it	Reinstalla il software di sistema	menu di Sony, non è un testo dell'app
+it	Permission denied	messaggio di errore del sistema (così nel registro)
+ar	CE-107750-0	رمز خطأ الجهاز
+ar	إعادة بناء قاعدة البيانات	قائمة Sony في الوضع الآمن، ليس نصًا من التطبيق
+ar	إعادة تعيين PS5	قائمة Sony، ليس نصًا من التطبيق
+ar	إعادة تثبيت برنامج النظام	قائمة Sony، ليس نصًا من التطبيق
+ar	كتطبيق	قسم في هذا الدليل
+ar	الملاحظات	قسم في هذا الدليل
+ru	CE-107750-0	код ошибки консоли
+ru	ВОССТАНОВЛЕНИЯ БАЗЫ ДАННЫХ	заголовок этого руководства о пункте меню Sony
+ru	Восстановить базу данных	меню Sony в безопасном режиме, не текст приложения
+ru	Сбросить настройки PS5	меню Sony, не текст приложения
+ru	Переустановить системное программное обеспечение	меню Sony, не текст приложения
+ru	КАК ПРИЛОЖЕНИЕ	раздел этого руководства
+ru	ОТЗЫВ	раздел этого руководства
+ru	Отзыв	раздел этого руководства
+ru	Медиа	раздел главного экрана PS5, не текст приложения
+pl	CE-107750-0	kod błędu konsoli
+pl	ODBUDOWYWANIA BAZY DANYCH	nagłówek tego przewodnika o pozycji menu Sony
+pl	Odbuduj bazę danych	menu Sony w trybie awaryjnym, nie tekst aplikacji
+pl	Zresetuj konsolę PS5	menu Sony, nie tekst aplikacji
+pl	Zainstaluj ponownie oprogramowanie systemowe	menu Sony, nie tekst aplikacji
+pl	JAKO APLIKACJA	sekcja tego przewodnika
+pl	OPINIA	sekcja tego przewodnika
+pl	Opinia	sekcja tego przewodnika
+tr	CE-107750-0	konsolun hata kodu
+tr	VERİTABANINI YENİDEN OLUŞTUR	bu kılavuzun Sony menü öğesi hakkındaki başlığı
+tr	Veritabanını Yeniden Oluştur	güvenli moddaki Sony menüsü, uygulama metni değil
+tr	PS5'i Sıfırla	Sony menüsü, uygulama metni değil
+tr	Sistem Yazılımını Yeniden Yükle	Sony menüsü, uygulama metni değil
+tr	UYGULAMA OLARAK	bu kılavuzun bölümü
+tr	GERİ BİLDİRİM	bu kılavuzun bölümü
+tr	Geri bildirim	bu kılavuzun bölümü
+ar	إعادة إنشاء قاعدة بيانات	قائمة Sony في الوضع الآمن، ليس نصًا من التطبيق
+ar	إعادة ضبط PS5	قائمة Sony، ليس نصًا من التطبيق
+ru	Очистить кэш и перестроить базу данных	меню Sony в безопасном режиме, не текст приложения
+ru	РЕКОНСТРУИРОВАТЬ БАЗУ ДАННЫХ	заголовок этого руководства о пункте меню Sony
+ru	Реконструировать базу данных	меню Sony в безопасном режиме, не текст приложения
+ru	Сброс PS5	меню Sony, не текст приложения
+pl	Zresetuj PS5	menu Sony, nie tekst aplikacji
+pl	Wyczyść pamięć podręczną i odbuduj bazę danych	menu Sony w trybie bezpiecznym, nie tekst aplikacji
+tr	PS5 Sistemini Sıfırla	Sony menüsü, uygulama metni değil
+tr	Önbelleği Temizle ve Veritabanını Yeniden Oluştur	güvenli moddaki Sony menüsü, uygulama metni değil
+tr	… içindeki yenilikler	uygulamadaki "%s İÇİNDEKİ YENİLİKLER" kutusu (sürüm numarası olmadan)
+ar	مسح التخزين المؤقت وإعادة إنشاء قاعدة البيانات	قائمة Sony في الوضع الآمن، ليس نصًا من التطبيق
+# Prüfung 681 (B-6): Startseiten und Release-Text werden jetzt ebenso geprüft
+de	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+en	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+es	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+pt	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+fr	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+it	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+ar	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+ru	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+pl	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+tr	URL unreachable	Meldung des Payload Managers (fehlende Namensauflösung), kein Text von PS5 Cleanup
+en	send the log	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+de	schick das Protokoll	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+es	envía el registro	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+pt	envie o registro	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+it	invia il registro	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+ar	أرسل السجل	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+ru	пришлите журнал	zitiert, was das Ende seit 1.9 gerade NICHT mehr sagt (Kurztext von 1.9)
+es	todo o nada	Redewendung im Release-Text, kein Text der App
+pt	tudo ou nada	Redewendung im Release-Text, kein Text der App
+it	tutto o niente	Redewendung im Release-Text, kein Text der App
+ar	كل شيء أو لا شيء	Redewendung im Release-Text, kein Text der App
+ru	всё или ничего	Redewendung im Release-Text, kein Text der App
+tr	ya hep ya hiç	Redewendung im Release-Text, kein Text der App
+es	Restaurar PS5	Sonys Name im abgesicherten Modus in Spanien (wie LEEME.txt)
+ar	إعادة ضبط PS5 (إعادة تثبيت برمجيات النظام)	Sonys Menüname im abgesicherten Modus (wie die übrigen Sony-Namen oben)
+pt	Is this tool running right now?	Zeile im Protokoll - das Protokoll bleibt englisch (Änderungen 1.4, 22.12.2026)
+tr	… SÜRÜMÜNDE YENİ	Kasten „NEU IN %s“ (App-Text „%s SÜRÜMÜNDE YENİ“ - die Version steht vorn, 22.12.2026)
+ar	إعادة إنشاء قاعدة البيانات	Sonys Menüname im abgesicherten Modus (Startseite, 22.12.2026)
+ru	Перестроить базу данных	Sonys Menüname im abgesicherten Modus (Startseite, 22.12.2026)
+it	Reimposta PS5	Sonys Menüname im abgesicherten Modus (playstation.com/it, Startseite 22.12.2026)
+it	CE-107750-0	Fehlercode der PS5, kein Text der App (Startseite, 22.12.2026)

@@ -1,0 +1,312 @@
+/* PS5 Cleanup - Test Sichern und Wiederherstellen, Kern (kern_sicherung.c) - NEU 1.9 (16.12.2026) */
+#include "../../kern/kern.h"
+#include <stdio.h>
+#include <string.h>
+
+#ifndef VORLAGE_19
+#define VORLAGE_19 "../echt/vorlage_sicherung_1.9"
+#endif
+static int fehler = 0;
+static void pruefe(bool ok, const char *t) { printf("%s %s\n", ok ? "OK  " : "FAIL", t); if (!ok) fehler++; }
+
+static eintrag *e_neu(arena *a, int kat, int ort, const char *p1, const char *p2)
+{
+    eintrag *f = a_hole(a, sizeof *f);
+    f->Kat = kat; f->Ort = ort;
+    if (p1) sl_add(a, &f->PfadeBasis, p1);
+    if (p2) sl_add(a, &f->PfadeBasis, p2);
+    return f;
+}
+static si_datei dt(const char *p, long long g, char z, long long zeit)
+{
+    si_datei d; memset(&d, 0, sizeof d);
+    d.pfad = p; d.groesse = g; d.zeit = zeit; d.modus = 0700; d.uid = 0; d.gid = 0;
+    memset(d.sha256, z, 64); d.sha256[64] = 0;
+    return d;
+}
+
+/* ---- NEU 1.9 (Schritt B): Dateibefehle der Zugriffsschicht (kern/zugriff_sicherung.c) auf einem Testbaum ---- */
+#include "../../kern/zugriff.h"
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+static void schreib(const char *p, const char *inhalt) { FILE *f = fopen(p, "wb"); if (f) { fputs(inhalt, f); fclose(f); } }
+static char *lies_alles(arena *a, const char *p) { FILE *f = fopen(p, "rb"); if (!f) return NULL; char *b = a_hole(a, 4096); size_t n = fread(b, 1, 4095, f); fclose(f); b[n] = 0; return b; }
+static const char *P2(arena *a, const char *x, const char *y) { char t[2] = { ZS_TRENNER, 0 }; return VERB(a, x, t, y); }
+static const char *P3(arena *a, const char *x, const char *y, const char *z) { char t[2] = { ZS_TRENNER, 0 }; return VERB(a, x, t, y, t, z); }
+
+static void dateibefehle(arena *a)
+{
+    const char *home = getenv("HOME");
+    const char *W = VERB(a, home ? home : ".", "/ps5c-test/sich/w");
+    char cmd[600]; snprintf(cmd, sizeof cmd, "rm -rf '%s' && mkdir -p '%s/user/home/1/savedata/CUSA1' '%s/mnt/usb0' '%s/system'", W, W, W, W);
+    if (system(cmd) != 0) { pruefe(false, "Testbaum anlegen"); return; }
+    const char *inhalt = "Spielstand 12345";
+    schreib(VERB(a, W, "/user/home/1/savedata/CUSA1/data.bin"), inhalt);
+    chmod(VERB(a, W, "/user/home/1/savedata/CUSA1/data.bin"), 0640);
+    setenv("SICH_OHNE_BESITZER", "1", 1);   /* am PC ohne Verwalterrechte: Besitzer nicht setzen */
+    datei_optionen o; memset(&o, 0, sizeof o); o.wurzel = W; o.test_einspielungen = true;
+    zugriff *z = zugriff_datei(&o);
+    unsigned char sh[32]; char hex[65]; kern_sha256(inhalt, strlen(inhalt), sh); for (int i = 0; i < 32; i++) snprintf(hex + 2 * i, 3, "%02x", sh[i]);
+
+    antwort r = z->befehl(z, a, BEF_STAT_FRAGE, "/user/home/1/savedata/CUSA1/data.bin");
+    pruefe(r.code == 200 && !strncmp(r.text, "200 f 16 640 ", 13), "STAT? einer Datei: Größe und Rechte");
+    pruefe(z->befehl(z, a, BEF_STAT_FRAGE, "/user/home/1/savedata/CUSA1/fehlt").code == 550, "STAT? nicht da: 550");
+    r = z->befehl(z, a, BEF_SHA_FRAGE, "/user/home/1/savedata/CUSA1/data.bin");
+    pruefe(r.code == 200 && strstr(r.text, hex), "SHA? = kern_sha256 (stückweise gerechnet)");
+
+    const char *abl = "/mnt/usb0/PS5-Cleanup-Sicherung/k1/e/0001/data.bin";
+    r = z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1/data.bin", abl));
+    pruefe(r.code == 200 && !strncmp(r.text, "200 16 ", 7) && strstr(r.text, hex) && strstr(r.text, " 640 "), "gesichert: Größe, Prüfsumme, Rechte zurückgemeldet");
+    const char *kopie = lies_alles(a, VERB(a, W, abl));
+    pruefe(kopie && !strcmp(kopie, inhalt), "Kopie in der Ablage stimmt");
+    pruefe(access(VERB(a, W, abl, ".ps5c"), F_OK) != 0, "keine Zwischendatei liegen geblieben");
+    pruefe(z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1/data.bin", "/mnt/usb0/anders/data.bin")).code == 550, "Ablage außerhalb von PS5-Cleanup-Sicherung: abgelehnt");
+    pruefe(z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1/data.bin", "/mnt/usb0/PS5-Cleanup-Sicherung/../x")).code == 550, "Ablage mit .. : abgelehnt");
+    pruefe(z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1/data.bin", "/user/home/1/x")).code == 550, "Ablage auf der Konsole: abgelehnt");
+    if (symlink(VERB(a, W, "/user/home/1/savedata/CUSA1/data.bin"), VERB(a, W, "/user/home/1/savedata/CUSA1/link.bin")) != 0) pruefe(false, "Verknüpfung anlegen");
+    pruefe(z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1/link.bin", "/mnt/usb0/PS5-Cleanup-Sicherung/k1/l.bin")).code == 550, "Verknüpfung als Quelle: abgelehnt");
+    pruefe(z->befehl(z, a, BEF_SICHERN_DATEI, P2(a, "/user/home/1/savedata/CUSA1", "/mnt/usb0/PS5-Cleanup-Sicherung/k1/o")).code == 550, "Ordner als Quelle: abgelehnt");
+
+    /* zurückholen in einen neuen Ordner */
+    r = z->befehl(z, a, BEF_ZURUECK_ORDNER, P2(a, "/user/home/1/savedata/CUSA2", "750 0 0"));
+    struct stat st;
+    pruefe(r.code == 200 && stat(VERB(a, W, "/user/home/1/savedata/CUSA2"), &st) == 0 && S_ISDIR(st.st_mode) && (st.st_mode & 0777) == 0750, "Ordner angelegt, Rechte gesetzt");
+    pruefe(z->befehl(z, a, BEF_ZURUECK_ORDNER, P2(a, "/user/home/1/savedata/CUSA2", "700 0 0")).code == 200 && stat(VERB(a, W, "/user/home/1/savedata/CUSA2"), &st) == 0 && (st.st_mode & 0777) == 0750, "vorhandener Ordner bleibt, wie er ist");
+    {   /* Prüfung 705 P2-2: Rechte eines eben angelegten Ordners am Ende setzen - nur erlaubte Orte, nur Ordner */
+        pruefe(z->befehl(z, a, BEF_ZURUECK_ORDNER, P2(a, "/user/home/1/savedata/CUSA3", "777 0 0")).code == 200, "Ordner für ZURUECK-RECHTE angelegt");
+        antwort rr = z->befehl(z, a, BEF_ZURUECK_RECHTE, P2(a, "/user/home/1/savedata/CUSA3", "700 0 0"));
+        pruefe(rr.code == 200 && stat(VERB(a, W, "/user/home/1/savedata/CUSA3"), &st) == 0 && (st.st_mode & 0777) == 0700, "ZURUECK-RECHTE: Rechte wie gesichert gesetzt");
+        pruefe(z->befehl(z, a, BEF_ZURUECK_RECHTE, P2(a, "/system/x", "700 0 0")).code == 550, "ZURUECK-RECHTE außerhalb der Rückhol-Bereiche: abgelehnt");
+        pruefe(z->befehl(z, a, BEF_ZURUECK_RECHTE, P2(a, "/user/home/1/savedata/CUSA2/fehlt", "700 0 0")).code == 550, "ZURUECK-RECHTE auf etwas, das kein Ordner ist: abgelehnt");
+        chmod(VERB(a, W, "/user/home/1/savedata/CUSA3"), 0755);
+    }
+    const char *meta = a_fmt(a, "640 0 0 1700000000 %s", hex);
+    r = z->befehl(z, a, BEF_ZURUECK_DATEI, P3(a, abl, "/user/home/1/savedata/CUSA2/data.bin", meta));
+    const char *zurueck = lies_alles(a, VERB(a, W, "/user/home/1/savedata/CUSA2/data.bin"));
+    pruefe(r.code == 200 && zurueck && !strcmp(zurueck, inhalt), "Datei zurückgeholt, Inhalt stimmt");
+    pruefe(stat(VERB(a, W, "/user/home/1/savedata/CUSA2/data.bin"), &st) == 0 && (st.st_mode & 0777) == 0640 && st.st_mtime == 1700000000, "Rechte und Zeit wie gesichert");
+    const char *falsch = "640 0 0 1700000000 0000000000000000000000000000000000000000000000000000000000000000";
+    pruefe(z->befehl(z, a, BEF_ZURUECK_DATEI, P3(a, abl, "/user/home/1/savedata/CUSA2/neu.bin", falsch)).code == 550
+           && access(VERB(a, W, "/user/home/1/savedata/CUSA2/neu.bin"), F_OK) != 0 && access(VERB(a, W, "/user/home/1/savedata/CUSA2/neu.bin.ps5c"), F_OK) != 0, "falsche Prüfsumme: nichts zurückgeholt, nichts liegen geblieben");
+    pruefe(z->befehl(z, a, BEF_ZURUECK_DATEI, P3(a, abl, "/system/x.bin", meta)).code == 550 && access(VERB(a, W, "/system/x.bin"), F_OK) != 0, "zurück in einen Systembereich: abgelehnt");
+    pruefe(z->befehl(z, a, BEF_ZURUECK_DATEI, P3(a, "/user/home/1/savedata/CUSA1/data.bin", "/user/home/1/savedata/CUSA2/y.bin", meta)).code == 550, "Quelle nicht in der Ablage: abgelehnt");
+    pruefe(z->befehl(z, a, BEF_ZURUECK_DATEI, P2(a, abl, "/user/home/1/savedata/CUSA2/y.bin")).code == 550, "ohne Rechte/Prüfsumme: abgelehnt");
+
+    /* erlaubte Orte */
+    pruefe(zugriff_sicherung_ablage_ok("/mnt/usb0/PS5-Cleanup-Sicherung/a") && zugriff_sicherung_ablage_ok("/mnt/ext1/PS5-Cleanup-Sicherung/a/b"), "Ablage USB und M.2 erlaubt");
+    pruefe(!zugriff_sicherung_ablage_ok("/mnt/usb/PS5-Cleanup-Sicherung/a") && !zugriff_sicherung_ablage_ok("/mnt/usb0/PS5-Cleanup-Sicherung/")
+           && !zugriff_sicherung_ablage_ok("/mnt/usb0/PS5-Cleanup-Sicherung/a/./b") && !zugriff_sicherung_ablage_ok("/data/PS5-Cleanup-Sicherung/a"), "Ablage sonst nicht");
+    pruefe(zugriff_sicherung_zurueck_ok("/user/home/1/savedata/X") && zugriff_sicherung_zurueck_ok("/user/trophy/conf/NPWR1_00") && zugriff_sicherung_zurueck_ok("/data/x"), "Zurück in Datenbereiche erlaubt");
+    pruefe(!zugriff_sicherung_zurueck_ok("/system_data/priv/mms/app.db") && !zugriff_sicherung_zurueck_ok("/user/home/") && !zugriff_sicherung_zurueck_ok("/user/home/1/../../system/x")
+           && !zugriff_sicherung_zurueck_ok("/user/app/CUSA1/eboot.bin"), "Zurück in System, Wurzel, .. oder Spiele: nein");
+    pruefe(zugriff_sicherung_zurueck_ok("/user/app/PSUP00001") && zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/sce_sys/param.json") && zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/ps5upload.lnk")
+           && !zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/app.pkg") && !zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/app.json")
+           && !zugriff_sicherung_zurueck_ok("/user/app/psup00001/sce_sys/param.json") && !zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/")
+           && !zugriff_sicherung_zurueck_ok("/user/app/PSUP00001/../x"), "Tool-Kachel: Dateien in /user/app/<Kennung> ja, Sonys App-Dateien nein (20.12.2026)");
+    pruefe(zugriff_sicherung_db_ok("spielstand", "/system_data/savedata_prospero/1a9f1711/db/user/savedata.db") && zugriff_sicherung_db_ok("spielstand", "/system_data/savedata/1a9f1711/db/user/savedata.db")
+           && zugriff_sicherung_db_ok("aufnahme", "/system_data/priv/mms/av_content.db"), "Sonys Listen für Spielstände und Aufnahmen erlaubt");
+    pruefe(!zugriff_sicherung_db_ok("spielstand", "/system_data/priv/mms/app.db") && !zugriff_sicherung_db_ok("aufnahme", "/system_data/savedata/1a9f1711/db/user/savedata.db")
+           && !zugriff_sicherung_db_ok("spielstand", "/system_data/savedata/1a9f17/db/user/savedata.db") && !zugriff_sicherung_db_ok("x", "/system_data/priv/mms/av_content.db"), "andere Listen oder Arten: nein");
+    pruefe(z->befehl(z, a, BEF_DB_ZEILEN_FRAGE, P3(a, "spielstand", "/system_data/priv/mms/app.db", "CUSA1")).code == 550, "DB-ZEILEN? auf app.db: abgelehnt");
+    pruefe(z->befehl(z, a, BEF_DB_EINTRAGEN, P3(a, "aufnahme", "/system_data/priv/mms/av_content.db", "/x")).code == 550, "DB-EINTRAGEN ohne Zeilen: abgelehnt");
+    {   /* NEU 1.9 B3: Eintrag eines PS4-Spiels in der Spiele-Liste holen / wieder eintragen (am PC über PS4TR, PS4TR_EINTRAG) */
+        const char *tr = "/user/home/1a9f1711/trophy/data/NPWR07614_00", T[2] = { ZS_TRENNER, 0 };
+        setenv("PS4TR", "ok", 1); setenv("PS4TR_EINTRAG", "0300", 1);
+        r = z->befehl(z, a, BEF_PS4TR_EINTRAG_FRAGE, tr);
+        pruefe(r.code == 200 && strcmp(r.text, "200 0300") == 0, "PS4TR-EINTRAG? liefert den Eintrag");
+        pruefe(z->befehl(z, a, BEF_PS4TR_EIN, VERB(a, tr, T, "0300")).code == 200, "PS4TR-EIN trägt ein");
+        pruefe(z->befehl(z, a, BEF_PS4TR_EIN, tr).code == 550, "PS4TR-EIN ohne Eintrag: abgelehnt");
+        pruefe(z->befehl(z, a, BEF_PS4TR_EINTRAG_FRAGE, "/user/home/1a9f1711/trophy/data/sce_trop").code == 550
+               && z->befehl(z, a, BEF_PS4TR_EIN, VERB(a, "/user/home/1a9f1711/savedata/CUSA1", T, "0300")).code == 550, "anderer Ordner: abgelehnt");
+        setenv("PS4TR", "belegt", 1);
+        pruefe(z->befehl(z, a, BEF_PS4TR_EIN, VERB(a, tr, T, "0300")).code == 550, "Trophäen geöffnet: abgelehnt");
+        setenv("PS4TR", "ok", 1);
+        zugriff *zs = zugriff_sim(z);
+        r = zs->befehl(zs, a, BEF_PS4TR_EIN, VERB(a, tr, T, "0300"));
+        pruefe(r.code == 200, "Simulation: PS4TR-EIN nur auf dem Papier");
+        pruefe(zs->befehl(zs, a, BEF_PS4TR_EINTRAG_FRAGE, tr).code == 200, "Simulation: PS4TR-EINTRAG? fragt echt");
+        unsetenv("PS4TR"); unsetenv("PS4TR_EINTRAG");
+        /* NEU 1.9 B4: PKG-App aus der Sicherung - am PC nicht eingebaut bzw. falscher Pfad abgelehnt */
+        r = z->befehl(z, a, BEF_PKG_INSTALL, VERB(a, "/user/app/CUSA12345/app.pkg", T, "CUSA12345"));
+        pruefe(r.code == 550 || r.code == 502, "PKG-INSTALL von außerhalb der Sicherung: abgelehnt");
+        r = z->befehl(z, a, BEF_PKG_INSTALL, VERB(a, "/mnt/usb0/PS5-Cleanup-Sicherung/x/CUSA12345/app.pkg", T, "CUSA54321"));
+        pruefe(r.code == 550 || r.code == 502, "PKG-INSTALL mit falscher Kennung: abgelehnt");
+        r = zs->befehl(zs, a, BEF_PKG_INSTALL, VERB(a, "/mnt/usb0/PS5-Cleanup-Sicherung/x/CUSA12345/app.pkg", T, "CUSA12345"));
+        pruefe(r.code == 200, "Simulation: PKG-INSTALL nur auf dem Papier");
+        /* Prüfung 710 P1-1: der Ort, an den das Zurückholen eine app.pkg aus dem Archiv holt, muss die echte Prüfung bestehen */
+        r = z->befehl(z, a, BEF_PKG_INSTALL, VERB(a, "/mnt/usb0/PS5-Cleanup-Sicherung/PS5-x/staende/laeuft_pkg/CUSA12345/app.pkg", T, "CUSA12345"));
+        pruefe(r.code != 550, a_fmt(a, "PKG-INSTALL aus dem Archiv-Holplatz: Pfad erlaubt (%s)", r.text ? r.text : ""));
+    }
+    pruefe(kern_sicherung_pfad("/mnt/usb0/PS5-Cleanup-Sicherung") && kern_sicherung_pfad("/mnt/ext1/PS5-Cleanup-Sicherung/x/inhalt.json")
+           && !kern_sicherung_pfad("/mnt/usb0/PS5-Cleanup-Sicherung2") && !kern_sicherung_pfad("/mnt/usb0") && !kern_sicherung_pfad("/data/PS5-Cleanup-Sicherung"),
+           "Ordner der Sicherung erkannt (und nur der)");
+    unsetenv("SICH_OHNE_BESITZER");
+}
+
+int main(void)
+{
+    arena *a = arena_neu();
+    /* -- was gesichert werden kann -- */
+    pruefe(!kern_sicherung_sicherbar(NULL, e_neu(a, 1, ORT_INTERN, "/user/app/CUSA00001", NULL), true), "Spiele nie");
+    {   eintrag *tk = e_neu(a, 6, ORT_INTERN, "/user/app/PSUP00001", NULL); tk->Art = ART_TOOL_KACHEL; tk->Kachel = true;
+        eintrag *sk = e_neu(a, 6, ORT_INTERN, "/user/app/PPSA99999", "/user/appmeta/PPSA99999"); sk->Art = ART_SM_KACHEL; sk->Kachel = true;
+        pruefe(kern_sicherung_sicherbar(NULL, tk, true), "Tool-Kachel wird gesichert (20.12.2026)");
+        pruefe(!kern_sicherung_sicherbar(NULL, sk, true), "ShadowMount-Kachel nicht (trägt ShadowMount selbst ein)"); }
+    {   /* NEU 1.9 (19.12.2026, "ergänzen, nicht ersetzen"): Spiele-Liste des Gesamtzählers auf die zurückgeholten Spiele kürzen */
+        unsigned char d[0xE0 + 3 * 0x110]; memset(d, 0, sizeof d);
+        #define S32(p, v) do { unsigned char *q_ = (p); unsigned v_ = (v); q_[0] = (unsigned char)(v_ >> 24); q_[1] = (unsigned char)(v_ >> 16); q_[2] = (unsigned char)(v_ >> 8); q_[3] = (unsigned char)v_; } while (0)
+        S32(d, 0xB4D2A85Fu); S32(d + 4, 0x00010000u); S32(d + 8, 2);
+        S32(d + 0x30, 0x200); S32(d + 0x34, 0x60); S32(d + 0x3C, 1); S32(d + 0x44, 0x70);          /* Verzeichnis: Art 0x200 bei 0x70 */
+        S32(d + 0x50, 0x300); S32(d + 0x54, 0x100); S32(d + 0x5C, 3); S32(d + 0x64, 0xE0);         /* Art 0x300: 3 Spiele ab 0xE0 */
+        S32(d + 0x70, 0x200); S32(d + 0x70 + 0x30, 3); S32(d + 0x70 + 0x50, 3);
+        const char *np[3] = { "NPWR05254_00", "NPWR13863_00", "NPWR09525_00" };
+        int tr[3][4] = { { 0, 0, 1, 3 }, { 0, 0, 0, 0 }, { 0, 1, 0, 2 } };
+        for (int j = 0; j < 3; j++) {
+            unsigned char *e = d + 0xE0 + j * 0x110; S32(e, 0x300); S32(e + 4, 0x100); memcpy(e + 0x10, np[j], 12);
+            for (int s = 0; s < 4; s++) S32(e + 0xB0 + 4 * s, (unsigned)tr[j][s]);
+        }
+        int sum[4] = { 0, 1, 1, 5 }; for (int s = 0; s < 4; s++) S32(d + 0x70 + 0x40 + 4 * s, (unsigned)sum[s]);
+        unsigned char k1[sizeof d]; memcpy(k1, d, sizeof d);
+        const char *gq = NULL; size_t nn = 0; int neu[4], alt[4];
+        const char *b1[] = { "NPWR05254_00" };
+        int rq = kern_trpuser_nur(k1, sizeof d, b1, 1, neu, alt, &nn, &gq, NULL);
+        unsigned char e1[0x110];
+        pruefe(rq == 2 && nn == 0xE0 + 0x110 && neu[2] == 1 && neu[3] == 3 && neu[1] == 0 && alt[3] == 5, "Liste kürzen: 2 Spiele gestrichen, Summen um ihre Trophäen gesenkt");
+        pruefe(kern_trpuser_eintrag(k1, nn, "NPWR05254_00", e1, sizeof e1, &gq) == 1 && kern_trpuser_eintrag(k1, nn, "NPWR09525_00", e1, sizeof e1, &gq) == 0, "Liste kürzen: Driveclub bleibt, Heavy Rain ist weg, Liste bleibt lesbar");
+        memcpy(k1, d, sizeof d);
+        const char *b2[] = { "NPWR05254_00", "NPWR13863_00", "NPWR09525_00" };
+        pruefe(kern_trpuser_nur(k1, sizeof d, b2, 3, neu, alt, &nn, &gq, NULL) == 0 && nn == sizeof d && !memcmp(k1, d, sizeof d), "Liste kürzen: alle behalten - nichts geändert");
+        memcpy(k1, d, sizeof d);
+        const char *b5[] = { "NPWR05254_00", "NPWR99999_00" };
+        int fl5 = -1;
+        pruefe(kern_trpuser_nur(k1, sizeof d, b5, 2, neu, alt, &nn, &gq, &fl5) == 2 && fl5 == 1, "Liste kürzen (P2-1): behaltenes Spiel fehlt in der Liste -> fehlen=1");
+        memcpy(k1, d, sizeof d);   /* nach dem veraendernden b5-Test wieder auf den Ausgangsstand */
+        const char *b3[] = { "NPWR99999_00" };
+        pruefe(kern_trpuser_nur(k1, sizeof d, b3, 1, neu, alt, &nn, &gq, NULL) == -1 && !memcmp(k1, d, sizeof d), "Liste kürzen: nichts bliebe - abgelehnt, unverändert");
+        const char *b4[] = { "NPWR13863_00", "NPWR09525_00" };
+        pruefe(kern_trpuser_nur(k1, sizeof d, b4, 2, neu, alt, &nn, &gq, NULL) == 1 && neu[1] == 1 && neu[2] == 0 && neu[3] == 2
+               && kern_trpuser_eintrag(k1, nn, "NPWR09525_00", e1, sizeof e1, &gq) == 1, "Liste kürzen: erstes Spiel gestrichen, die anderen rücken nach");
+        #undef S32
+    }
+    {   /* NEU 1.9 (19.12.2026): unter Spiele nur Homebrew-Teile - Web-Zwischenspeicher, PKG, Spiel nie; Programm-Ordner nur mit Prüfung am Speicher */
+        eintrag *w = e_neu(a, 1, ORT_INTERN, "/system_data/httpcache/nobackup/PPSA01234", NULL); w->Art = ART_TOOL_DATEN;
+        eintrag *d = e_neu(a, 1, ORT_INTERN, "/user/data/lantern-miner", NULL); d->Art = ART_TOOL_DATEN;
+        eintrag *s = e_neu(a, 1, ORT_INTERN, "/user/data/homebrew/PPSA58001", NULL); s->Art = ART_SM_DATEI; s->HatGroesse = true; s->Bytes = 1000;
+        eintrag *p = e_neu(a, 1, ORT_INTERN, "/user/data/spiel.pkg", NULL); p->Art = ART_PAKET_DATEI;
+        pruefe(!kern_sicherung_sicherbar(NULL, w, false), "Spiele: Web-Zwischenspeicher nicht");
+        pruefe(kern_sicherung_sicherbar(NULL, d, false), "Spiele: Einstellungen einer Homebrew ja");
+        pruefe(!kern_sicherung_sicherbar(NULL, s, false), "Spiele: Programm-Ordner ohne Prüfung am Speicher nicht (nicht raten)");
+        pruefe(!kern_sicherung_sicherbar(NULL, p, false), "Spiele: PKG-Datei nicht");
+    }
+    pruefe(kern_sicherung_sicherbar(NULL, e_neu(a, 2, ORT_INTERN, "/user/home/1/savedata/CUSA00001", NULL), false), "Spielstand ja");
+    for (int k = 3; k <= 6; k++) pruefe(kern_sicherung_sicherbar(NULL, e_neu(a, k, ORT_INTERN, "/user/x", NULL), false), "Bereiche 3-6 ja");
+    pruefe(!kern_sicherung_sicherbar(NULL, e_neu(a, 7, ORT_INTERN, "/user/download/PPSA01650", NULL), false), "Jailbreak nicht ohne Wunsch");
+    pruefe(kern_sicherung_sicherbar(NULL, e_neu(a, 7, ORT_INTERN, "/user/download/PPSA01650", NULL), true), "Jailbreak mit Wunsch");
+    pruefe(!kern_sicherung_sicherbar(NULL, e_neu(a, 2, ORT_ERW, "/mnt/ext1/x", NULL), false), "schon auf USB: nein");
+    pruefe(!kern_sicherung_sicherbar(NULL, e_neu(a, 2, ORT_USB_LAUFWERK, "/mnt/usb0/x", NULL), false), "auf dem Stick: nein");
+    pruefe(!kern_sicherung_sicherbar(NULL, e_neu(a, 2, ORT_INTERN, NULL, NULL), false), "ohne Pfad: nein");
+    pruefe(!kern_sicherung_sicherbar(NULL, NULL, true), "NULL: nein");
+
+    /* -- Schlüssel -- */
+    const char *s1 = kern_sicherung_schluessel(a, e_neu(a, 3, ORT_INTERN, "/b", "/a"));
+    const char *s2 = kern_sicherung_schluessel(a, e_neu(a, 3, ORT_INTERN, "/a", "/b"));
+    pruefe(!strcmp(s1, s2) && !strcmp(s1, "3:/a|/b"), "Schlüssel unabhängig von der Reihenfolge");
+    pruefe(strcmp(s1, kern_sicherung_schluessel(a, e_neu(a, 4, ORT_INTERN, "/a", "/b"))) != 0, "Schlüssel mit Bereich");
+
+    /* -- inhalt.json hin und zurück -- */
+    si_datei d1[2] = { dt("/user/home/1/savedata/CUSA1/sdimg_x", 1024, 'a', 1000), dt("/user/home/1/savedata/CUSA1/x.bin", 96, 'b', 1001) };
+    si_datei d2[1] = { dt("/user/home/1/trophy/data/NPWR1_00/trophy.img", 2097152, 'c', 2000) };
+    si_eintrag ee[2]; memset(ee, 0, sizeof ee);
+    ee[0].schluessel = "2:/user/home/1/savedata/CUSA1"; ee[0].kat = 2; ee[0].block = "Heavy Rain"; ee[0].text = "Heavy Rain – Spielstände";
+    ee[0].s[0] = (si_stand){ 1700, "e/0001/1700", d1, 2, "INSERT …" }; ee[0].sn = 1;
+    ee[1].schluessel = "3:/user/home/1/trophy/data/NPWR1_00"; ee[1].kat = 3; ee[1].block = "Driveclub"; ee[1].text = "Fortschritt"; ee[1].ps4tr = "NPWR05254_00";
+    ee[1].s[0] = (si_stand){ 1800, "e/0002/1800", d2, 1, NULL }; ee[1].sn = 1;
+    si_inhalt in = { "1.9", "CFI-7121 PS5-671", "1a9f1711", "13.60", ee, 2 };
+    const char *j = kern_sicherung_json(a, &in);
+    si_inhalt aus; const char *g;
+    pruefe(j && kern_sicherung_lesen(a, j, &aus, &g), "inhalt.json geschrieben und gelesen");
+    pruefe(aus.n == 2 && !strcmp(aus.konto, "1a9f1711") && !strcmp(aus.firmware, "13.60") && !strcmp(aus.konsole, "CFI-7121 PS5-671"), "Kopf zurück");
+    pruefe(aus.n == 2 && aus.e[0].kat == 2 && aus.e[0].sn == 1 && aus.e[0].s[0].dn == 2 && aus.e[0].s[0].d[0].groesse == 1024
+           && !strcmp(aus.e[0].s[0].d[1].sha256, d1[1].sha256) && aus.e[0].s[0].d[0].modus == 0700 && !strcmp(aus.e[0].s[0].zeilen, "INSERT …"), "Eintrag 1 mit Dateien und Zeilen zurück");
+    {   /* Prüfung 703 P1: Bereich 1 (Homebrew unter Spiele) muss lesbar sein - vorher verwarf ein einziger solcher Eintrag die ganze Liste */
+        si_eintrag e1[1]; memset(e1, 0, sizeof e1);
+        e1[0].schluessel = "1:/user/data/homebrew/PPSA58001"; e1[0].kat = 1; e1[0].block = "Lantern Miner"; e1[0].text = "Lantern Miner – Spieldatei";
+        e1[0].s[0] = (si_stand){ 1900, "e/0003/1900", d2, 1, NULL }; e1[0].sn = 1;
+        si_inhalt i1 = { "1.9", "CFI-7121 PS5-671", "1a9f1711", "13.60", e1, 1 };
+        si_inhalt a1; const char *g1 = NULL;
+        pruefe(kern_sicherung_lesen(a, kern_sicherung_json(a, &i1), &a1, &g1) && a1.n == 1 && a1.e[0].kat == 1, "Bereich 1 (Homebrew unter Spiele) wird gelesen (Prüfung 703 P1)");
+    }
+    pruefe(aus.n == 2 && aus.e[1].ps4tr && !strcmp(aus.e[1].ps4tr, "NPWR05254_00") && !strcmp(aus.e[1].block, "Driveclub") && aus.e[1].s[0].zeilen == NULL, "Eintrag 2 mit PS4-Trophäen zurück");
+    pruefe(kern_sicherung_finde(&aus, "3:/user/home/1/trophy/data/NPWR1_00") == &aus.e[1] && !kern_sicherung_finde(&aus, "9:x"), "finden über den Schlüssel");
+
+    /* -- kaputte oder veränderte Listen werden abgelehnt -- */
+    pruefe(!kern_sicherung_lesen(a, "{\"format\":3,\"eintraege\":[]}", &aus, &g) && g && strstr(g, "neueren Version"), "neueres Format: abgelehnt, Meldung \"bitte aktualisieren\"");
+    pruefe(aus.neuer_format, "neueres Format: als \"neuere Version\" erkannt (Prüfung 729 P2-2)");
+    {   si_inhalt f1; const char *g1 = NULL;   /* Prüfung 729 P3-3: Format 1 (Dateien als Liste) bleibt lesbar */
+        const char *j1 = "{\"format\":1,\"version\":\"1.9\",\"eintraege\":[{\"schluessel\":\"6:/data/beispiel\",\"bereich\":6,\"staende\":[{\"zeit\":1797971673,\"ablage\":\"staende/000001-1797971673.tar\",\"dateien\":["
+            "{\"pfad\":\"/data/beispiel\",\"ordner\":true,\"modus\":511,\"uid\":0,\"gid\":0,\"zeit\":1797971600},"
+            "{\"pfad\":\"/data/beispiel/a.txt\",\"modus\":438,\"uid\":0,\"gid\":0,\"zeit\":1797971600,\"groesse\":3,\"versatz\":1024,\"sha256\":\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\"}]}]}]}";
+        bool ok1 = kern_sicherung_lesen(a, j1, &f1, &g1) && f1.n == 1 && f1.e[0].sn == 1 && f1.e[0].s[0].dn == 2 && f1.e[0].s[0].d[0].ordner
+                   && f1.e[0].s[0].d[1].groesse == 3 && f1.e[0].s[0].d[1].versatz == 1024 && !f1.neuer_format;
+        pruefe(ok1, "Format 1 (ältere Inhaltsliste): wird gelesen");
+    }
+    {   /* FESTE REGEL (23.12.2026): die echte Sicherung aus 1.9 (Testkonsole, Format 2) muss jede Version lesen - nie ändern, nur ergänzen */
+        FILE *fv = fopen(VORLAGE_19 "/inhalt.json", "rb"); char *t = NULL; size_t n = 0;
+        if (fv) { fseek(fv, 0, SEEK_END); long l = ftell(fv); fseek(fv, 0, SEEK_SET); t = a_hole(a, (size_t)l + 1); n = fread(t, 1, (size_t)l, fv); t[n] = 0; fclose(fv); }
+        si_inhalt v; const char *gv = NULL;
+        bool ok = t && kern_sicherung_lesen(a, t, &v, &gv) && v.n == 6 && v.version && !strcmp(v.version, "1.9");
+        int dat = 0; for (int i = 0; ok && i < v.n; i++) { ok = v.e[i].sn >= 1 && v.e[i].s[0].dn > 0 && v.e[i].s[0].ablage; for (int j = 0; ok && j < v.e[i].s[0].dn; j++) if (!v.e[i].s[0].d[j].ordner) dat++; }
+        pruefe(ok && dat > 0, a_fmt(a, "Sicherung aus 1.9 (Vorlage): 6 Einträge, %d Dateien gelesen%s%s", dat, gv ? " - " : "", gv ? gv : ""));
+        int kat[KAT_ANZ + 1] = { 0 }; for (int i = 0; ok && i < v.n; i++) kat[v.e[i].kat]++;
+        pruefe(ok && kat[1] && kat[3] && kat[4] && kat[6], "Sicherung aus 1.9 (Vorlage): Spiele, Trophäen, Bilder & Videos, Apps");
+    }
+    {   /* NEU 1.9 (Prüfung 710 P2-3): Format 2 - ein Name, der mit ".." beginnt, ist erlaubt; ein Pfadteil ".." nicht */
+        const char *sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        const char *k1 = a_fmt(a, "{\"format\":2,\"eintraege\":[{\"schluessel\":\"2:/user/data/x\",\"bereich\":2,\"staende\":[{\"zeit\":1,\"ablage\":\"staende/1.tar\",\"dateien_z\":\"/user/data/..name\\tf\\t5\\t%s\\t512\\t420\\t0\\t0\\t7\\n\"}]}]}", sha);
+        si_inhalt f2; const char *g2 = NULL;
+        pruefe(kern_sicherung_lesen(a, k1, &f2, &g2) && f2.n == 1 && f2.e[0].s[0].dn == 1 && !strcmp(f2.e[0].s[0].d[0].pfad, "/user/data/..name")
+               && f2.e[0].s[0].d[0].versatz == 512 && f2.e[0].s[0].d[0].groesse == 5, "Format 2: Name mit \"..\" am Anfang wird gelesen");
+        const char *k2 = a_fmt(a, "{\"format\":2,\"eintraege\":[{\"schluessel\":\"2:/user/data/x\",\"bereich\":2,\"staende\":[{\"zeit\":1,\"ablage\":\"staende/1.tar\",\"dateien_z\":\"/user/data/../x\\tf\\t5\\t%s\\t512\\t420\\t0\\t0\\t7\\n\"}]}]}", sha);
+        pruefe(!kern_sicherung_lesen(a, k2, &f2, &g2), "Format 2: Pfadteil \"..\" abgelehnt");
+        const char *k3 = a_fmt(a, "{\"format\":2,\"eintraege\":[{\"schluessel\":\"2:/user/data/x\",\"bereich\":2,\"staende\":[{\"zeit\":1,\"ablage\":\"staende/1.tar\",\"dateien_z\":\"/user/data/x\\tf\\t5\\t%s\\t512\"}]}]}", sha);
+        pruefe(!kern_sicherung_lesen(a, k3, &f2, &g2), "Format 2: fehlende Felder abgelehnt");
+    }   /* 1.9: 1 und 2 werden gelesen */
+    pruefe(!kern_sicherung_lesen(a, "kaputt", &aus, &g), "kein JSON: abgelehnt");
+    pruefe(!kern_sicherung_lesen(a, NULL, &aus, &g), "NULL: abgelehnt");
+    { char *t = a_kopie(a, j); char *p = strstr(t, "/user/home/1/savedata/CUSA1/x.bin"); memcpy(p, "/../home/1", 10); pruefe(!kern_sicherung_lesen(a, t, &aus, &g), "Pfad mit /.. : abgelehnt"); }
+    { char *t = a_kopie(a, j); char *p = strstr(t, d1[1].sha256); p[3] = 'Z'; pruefe(!kern_sicherung_lesen(a, t, &aus, &g), "falsche Prüfsumme im Text: abgelehnt"); }
+    { char *t = a_kopie(a, j); char *p = strstr(t, "\"e/0002/1800\""); memcpy(p + 1, "../02", 5); pruefe(!kern_sicherung_lesen(a, t, &aus, &g), "Ablage mit .. : abgelehnt"); }
+    { char *t = a_kopie(a, j); char *p = strstr(t, "\"/user/home/1/trophy"); p[1] = 'u'; p[1] = 'x'; memmove(p + 1, p + 2, strlen(p + 2) + 1); pruefe(!kern_sicherung_lesen(a, t, &aus, &g), "Pfad ohne / am Anfang: abgelehnt"); }
+
+    /* -- Abgleich -- */
+    si_stand st = { 1700, "e/1", d1, 2, NULL };
+    pruefe(kern_sicherung_zustand(&st, NULL, 0) == SI_FEHLT, "nichts da: fehlt");
+    si_datei j1[2] = { d1[0], d1[1] };
+    pruefe(kern_sicherung_zustand(&st, j1, 2) == SI_GLEICH, "gleich: nichts zu tun");
+    si_datei j2[2] = { d1[0], dt("/user/home/1/savedata/CUSA1/x.bin", 96, 'e', 5000) };
+    pruefe(kern_sicherung_zustand(&st, j2, 2) == SI_NEUER, "auf der Konsole jünger und anders: neuer");
+    si_datei j3[2] = { d1[0], dt("/user/home/1/savedata/CUSA1/x.bin", 50, 'e', 900) };
+    pruefe(kern_sicherung_zustand(&st, j3, 2) == SI_ANDERS, "anders, aber nicht jünger: anders");
+    si_datei j4[1] = { d1[0] };
+    pruefe(kern_sicherung_zustand(&st, j4, 1) == SI_ANDERS, "eine Datei fehlt: anders");
+    si_datei j5[1]; memset(j5, 0, sizeof j5); j5[0].pfad = "/user/home/1/savedata/CUSA1"; j5[0].ordner = true; j5[0].zeit = 9999;
+    pruefe(kern_sicherung_zustand(&st, j5, 1) == SI_FEHLT, "nur der leere Ordner übrig: fehlt");
+    si_datei j6[3] = { d1[0], d1[1], dt("/user/home/1/savedata/CUSA1/neu.bin", 5, 'f', 9000) };
+    pruefe(kern_sicherung_zustand(&st, j6, 3) == SI_NEUER, "neue Datei dazu: neuer");
+
+    /* -- Stände: neuester + der davor -- */
+    si_eintrag e; memset(&e, 0, sizeof e); si_stand w;
+    si_stand a1 = { 1, "s1", NULL, 0, NULL }, a2 = { 2, "s2", NULL, 0, NULL }, a3 = { 3, "s3", NULL, 0, NULL };
+    pruefe(kern_sicherung_stand_dazu(&e, &a1, &w) == NULL && e.sn == 1, "erster Stand");
+    pruefe(kern_sicherung_stand_dazu(&e, &a2, &w) == NULL && e.sn == 2 && e.s[0].zeit == 2 && e.s[1].zeit == 1, "zweiter Stand, erster dahinter");
+    const si_stand *weg = kern_sicherung_stand_dazu(&e, &a3, &w);
+    pruefe(weg && !strcmp(weg->ablage, "s1") && e.sn == 2 && e.s[0].zeit == 3 && e.s[1].zeit == 2, "dritter Stand: ältester fällt weg");
+
+    dateibefehle(a);
+
+    arena_frei(a);
+    printf("FEHLERZAHL %d\n", fehler);
+    return fehler != 0;
+}

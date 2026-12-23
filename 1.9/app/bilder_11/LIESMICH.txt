@@ -1,0 +1,23 @@
+Bilder und Schriften der Oberflaeche 1.1 (Entwurf "PS5 Cleanup 1.1 – Oberflaeche", 15.11.2026)
+- hintergrund.png      Hintergrund 1920x1080 (Verlauf, Leuchtboegen, Sterne) - einmal geladen, darueber wird gezeichnet
+- banner.jpg           Banner der Startseite (von da_Chris86)
+- konsole_*.png        weisse Konsolenbilder (PS5, Slim, Pro; mit Laufwerk / Digital)
+- sym_*_132/_40.png    plastische Bereichssymbole (Startseite / Reiter)
+- logo_schrift_36.png  Schriftzug "PS5 Cleanup" (gezeichnet mit Poppins Bold Italic, OFL)
+- Inter-*.otf          Schrift Inter (OFL-1.1), Teilmenge lateinisch; fehlende Zeichen kommen aus DejaVu
+Erzeugt in der Claude-Sitzung vom 15.11.2026 aus dem Entwurf (Werkzeug: werkzeug/bilder_11_erzeugen.txt).
+
+1.9 (13.12.2026): Inter-Bold/SemiBold/ExtraBold.otf neu aus rsms/inter v4.1 (extras/otf, SIL Open Font License, siehe LICENSE_Inter_OFL.txt)
+zugeschnitten auf die Zeichen der alten Teil-Schriften + Kyrillisch (U+0400-04FF) + Nummernzeichen fuer Russisch - pyftsubset mit Standard-Merkmalen, ohne Hinting
+(Werkzeug: inter_zuschneiden.sh hier im Ordner; Quelle Inter-4.1.zip vorher nach Q entpacken). Je ~123 KB statt ~47 KB.
+
+14.12.2026 (1.9): sym_*_132.png / sym_*_40.png neu (Vorlagen von da_Chris86, 1254x1254 mit Transparenz) – auf den Inhalt zugeschnitten,
+eingepasst und mittig in 132x110 bzw. 40x34 (Pillow, LANCZOS mit vormultipliziertem Alpha). Vorlagen: Werkzeuge\PS5\Grafik\Symbole_1.9_2026-12-14
+14.12.2026 (1.9): ersetzt durch die zweite Fassung von da_Chris86 ("das finde ich besser", 1024x1024 mit Transparenz) – gleiche
+Aufbereitung (zugeschnitten ab Deckkraft 25, 6 Pixel Rand). Vorlagen: Werkzeuge\PS5\Grafik\Symbole_1.9_2026-12-14b
+
+16.12.2026 (1.9): konsole_*.png neu (Vorlage von da_Chris86, mit ChatGPT erstellt, zweite Fassung „gefällt mir am besten“: weiß gefüllt, dunkle Seitenkante, türkiser Lichtstreifen,
+ohne Logo und Schriftzug) – je Modell ausgeschnitten, Hintergrund von außen durchsichtig, Kante weich, auf 90 Pixel Höhe (Pillow, LANCZOS).
+Vorlage (vorlage3_da_Chris86_gewaehlt.png, dritte Fassung mit kräftigem Laufwerksrahmen): Werkzeuge\PS5\Grafik\Konsolen_1.9_2026-12-16
+16.12.2026 (1.9): touchpad_44.png – Touchpad mit Fingertipp und türkiser Welle für die Backup-Pille in der Fußleiste (ChatGPT nach Claudes Prompt,
+von da_Chris86 gewünscht), aus der Bildvorschau ausgeschnitten, Hintergrund durchsichtig, 50 x 44. Ausschnitt: Grafik\Konsolen_1.9_2026-12-16

@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.8 by da_Chris86
+﻿PS5 CLEANUP 1.9 by da_Chris86
 =============================
 
 Brings a jailbroken PS5 back to a freshly-set-up state - without
@@ -8,12 +8,12 @@ licenses, system software or the disc drive pairing. For all PS5 models
 
 WHICH FILE IS WHICH? - PLEASE READ FIRST!
 -----------------------------------------
-  ps5cleanup_v1.8.elf ...... the PS5 app. It starts in TEST MODE ("TEST
+  ps5cleanup_v1.9.elf ...... the PS5 app. It starts in TEST MODE ("TEST
                             MODE" at the top): it shows everything and
                             deletes nothing. It only deletes once you
                             switch test mode off in the Options AND
                             explicitly confirm the deletion.
-  PS5Cleanup_App_1.8.zip ... OPTIONAL, separate download: PS5 Cleanup as
+  PS5Cleanup_App_1.9.zip ... OPTIONAL, separate download: PS5 Cleanup as
                             an app with its own tile under Media (needs
                             ShadowMount+). The app brings the ELF with
                             it: just tap the tile, it starts PS5 Cleanup
@@ -32,8 +32,8 @@ IMPORTANT: NO "REBUILD DATABASE"
   Cleanup - without ShadowMount, Kraken Mount or other payloads from
   your autoloader. PS5 Cleanup closes running programs itself before
   deleting, but if ShadowMount doesn't stop in time, everything that
-  concerns ShadowMount stays untouched for safety. That is not an error
-  - just restart and delete again.
+  concerns ShadowMount stays untouched for safety. That is not an
+  error - just restart and delete again.
 
 TWO WAYS
   - Choose yourself: tick single entries. If one game or tool causes
@@ -44,14 +44,18 @@ TWO WAYS
     backup copies made by tools. If you want to keep any of them, use
     "Choose yourself". System software, drive pairing, account and real
     licenses are never touched, and the Jailbreak section always stays.
-    You add the M.2 and extended storage one by one. Beforehand it shows
+    You can add the M.2; extended storage and USB drives are never
+    included. Beforehand it shows
     exactly how many games and entries are deleted on each drive and how
     much space is free afterwards. Tiles whose game stays on another drive
     are counted separately.
 
-TESTED on a PS5 Pro (CFI-7021) with firmware 12.00 and on a second PS5
-Pro (CFI-7121) with firmware 13.60. According to your feedback, PS5
-Cleanup runs on firmware 4.03 to 13.60.
+TESTED: 1.9 on two PS5 Pro: CFI-7121 with firmware 13.60 and CFI-7021 with
+firmware 12.00. According to your feedback, PS5 Cleanup runs on firmware
+4.03 to 13.60.
+Firmware 14.00 to 14.22 is not tested yet. There PS5 Cleanup only looks
+and backs up - deleting, restoring and uninstalling will come with an
+update. On 14.23 and newer PS5 Cleanup does not start yet.
 
 FEEDBACK
   At the end PS5 Cleanup briefly asks whether everything worked - it is
@@ -67,7 +71,7 @@ FEEDBACK
 
 HOW TO USE (PS5 app, directly on the PS5)
 -----------------------------------------
-1. Load your jailbreak and start ps5cleanup_v1.8.elf with your payload
+1. Load your jailbreak and start ps5cleanup_v1.9.elf with your payload
    loader or Payload Manager. No USB drive needed - if one is plugged in,
    the log is saved there.
    In the Payload Manager it also works as its own source: Settings ->
@@ -79,16 +83,18 @@ HOW TO USE (PS5 app, directly on the PS5)
    mode is on, nothing is deleted. If the list is right, switch test mode
    off in the Options.
 4. Cross = "Choose yourself": tick entries, then Square = "Continue to
-   delete". The "Confirm" screen shows on the left what will be deleted,
+   delete". The confirmation screen shows on the left what will be deleted,
    on the right what stays in any case. To delete, hold Cross for 2
    seconds (releasing cancels).
-   Or Triangle = "Clean up everything": add the M.2 or extended storage
-   with Cross, type DELETE with Triangle, then Triangle = "Clean up".
-5. At the end the result screen shows every entry. If anything is left
-   over, the reason is shown right below it; "Try again" scans again and
-   ticks what is left. Then Cross = restart (recommended) or Circle =
-   quit - the optional feedback comes first. After the restart, start
-   your jailbreak as usual. Do not rebuild the database (see above).
+   Or Triangle = "Clean up everything": add the M.2 with Cross,
+   type DELETE with Triangle, then Triangle = "Clean up".
+5. At the end the result screen shows every entry. If everything is gone:
+   Cross = "Restart" (recommended) or Circle = "Quit". If anything is left
+   over, the reason is shown right below it; then Cross = "Try again"
+   (scans again and ticks what is left), Triangle = "Report a problem" or
+   Circle = "Quit". The optional feedback comes before quitting or
+   restarting. After the restart, start your jailbreak as usual. Do not
+   rebuild the database (see above).
 
 BUTTONS
   Cross ............ choose, tick, confirm
@@ -100,6 +106,9 @@ BUTTONS
                      start screen after scanning R1 = "Scan again"
   L2 / R2 .......... one page further
   Right / Left ..... into a block (choose parts) or back out
+  Touchpad ......... "Back up & restore" (Backup), from almost any screen
+                     (not while scanning/deleting and not on the result
+                     screen)
   Options .......... options; while scanning and deleting: log
   The button bar at the bottom always shows what works on that screen.
 
@@ -108,15 +117,15 @@ CONTROL IN A BROWSER (on your phone or PC)
   address is at the bottom right of the start screen (usually port 9100;
   if it is taken, the next free one up to 9109) and in the Options under
   "Browser control" also as a QR code. Phone or PC must be in the same
-  home network as the PS5. No login, nothing to install.
-  The page shows the same as the TV: the same steps, the same test mode,
-  the same confirmations (hold "Delete" for 2 seconds, type DELETE for
-  "Clean up everything"). What you tick in the browser is shown on the TV
-  too; the TV shows "IN BROWSER" at the top while someone uses the
-  browser. When PS5 Cleanup quits, the page is gone too.
+  home network as the PS5. No login, nothing to install. The page shows
+  the same as the TV: the same steps, the same test mode. Only confirming
+  a deletion is different: instead of holding Cross for 2 seconds, you
+  tick "I have checked what will be deleted" and then click "Delete now".
+  For "Clean up everything", type DELETE. What you tick in the browser is
+  shown on the TV too. When PS5 Cleanup quits, the page is gone too.
 
 AS AN APP (optional, with ShadowMount+)
-  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.8.zip to
+  1. Copy the folder PSCL00001 from PS5Cleanup_App_1.9.zip to
      /data/homebrew/ on your PS5 (FTP or file manager).
   2. ShadowMount+ adds the tile "PS5 Cleanup" under Media.
      ShadowMount+ must be running for this - if you deleted ShadowMount
@@ -132,7 +141,7 @@ AS AN APP (optional, with ShadowMount+)
   ELF is only sent over the network to the ELF loader, the ELF inside
   the app stays old - the app then tells you what to do.
   If the ELF loader does not answer, the tile shows "PS5 Cleanup not
-  started". Then load ps5cleanup_v1.8.elf yourself as usual - the app
+  started". Then load ps5cleanup_v1.9.elf yourself as usual - the app
   continues by itself. If the console shows "CE-107750-0" when you tap
   the tile, the launch permission is missing: set the permissions of the
   folder PSCL00001 and everything in it to 777 in your FTP program - or
@@ -167,6 +176,110 @@ UPDATES
   ps5cleanup_v1.2.elf yourself. From 1.3 on, the update replaces it
   properly.
 
+
+BACKUP & RESTORE
+----------------
+  The touchpad ("Backup" in the button bar, the "Backup" button in the
+  browser) opens "Back up & restore" from almost any screen. Not while
+  scanning or deleting and not on the result screen - there you only get a
+  short notice. On a question before deleting (confirmation, typing
+  DELETE) the touchpad cancels the question; your selection stays. The
+  page looks like the clean-up list: sections, tile images, checkboxes.
+  - Back up: saves, trophies, pictures and videos, apps and homebrew with
+    their data and settings - to the USB drive or the M.2 SSD, in the
+    folder PS5-Cleanup-Sicherung, separately for each console. Games are
+    not backed up, the jailbreak entry only if you tick it yourself.
+    Without a USB drive and without an M.2 there is no target - then you
+    only get a notice (extended storage is not a target). Nothing is
+    ticked beforehand, you tick yourself; what is already backed up is
+    not copied again.
+  - Restore (second tab, Touchpad): tick what should come back. What is
+    missing on the PS5 is added. What is different there is replaced with the state from the backup - if it is newer on the
+    PS5, PS5 Cleanup asks first. Trophies are never overwritten. If you
+    restore more later, what you restored before stays.
+    After "Clean up everything" the page opens right on Restore.
+  - Test mode: backing up also works in test mode (it only copies,
+    everything on the PS5 stays). Restoring only works once test mode is
+    off - if you press Triangle on the Restore tab, the app tells you that
+    test mode is on and that you have to switch it off with the Options
+    button to restore.
+  - If a backup did not finish (cancelled, rest mode, restart), PS5
+    Cleanup says so the next time - then simply back up again.
+  - Savegames keep two versions in the backup. With the right arrow
+    button you restore the previous one instead of the newest.
+  - "Delete backup" deletes this PS5's backup completely - on the USB
+    drive and the M.2 -, only after asking.
+
+
+NEW IN 1.9
+----------
+New
+- Backup & Restore: back up saves, trophies, pictures and videos, apps
+  and homebrew to the USB drive or the M.2 and restore them selectively -
+  also after "Clean up everything". See BACKUP & RESTORE.
+- More precise assignment: many files and folders that used to be under
+  "Other" now belong to their program - recognized from the program
+  files themselves and from user feedback.
+- "Clean up everything" only offers the M.2 as an extra drive; extended
+  storage and USB drives always stay untouched.
+- Store image cache and info on games on USB drives: ticking them one by
+  one shows a warning that tile images may be missing afterwards without
+  PSN.
+- Arabic, Russian, Polish, Turkish: the texts on the TV, in the app and in
+  the browser; the log stays in English. The font now includes Cyrillic;
+  Arabic letters are joined and set right to left.
+- Collection folders split up: folders like games, saves, roms or backups
+  inside a program's data folder are split into their items. What clearly
+  belongs to exactly one item, such as its cloud copy, goes with it.
+  Anything that could belong to more than one item, and collection folders
+  with links or very many items, stay with the program, to be safe.
+- New category icons on the overview.
+- PS5NAS (/data/ps5share) belongs to its tile; the line names the password
+  vault.
+Improved
+- Faster scan: with a USB drive connected, PS5 Cleanup keeps a note list
+  of the program files it has already read and only reads changed ones
+  again; sizes are counted with several threads. The overview appears
+  once the sizes are counted (at most 30 s - the rest is counted in the
+  background).
+- Backup & Restore without a target: without a USB drive and without an
+  M.2 the touchpad shows a notice instead of an empty page. Extended
+  storage is not a backup target.
+- Games on extended storage: their tile info on the internal SSD now
+  appears in the block of the game.
+- Pictures and videos without the app: Sony's service deletes them only
+  inside an app. If PS5 Cleanup runs only in the background (app closed,
+  operated from the browser), the entry now says exactly that - and
+  the result page says how: open PS5 Cleanup from its tile and delete
+  once more.
+- Save of a running game: a save cannot be deleted while its game is open
+  (even in the background). The result page now says so instead of
+  asking for the log.
+- Result page: rows with pictures and videos are shown like in the list
+  (game and part).
+- News box "New in …": comes only from the server, so it never shows an
+  old version.
+- Log after rest mode: if the USB drive was briefly gone while waking up,
+  the log file is opened again and continues.
+- Headings in all languages are written in capitals correctly (Polish,
+  Turkish, Russian), and sizes under 1 KB are translated.
+- "PS5 Cleanup" is never split across two lines.
+Fixed
+- Hanging USB stick: a program file on a slow or faulty USB stick could
+  block the scan for minutes (#2031, #2162). It now counts as not
+  readable after 20 s.
+- Rest mode during the scan: everything on the USB drive could show 0
+  bytes afterwards. PS5 Cleanup now waits up to 30 s for the drive after
+  waking up and scans again; if it does not come back, the log says so.
+- Backup: if Sony's list for an entry could not be read, the entry still
+  counted as backed up. It is now reported as not backed up.
+- "The keyboard could not be opened" when pressing Triangle in the browser
+  at "Clean up everything" before DELETE was typed correctly. Now it just
+  asks you to type the word.
+- A program folder with a backup folder inside warned about backups at its
+  settings entry, although the backups were already their own entry.
+- Browser and TV: when a name needs three lines, the text below it starts
+  lower instead of touching it.
 
 NEW IN 1.8
 ----------
@@ -207,9 +320,9 @@ Improved
   the entry, on up to four lines. Red warnings always stay visible.
 - klogsrv keeps running while deleting, like the FTP server and Payload
   Manager, so a kernel log capture no longer stops.
-- When ShadowMount doesn't stop in time: the end says clearly that this
-  is not an error, and what to do - instead of "could not be fully
-  removed" and a request for the log (#1468).
+- When ShadowMount doesn't stop in time: the result page says clearly
+  that this is not an error, and what to do - instead of "could not be
+  fully removed" and a request for the log (#1468).
 - ps4mount as app: if PS5 Cleanup runs as an app, ps4mount refuses to
   stop (it takes the app for an open game). The log now says how to do
   it: close PS5 Cleanup, stop ps4mount on its web page (tile PS4Mount or
@@ -293,17 +406,17 @@ Improved
 - Triggers that other tools leave in Sony's list only hold back the
   removal if they concern the tables PS5 Cleanup changes (#1290, #1098).
   If a tile stays on purpose, the log gives the reason (#1277).
-- A program file ending in -PS5 (e.g. nexHEN-PS5.elf) stands with its
+- A program file ending in -PS5 (e.g. nexHEN-PS5.elf) is listed with its
   data folder under Apps.
-- Updates and add-ons on the M.2 or extended storage stand in the block
-  of their ShadowMount game (the known limitation of 1.5 and 1.6).
+- Updates and add-ons on the M.2 or extended storage are listed in the
+  block of their ShadowMount game (the known limitation of 1.5 and 1.6).
 - Program folders with a non-empty backup folder (e.g. backup,
   savexport, dump) are red.
 - The app update also renews name and picture of the tile.
 - Copies of system folders (NPXS...) on the M.2 or USB can be deleted,
   unless they are mounted.
-- PS5 LiteJB is recognised as a jailbreak entry point.
-- Long names move to a second line, get smaller first and only then
+- PS5 LiteJB is recognized as a jailbreak entry point.
+- Long names move to a second line, get smaller first and are only then
   shortened.
 
 Fixed
@@ -399,13 +512,13 @@ Improved
   Pro, first or second model, Digital Edition) and a clear drive card
   (built in, paired, not paired).
 - Better order in the list: a program file of an app with a short name
-  stands in the app's block if the file itself names that app.
+  is listed in the app's block if the file itself names that app.
 - Data folders whose name matches a game's initials or internal name
-  exactly stand in the game's block. One rule for
+  exactly are listed in the game's block. One rule for
   all games: at least 4 characters, and only one game may fit.
-- Install files in an app's data folder stand in that app's block.
+- Install files in an app's data folder are listed in that app's block.
 - Captures from the system menu no longer count as a game.
-- USB drive: unknown folders are labelled "content unclear" instead of
+- USB drive: unknown folders are labeled "content unclear" instead of
   "download again"; FOUND.000 is named as such.
 - Payload Manager keeps running when only single payloads are deleted.
   Background programs keep running when only saved data, trophies,
@@ -436,7 +549,7 @@ Fixed
   halfway, and private folders that even their own program may not
   open held up a whole game. Both fixed; copies of Sony data stay
   protected (feedback #744, #751).
-- PS4 games: the web cache and add-on info stand in the game's block
+- PS4 games: the web cache and add-on info are listed in the game's block
   and go with the game (feedback #587, #268, #312, #541).
 - Delete question: "Stays (locked)" only counts what you selected.
 - Deleting could stay at "Preparing ..." for minutes while the size of
@@ -454,7 +567,7 @@ Fixed
 Known limitation: an add-on or update on the M.2 SSD or a USB drive
 that belongs to a ShadowMount game with its tile on the internal SSD
 does not show up yet. After the game is deleted it appears as a
-leftover at the next check. Noted for a later version.
+leftover at the next scan. Noted for a later version.
 
 NEW IN 1.4
 ----------
@@ -540,7 +653,7 @@ WHAT CAN GO (you choose)
     its ELF file (also on the USB drive)
 [3] Saved data
 [4] Trophies
-[5] Screenshots & videos
+[5] Photos & videos
 [6] Other - updates and add-ons without a game, leftovers of deleted
     games, error reports, temporary files, unknown folders and anything
     where it is not certain who it belongs to
@@ -549,8 +662,10 @@ WHAT CAN GO (you choose)
 Empty areas are not shown. Entries outside the internal SSD (M.2,
 extended storage, USB drive): if any are selected, there is a separate
 confirmation. Files on a USB drive can only be selected individually.
-With "Clean up everything" you add the M.2 and extended storage
-yourself - otherwise they stay untouched.
+With "Clean up everything" you add the M.2 yourself - otherwise it stays
+untouched. Extended storage always stays untouched: games on it stay,
+but their tile info, tile images, saves and trophies on the internal SSD
+go (without PSN the tile image may be missing afterwards).
 
 
 IMPORTANT
@@ -656,8 +771,19 @@ Assignment (which data belongs to which tile?)
   clearly belong to it. ELF files are never assigned via another app's
   program - a program often names other tools it only uses.
 
+Collection folders
+  If a program keeps games, saves, ROMs or backups in collection folders
+  inside its data folder under /data, such as games, saves, roms or
+  backups, each item in them is its own entry. What clearly belongs to
+  exactly one item, such as its cloud copy, goes with it. Anything that
+  could belong to more than one item stays with the program, and so does
+  everything else in the data folder. A collection folder with links in
+  it, or with very many items, stays whole with the program. Folders of
+  the jailbreak, of ShadowMount and of Playden are not split. The
+  program's settings stay a separate entry.
+
 Playden
-  Steam games are recognised and removed together with their entry in
+  Steam games are recognized and removed together with their entry in
   Playden's game list; their saved data is listed with image and name
   under Saved data. Playden's own data is marked red, because without it
   Playden no longer starts. If Playden is in the middle of setting a game
@@ -678,8 +804,12 @@ Jailbreak protection
 Test mode
   At start, test mode is on and "TEST MODE" is shown at the top. The app
   shows everything like real deleting, but the delete buttons are locked -
-  if you press them, the app tells you that test mode is on. To switch it
-  off: Options, "Test mode". The app does not remember this.
+  if you press them, the app tells you that test mode is on. Restoring a
+  backup is locked as well: Triangle on the Restore tab only shows the
+  notice to switch test mode off with the Options button. Backing up,
+  however, also works in test mode (it only copies, everything on the PS5
+  stays). To switch test mode off: Options, "Test mode". The app does not
+  remember this.
 
 Stopping a deletion
   While deleting, holding Circle for one second stops deleting after the
@@ -715,10 +845,16 @@ Log
 
 Privacy - what PS5 Cleanup keeps and sends
   On the PS5, PS5 Cleanup keeps nothing except its own tile (and the
-  app, if you copy it) and its logs (USB drive, otherwise on the PS5) -
-  no settings, no lists, nothing remembered between two starts.
-  "Uninstall" in the app (with the ELF alone, "Remove" at the end of
-  deleting) removes all of it again (logs on the USB drive stay).
+  app, if you copy it), its logs (USB drive, otherwise on the PS5), a
+  note list on the USB drive (ps5cleanup_merkliste.txt: path, size, date
+  and checksum of each program file, the folder names the program
+  mentions, the Kstuff-NG version and a stamp of the program version -
+  so the next scan is faster) and your backup, if you back up. No
+  settings. "Uninstall" in the app (with the ELF alone, "Remove" at the
+  end of deleting) removes this from the console again; logs, note list
+  and backup on the USB drive stay, and so does a backup on the M.2. The
+  note list is listed under PS5 Cleanup and can be deleted there; it is
+  created again at the next scan.
   - Update notice: at start, PS5 Cleanup asks GitHub (api.github.com)
     once for the latest version. Only this request is sent - as when
     opening any website, GitHub sees the internet address. Without
@@ -730,7 +866,13 @@ Privacy - what PS5 Cleanup keeps and sends
     devices in the home network. Nothing goes to the internet. Nothing
     stays in the browser except the tile images in its cache (10 minutes
     at most).
-  - Feedback: see below. Nothing goes out without your "Send".
+  - Start page and name list: at start and when you change the language,
+    PS5 Cleanup fetches the start page notes and the current list of
+    homebrew names from the feedback server
+    (feedback.ps5cleanup.workers.dev). Only the request, version details
+    and the language code are sent - as when opening any website, the
+    server sees the internet address. Without internet nothing happens.
+  - Feedback: see below. No feedback goes out without your "Send".
 
 Feedback (optional)
   The screen comes at the end before "Restart" or "Quit", and at any
@@ -747,17 +889,21 @@ Feedback (optional)
   - numbers: entries per area, selected, deleted, errors, memory use,
     space freed, duration; whether "Choose yourself" or "Clean up
     everything"
-  - for errors, up to 5 short codes: step, kind of entry, location and
-    error code
+  - folders that could not be read, only as area, reason and count - no
+    paths
+  - counters from Sony's title list
+  - for errors, up to 16 short codes: step, kind of entry, location and
+    error code, plus the program's short code
   - your answer ("all good" or "something did not work"), with "did not
-    work" optionally one tap on what (Something missing, Wrongly grouped,
+    work" optionally what went wrong (Something missing, Wrongly grouped,
     Deleting failed, Hangs / crashes), and, if you like, a short note (up
     to 200 characters)
   - with internet: the names of the loaded programs that are running -
     names only, no paths
   - with internet also the cleaned log. It contains names of games and
     apps and folder paths of your console; IP, e-mail and MAC addresses,
-    serial numbers and the user ID are removed beforehand.
+    serial numbers, the user ID and the console ID in the name of the
+    backup folder are removed beforehand.
   Never included: accounts, passwords, IP and MAC addresses, serial
   number.
   With internet, the PS5 only sends once you choose "Send". Without
@@ -785,25 +931,30 @@ System folder
 
 Language
   The language follows the PS5 system language (German, Spanish,
-  Portuguese, French or Italian, otherwise English). Square on the start
-  screen switches it (Deutsch -> English -> Español -> Português ->
-  Français -> Italiano), also after scanning (then it scans again). With
-  Spanish, Portuguese, French and Italian the log is in English.
+  Portuguese, French, Italian, Arabic, Russian, Polish or Turkish,
+  otherwise English). Square on the start screen switches it (Deutsch ->
+  English -> Español -> Português -> Français -> Italiano -> العربية ->
+  Русский -> Polski -> Türkçe), also after scanning (then it scans again).
+  In all languages except German and English the log is in English.
 
 Files
-  ps5cleanup_v1.8.elf          the PS5 app (starts in test mode)
+  ps5cleanup_v1.9.elf          the PS5 app (starts in test mode)
   README_EN.txt                this guide (English)
   LIESMICH.txt                 this guide (German)
   LEEME.txt                    this guide (Spanish)
   LEIAME.txt                   this guide (Portuguese)
   LISEZMOI.txt                 this guide (French)
   LEGGIMI.txt                  this guide (Italian)
+  README_AR.txt                this guide (Arabic)
+  README_RU.txt                this guide (Russian)
+  README_PL.txt                this guide (Polish)
+  README_TR.txt                this guide (Turkish)
   LICENSE                      the license of the PS5 app (GPL-3.0)
   HINWEISE_LIZENZEN.txt        components by other authors and the MIT
                                license of the former Windows version
   SHA256.txt                   checksums of the files
   Separate download (optional):
-  PS5Cleanup_App_1.8.zip       the app with its own tile, starts PS5
+  PS5Cleanup_App_1.9.zip       the app with its own tile, starts PS5
                                Cleanup by itself (see AS AN APP)
   The source code is on GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup
