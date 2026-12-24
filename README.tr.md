@@ -50,7 +50,7 @@
 > [!WARNING]
 > **Yedekle ve geri yükle yeni:** şimdiye kadar iki konsolda test edildi (PS5 Pro, firmware 12.00 ve 13.60) ve her konsol farklı kurulmuştur. Önemli oyun kayıtlarının ikinci bir kopyasını tut (Sony'nin kendi yedeği ya da PS Plus bulutu) ve başlangıçta yalnızca bu yedeğe güvenme.
 >
-> **Firmware 14.xx:** Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor.
+> **Firmware 14.xx:** Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.23–14.42 desteği, 14.42 yüklü gerçek bir PS5 Pro'da test edilecek 2.0 sürümüyle gelecek. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor.
 
 ## Nedir?
 
@@ -160,7 +160,7 @@ Eski sürümler: [tüm sürümler](https://github.com/xXBneutzerNameXx/PS5-Clean
 <a name="uyumluluk"></a>
 ## Uyumluluk
 
-Kullanıcı geri bildirimlerine göre PS5 Cleanup, 4.03 ile 13.60 arasındaki firmware'lerde PS5, PS5 Slim ve PS5 Pro'da çalışır. 1.9 sürümü iki PS5 Pro üzerinde test edildi: firmware 13.60 ile CFI-7121 ve firmware 12.00 ile CFI-7021. Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor. Konsolunu ve firmware'ini [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) bölümünde bildirebilirsin.
+Kullanıcı geri bildirimlerine göre PS5 Cleanup, 4.03 ile 13.60 arasındaki firmware'lerde PS5, PS5 Slim ve PS5 Pro'da çalışır. 1.9 sürümü iki PS5 Pro üzerinde test edildi: firmware 13.60 ile CFI-7121 ve firmware 12.00 ile CFI-7021. Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.23–14.42 desteği, 14.42 yüklü gerçek bir PS5 Pro'da test edilecek 2.0 sürümüyle gelecek. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor. Konsolunu ve firmware'ini [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) bölümünde bildirebilirsin.
 
 ## Sorun giderme
 

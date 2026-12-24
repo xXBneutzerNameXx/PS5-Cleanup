@@ -48,7 +48,7 @@
 > [!WARNING]
 > **Sichern & Wiederherstellen ist neu:** bisher auf zwei Konsolen getestet (PS5 Pro, Firmware 12.00 und 13.60), und jede Konsole ist anders eingerichtet. Behalte von wichtigen Spielständen eine zweite Kopie (Sonys eigene Sicherung oder die PS-Plus-Cloud) und verlass dich anfangs nicht allein auf diese Sicherung.
 >
-> **Firmware 14.xx:** Firmware 14.00 bis 14.22 ist noch nicht getestet: PS5 Cleanup sollte dort jetzt starten, schaut aber nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update, sobald sie getestet ist. Auf 14.23 und neuer startet PS5 Cleanup noch nicht. Auf 14.00 bis 14.22 werden PS4-Trophäen noch nicht gesichert.
+> **Firmware 14.xx:** Firmware 14.00 bis 14.22 ist noch nicht getestet: PS5 Cleanup sollte dort jetzt starten, schaut aber nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update, sobald sie getestet ist. Auf 14.23 und neuer startet PS5 Cleanup noch nicht. Die Unterstützung für 14.23 bis 14.42 kommt mit Version 2.0, die auf einer echten PS5 Pro mit 14.42 getestet wird. Auf 14.00 bis 14.22 werden PS4-Trophäen noch nicht gesichert.
 
 ## Worum geht's?
 
@@ -162,7 +162,7 @@ Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
 
 ## Kompatibilität
 
-Laut Rückmeldungen der Nutzer läuft PS5 Cleanup auf PS5, PS5 Slim und PS5 Pro mit Firmware 4.03 bis 13.60. Version 1.9 wurde auf zwei PS5 Pro getestet: CFI-7121 mit Firmware 13.60 und CFI-7021 mit Firmware 12.00. Firmware 14.00 bis 14.22 ist noch nicht getestet: PS5 Cleanup sollte dort jetzt starten, schaut aber nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update, sobald sie getestet ist. Auf 14.23 und neuer startet PS5 Cleanup noch nicht. Auf 14.00 bis 14.22 werden PS4-Trophäen noch nicht gesichert. Deine Konsole und Firmware kannst du im Bereich [Kompatibilität](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) melden.
+Laut Rückmeldungen der Nutzer läuft PS5 Cleanup auf PS5, PS5 Slim und PS5 Pro mit Firmware 4.03 bis 13.60. Version 1.9 wurde auf zwei PS5 Pro getestet: CFI-7121 mit Firmware 13.60 und CFI-7021 mit Firmware 12.00. Firmware 14.00 bis 14.22 ist noch nicht getestet: PS5 Cleanup sollte dort jetzt starten, schaut aber nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update, sobald sie getestet ist. Auf 14.23 und neuer startet PS5 Cleanup noch nicht. Die Unterstützung für 14.23 bis 14.42 kommt mit Version 2.0, die auf einer echten PS5 Pro mit 14.42 getestet wird. Auf 14.00 bis 14.22 werden PS4-Trophäen noch nicht gesichert. Deine Konsole und Firmware kannst du im Bereich [Kompatibilität](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) melden.
 
 ## Hilfe bei Problemen
 

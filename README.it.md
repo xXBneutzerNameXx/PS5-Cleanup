@@ -50,7 +50,7 @@
 > [!WARNING]
 > **Backup e ripristino è nuovo:** finora è stato provato su due console (PS5 Pro, firmware 12.00 e 13.60), e ogni console è configurata in modo diverso. Tieni una seconda copia dei salvataggi importanti (il backup di Sony o il cloud di PS Plus) e all'inizio non affidarti solo a questo backup.
 >
-> **Firmware 14.xx:** Il firmware da 14.00 a 14.22 non è ancora testato: ora PS5 Cleanup dovrebbe avviarsi, ma si limita a guardare e fare backup – eliminazione, ripristino e disinstallazione arriveranno con un aggiornamento appena sarà testato. Su 14.23 e successivi PS5 Cleanup non si avvia ancora. Su 14.00–14.22 i trofei PS4 non vengono ancora salvati nel backup.
+> **Firmware 14.xx:** Il firmware da 14.00 a 14.22 non è ancora testato: ora PS5 Cleanup dovrebbe avviarsi, ma si limita a guardare e fare backup – eliminazione, ripristino e disinstallazione arriveranno con un aggiornamento appena sarà testato. Su 14.23 e successivi PS5 Cleanup non si avvia ancora. Il supporto per 14.23–14.42 arriverà con la versione 2.0, che verrà testata su una vera PS5 Pro con 14.42. Su 14.00–14.22 i trofei PS4 non vengono ancora salvati nel backup.
 
 ## Che cos'è?
 
@@ -157,7 +157,7 @@ Versioni precedenti: [tutte le release](https://github.com/xXBneutzerNameXx/PS5-
 
 ## Compatibilità
 
-Secondo i feedback degli utenti, PS5 Cleanup funziona su PS5, PS5 Slim e PS5 Pro con firmware da 4.03 a 13.60. La versione 1.9 è stata testata su due PS5 Pro: CFI-7121 con firmware 13.60 e CFI-7021 con firmware 12.00. Il firmware da 14.00 a 14.22 non è ancora testato: ora PS5 Cleanup dovrebbe avviarsi, ma si limita a guardare e fare backup – eliminazione, ripristino e disinstallazione arriveranno con un aggiornamento appena sarà testato. Su 14.23 e successivi PS5 Cleanup non si avvia ancora. Su 14.00–14.22 i trofei PS4 non vengono ancora salvati nel backup. Puoi segnalare la tua console e il tuo firmware in [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
+Secondo i feedback degli utenti, PS5 Cleanup funziona su PS5, PS5 Slim e PS5 Pro con firmware da 4.03 a 13.60. La versione 1.9 è stata testata su due PS5 Pro: CFI-7121 con firmware 13.60 e CFI-7021 con firmware 12.00. Il firmware da 14.00 a 14.22 non è ancora testato: ora PS5 Cleanup dovrebbe avviarsi, ma si limita a guardare e fare backup – eliminazione, ripristino e disinstallazione arriveranno con un aggiornamento appena sarà testato. Su 14.23 e successivi PS5 Cleanup non si avvia ancora. Il supporto per 14.23–14.42 arriverà con la versione 2.0, che verrà testata su una vera PS5 Pro con 14.42. Su 14.00–14.22 i trofei PS4 non vengono ancora salvati nel backup. Puoi segnalare la tua console e il tuo firmware in [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
 
 ## Risoluzione dei problemi
 
