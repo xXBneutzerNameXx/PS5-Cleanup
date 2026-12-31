@@ -1,0 +1,13 @@
+JPEG-XR-Dekoder aus Microsofts jxrlib (BSD-2-Lizenz, siehe LICENSE; mit GPL-3.0 verträglich)
+Quelle: https://github.com/4creators/jxrlib (Stand 1ef17dd8, übernommen 27.12.2026) - nur image/decode und image/sys, ohne Kodierer.
+Eingebunden von kern/jxr_lesen.c (eine Übersetzungseinheit).
+
+Änderungen gegenüber dem Original (jeweils mit "PS5 Cleanup" gekennzeichnet):
+- sys/windowsmediaphoto.h: REENTRANT_MODE aus (ein Aufruf entpackt das ganze Bild)
+- decode/segdec.c: Deklaration von _byteswap_ulong ergänzt; DecodeSignificantRun begrenzt den Zugriff auf die Tabelle (beschädigte Dateien)
+- decode/strdec.c: Kennung "WMPHOTO" mit memcmp statt strstr (Text ohne Ende)
+- sys/strcodec.c: Datei-, Speicher- und Listenstrom entfernt (gelesen wird nur aus dem Speicher)
+- decode/strdec.c, sys/strcodec.h: Bildpuffer getrennt von der Hauptstruktur (pPuffer) - ein Fehler in einer beschädigten Datei trifft sie nie;
+  Bilder mit Transparenz-Ebene werden abgelehnt (der Speicher dafür würde nie frei)
+- decode/strdec.c: ungültige Tabelle der Abschnitte wird abgelehnt; scheitert der Beginn (z. B. zu wenig Speicher), wird alles freigegeben
+- Einbindungen in decode/ zeigen auf ../sys/

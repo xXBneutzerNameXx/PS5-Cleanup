@@ -1,0 +1,5 @@
+# Ausnahmen fuer gekuerzt.sh - ein Muster je Zeile, darueber der Grund
+# Statusleiste oben rechts probiert Breiten durch (Laufwerk, Modell, Jailbreak), gezeichnet wird die Stufe, die passt
+Schrift 17, Platz [1-9][0-9]? Pixel
+# Reitername "Multimedia" (es, pl), wenn ueber 100 Titel in allen drei Reitern und zugleich alle vier Laufwerke da sind - bekannt und selten (FREIGABELISTE 2.0, Abschnitt 5)
+gekürzt, Schrift 24, Platz (9[0-9]|1[0-3][0-9]) Pixel\): Multimedia$

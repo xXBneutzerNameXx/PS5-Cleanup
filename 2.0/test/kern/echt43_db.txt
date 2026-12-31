@@ -1,0 +1,17 @@
+# echt_43: Zeilen aus Sonys Listen der .43 (26.12.2026) wie von der Plattform gemeldet (Kennung/Pfad TAB Feld TAB Wert) - fuer lauf_abgleich19.sh
+# app.db: die 11 installierten Titel (Systemtitel weggelassen); av_content.db: die 3 Screenshots (Konto 1 statt echter Konto-Nummer)
+PPSA38500	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Grand Theft Auto VI
+PPSA94004	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Grand Theft Auto IV
+PPSA99923	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=FileDen
+PPSA03524	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Grand Theft Auto: San Andreas – The Definitive Edition
+PPSA03527	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Grand Theft Auto III – The Definitive Edition
+PPSA03530	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Grand Theft Auto: Vice City – The Definitive Edition
+PPSA30528	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Red Dead Redemption
+PLDM00001	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=Payload Manager
+FAKE10101	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=ShadowMount+
+PSCL00001	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=PS5 Cleanup
+ELNA00001	APPDB	u=1;l=0;t=0;h=0;x=0;g=0;c=0;s=0;n=ElNino eymenhuda's Fork v1.0.5
+/av_contents/photo/NPXS40087/PPSA38500/073/20261226_193437_00850394.jxr	AUFNAHME	d=0;s=642227;k=10000001;t=0
+/av_contents/photo/NPXS40087/PPSA38500/36d/20261226_193441_00168258.jxr	AUFNAHME	d=0;s=642535;k=10000001;t=0
+/av_contents/photo/NPXS40087/PPSA38500/016/20261226_193451_00145031.jxr	AUFNAHME	d=0;s=24562;k=10000001;t=0
+PPSA38500	SPIELSTAND_TITEL	Grand Theft Auto VI

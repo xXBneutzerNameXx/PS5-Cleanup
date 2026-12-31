@@ -6,13 +6,13 @@
 
 **Limpia tu PS5 y déjala como recién configurada, sin reinstalar ni restablecer.**
 
-[![Versión](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Versi%C3%B3n&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Descargas](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Descargas&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2013.60-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
+[![Versión](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Versi%C3%B3n&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Descargas](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Descargas&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2014.42-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ Descargar PS5 Cleanup 1.9](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ Descargar PS5 Cleanup 2.0](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>Basta con un archivo: <code>ps5cleanup_v1.9.elf</code>. Opcional: la app con su propio icono, <code>PS5Cleanup_App_1.9.zip</code>.</sub>
+<sub>Basta con un archivo: <code>ps5cleanup_v2.0.elf</code>. Opcional: la app con su propio icono, <code>PS5Cleanup_App_2.0.zip</code>.</sub>
 
-<sub>Funciona en PS5, PS5 Slim y PS5 Pro con firmware 4.03 a 13.60; detalles en <a href="#compatibilidad">Compatibilidad</a>.</sub>
+<sub>Funciona en PS5, PS5 Slim y PS5 Pro con firmware 4.03 a 14.42; detalles en <a href="#compatibilidad">Compatibilidad</a>.</sub>
 
 </div>
 
@@ -20,26 +20,26 @@
 
 [Resumen](#resumen) · [Cómo se usa](#uso) · [Comentarios](#comentarios) · [Comunidad](#comunidad)
 
-<img src="bilder/1.8/ergebnis-es.jpg" width="100%" alt="PS5 Cleanup después de analizar: lo que hay en la PS5">
+<img src="bilder/2.0/ergebnis-en.jpg" width="100%" alt="PS5 Cleanup después de analizar: lo que hay en la PS5">
 
-<sub><b>Después de analizar:</b> lo que hay en tu PS5, por áreas: juegos, apps, datos guardados, trofeos, fotos y videos. No se ha cambiado nada.</sub>
+<sub><b>Después de analizar:</b> lo que hay en tu PS5: Juegos, Multimedia y Más. No se ha cambiado nada.</sub>
 
 </div>
 
 <details>
-<summary><b>📸 Más capturas</b> (seleccionar, limpiar todo, listo; haz clic para desplegar)</summary>
+<summary><b>📸 Más capturas</b> (seleccionar, icono abierto, copia y restauración; haz clic para desplegar)</summary>
 <br>
 
 <table>
 <tr>
-<td width="33%"><img src="bilder/1.1/auswahl-en.jpg" alt="Seleccionar entradas en PS5 Cleanup"></td>
-<td width="33%"><img src="bilder/1.1/alles-bereinigen-en.jpg" alt="Limpiar todo: lo que se libera en cada unidad"></td>
-<td width="33%"><img src="bilder/1.1/fertig-en.jpg" alt="Pantalla final con comentarios"></td>
+<td width="33%"><img src="bilder/2.0/kacheln-en.jpg" alt="PS5 Cleanup 2.0 – Seleccionar"></td>
+<td width="33%"><img src="bilder/2.0/geoeffnet-en.jpg" alt="PS5 Cleanup 2.0 – Icono abierto"></td>
+<td width="33%"><img src="bilder/2.0/backup-en.jpg" alt="PS5 Cleanup 2.0 – Copia y restauración"></td>
 </tr>
 <tr>
-<td><b>Seleccionar:</b> cada entrada con su icono, ubicación y tamaño. A la derecha: lo que se eliminará y lo que pasa después. No hay nada marcado de antemano.</td>
-<td><b>Limpiar todo:</b> lo que se libera en cada unidad, con un aviso claro cuando también se eliminan los juegos del M.2. No se elimina nada hasta que escribas ELIMINAR.</td>
-<td><b>Listo:</b> lo que se eliminó, el registro en la unidad USB y los comentarios por código QR.</td>
+<td><b>Seleccionar:</b> cada juego y cada app es un icono con imagen, nombre y tamaño. No hay nada marcado de antemano.</td>
+<td><b>Icono abierto:</b> todo lo que le pertenece en una sola página. A la izquierda: lo que se eliminará y lo que pasa después.</td>
+<td><b>Copia y restauración:</b> haz copia de partidas, trofeos, imágenes, videos y apps y restaura justo lo que quieras.</td>
 </tr>
 </table>
 
@@ -48,13 +48,22 @@
 </details>
 
 > [!WARNING]
-> **Copia y restauración es una función nueva:** hasta ahora se ha probado en dos consolas (PS5 Pro, firmware 12.00 y 13.60), y cada consola está configurada de forma distinta. Guarda una segunda copia de tus partidas importantes (la copia de seguridad propia de Sony o la nube de PS Plus) y al principio no te fíes solo de esta copia.
+> **Nunca elijas «Reconstruir base de datos»:** Sony elimina con eso los juegos que instalaste tú mismo desde archivos PKG (PS4 y PS5).
 >
-> **Firmware 14.xx:** El firmware de 14.00 a 14.22 aún no está probado: PS5 Cleanup debería iniciarse allí ahora, pero solo revisa y hace copias; eliminar, restaurar y desinstalar llegarán con una actualización cuando esté probado. En 14.23 y posteriores PS5 Cleanup aún no se inicia. La compatibilidad con 14.23 a 14.42 llegará con la versión 2.0, que se probará en una PS5 Pro real con 14.42. En 14.00 a 14.22 los trofeos de PS4 todavía no se copian.
+> <details>
+> <summary><b>Léelo antes de empezar</b></summary>
+>
+> **Mejor resultado:** reinicia la PS5, carga tu jailbreak e inicia PS5 Cleanup. PS5 Cleanup cierra él mismo los programas en ejecución antes de eliminar.
+>
+> **Copia y restauración:** guarda una segunda copia de tus partidas importantes (la copia de seguridad propia de Sony o la nube de PS Plus) y no te fíes solo de esta copia.
+>
+> **Menú de reparación de Sony:** con PS5 Cleanup no necesitas «Reconstruir base de datos». Tampoco elijas nunca «Restablecer PS5» ni «Restablecer PS5 (reinstalar el software del sistema)» (en España: «Restaurar PS5»).
+>
+> </details>
 
 ## ¿Qué es?
 
-**PS5 Cleanup** deja una PS5 con jailbreak como recién configurada, sin reinstalar ni restablecer el software del sistema. Funciona **directamente en la PS5** (`ps5cleanup_v1.9.elf`, con su propio icono en la pantalla de inicio; opcionalmente como app, sin PC y sin Homebrew Launcher, con el DualSense en tu TV, o en un navegador en tu teléfono o PC), lo muestra todo con nombres legibles y elimina solo lo que seleccionas: juegos sueltos, datos guardados y trofeos, o todo de una vez. Disponible en **inglés, alemán, español, portugués, francés, italiano, árabe, ruso, polaco y turco** (arranca en el idioma del sistema de tu PS5 si es uno de ellos y, si no, en inglés; Cuadrado en la pantalla de inicio cambia el idioma). Dos formas de limpiar: **Elegir yo mismo** (marcar entradas sueltas) o **Limpiar todo** (todo lo del SSD interno de una vez; el M.2 lo añades tú, y el almacenamiento ampliado y las unidades USB siempre se quedan intactos). El software del sistema, el emparejamiento de la unidad de disco, la cuenta y las licencias reales nunca se tocan, y el área Jailbreak siempre se queda. Al arrancar, el **modo de prueba** está activado: puedes verlo todo y no se elimina nada.
+**PS5 Cleanup** deja una PS5 con jailbreak como recién configurada, sin reinstalar ni restablecer el software del sistema. Funciona **directamente en la PS5** (`ps5cleanup_v2.0.elf`, con su propio icono en la pantalla de inicio; opcionalmente como app, sin PC y sin Homebrew Launcher, con el DualSense en tu TV, o en un navegador en tu teléfono o PC), lo muestra todo con nombres legibles y elimina solo lo que seleccionas: juegos sueltos, datos guardados y trofeos, o todo de una vez. Disponible en **inglés, alemán, español, portugués, francés, italiano, árabe, ruso, polaco y turco** (arranca en el idioma del sistema de tu PS5 si es uno de ellos y, si no, en inglés; Cuadrado en la pantalla de inicio cambia el idioma). Dos formas de limpiar: **Elegir yo mismo** (marcar entradas sueltas) o **Limpiar todo** (todo lo del SSD interno de una vez; el M.2 lo añades tú, y el almacenamiento ampliado y las unidades USB siempre se quedan intactos). El software del sistema, el emparejamiento de la unidad de disco, la cuenta y las licencias reales nunca se tocan, y el área Jailbreak siempre se queda. Al arrancar, el **modo de prueba** está activado: puedes verlo todo y no se elimina nada.
 
 <a name="resumen"></a>
 ## Resumen
@@ -62,8 +71,8 @@
 | 🧹 Limpio | 🛡️ Seguro | 🎮 En tu TV o en un navegador |
 |---|---|---|
 | Los iconos, las apps y los juegos los quita la propia Sony: sin iconos vacíos, sin reconstruir la base de datos | Los puntos de entrada del jailbreak y los juegos de PS4 están protegidos. No se elimina nada hasta que confirmes | Icono propio en la pantalla de inicio y manejo con el mando, o desde un navegador en tu teléfono o PC. El ELF no necesita FTP ni unidad USB |
-| **📦 Un bloque por app** | **🧪 Modo de prueba** | **📱 Comentarios desde la app** |
-| El icono arriba y debajo todo lo que le pertenece; solo se asigna con pruebas, nunca se adivina nada | La app arranca en modo de prueba: lo muestra todo como una eliminación real y no elimina nada hasta que lo desactives | Los envía la PS5 directamente si tiene internet; si no, por código QR en tu teléfono. Sin cuenta, sin contraseñas |
+| **📦 Un icono por juego y app** | **🧪 Modo de prueba** | **📱 Comentarios desde la app** |
+| Al abrirlo ves todo lo que le pertenece; solo se asigna con pruebas, nunca se adivina nada | La app arranca en modo de prueba: lo muestra todo como una eliminación real y no elimina nada hasta que lo desactives | Los envía la PS5 directamente si tiene internet; si no, por código QR en tu teléfono. Sin cuenta, sin contraseñas |
 
 <details>
 <summary><b>📋 Todas las funciones en detalle</b> (haz clic para desplegar)</summary>
@@ -94,7 +103,7 @@
 **🔎 Reconocer y asignar**
 
 - Un bloque por app y por juego (el icono arriba, debajo todo lo que le pertenece; solo se asigna con pruebas: ID, nombre o el propio programa de la app)
-- Nombres legibles e imágenes de los iconos en 7 áreas: juegos (PS5, PS4 e ISO de PS3) con la actualización y cada DLC seleccionables por separado, apps, datos guardados, trofeos, fotos y videos, otros, jailbreak
+- Nombres legibles e imágenes en tres pestañas: Juegos (PS5, PS4 e ISO de PS3) con las actualizaciones y cada DLC seleccionables por separado, Multimedia (apps y programas) y Más (partidas guardadas, trofeos, otros, jailbreak)
 - Apps homebrew desconocidas: sus carpetas se encuentran a partir de sus archivos de programa; lo que solo se supone nunca se marca automáticamente
 - Las carpetas de colección como games, saves, roms o backups dentro de la carpeta de datos de un programa se dividen siempre que esté claro qué pertenece a qué: cada juego, partida o copia de seguridad pasa a ser una entrada propia
 
@@ -117,12 +126,12 @@
 ## Cómo se usa
 
 1. **Arrancar, de dos formas:**
-   - **ELF:** carga tu jailbreak y arranca `ps5cleanup_v1.9.elf` de las [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) con tu cargador de payloads o con el Payload Manager.
-   - **App (opcional):** copia la carpeta `PSCL00001` de `PS5Cleanup_App_1.9.zip` a `/data/homebrew/` en tu PS5. ShadowMount+ añade el icono en Multimedia; después basta con tocar el icono. Para actualizar, carga una vez el ELF más nuevo desde la carpeta principal de una memoria USB o con el Payload Manager y la app se actualiza sola.
+   - **ELF:** carga tu jailbreak y arranca `ps5cleanup_v2.0.elf` de las [releases](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) con tu cargador de payloads o con el Payload Manager.
+   - **App (opcional):** copia la carpeta `PSCL00001` de `PS5Cleanup_App_2.0.zip` a `/data/homebrew/` en tu PS5. ShadowMount+ añade el icono en Multimedia; después basta con tocar el icono. Para actualizar, carga una vez el ELF más nuevo desde la carpeta principal de una memoria USB o con el Payload Manager y la app se actualiza sola.
 
    El registro va a una unidad USB conectada y, si no, a la PS5 (carpeta `/data/PS5-Cleanup-Logs`). Para usar tu teléfono o PC, abre en un navegador la dirección que aparece abajo en la pantalla de inicio.
 2. ✕ = *Analizar*; luego revisa con calma lo que se encontró. La app está en **modo de prueba** y no elimina nada. Si la lista es correcta, desactiva el modo de prueba en Opciones.
-3. ✕ = *Elegir yo mismo*: marca entradas, □ = Continuar para eliminar, en la pantalla de confirmación mantén ✕ 2 segundos; o △ = *Limpiar todo*: si quieres, añade el M.2 con ✕, escribe `ELIMINAR` y △ = Limpiar.
+3. ✕ = *Elegir yo mismo*: abre un icono con ✕ y marca lo que quieras quitar, □ = Continuar para eliminar, en la pantalla de confirmación mantén ✕ 2 segundos; o △ = *Limpiar todo*: si quieres, añade el M.2 con ✕, escribe `ELIMINAR` y △ = Limpiar.
 4. Al final la pantalla de resultado muestra cada entrada. Si todo se ha eliminado: ✕ *Reiniciar* (recomendado) o ○ *Salir*. Si queda algo, el motivo aparece debajo: ✕ *Reintentar* (vuelve a analizar y marca lo que queda), △ *Informar de un problema* o ○ *Salir*. Antes de salir o reiniciar viene el comentario opcional. Después arranca tu jailbreak como siempre.
 
 **Más fácil con el Payload Manager:** PS5 Cleanup está disponible allí como fuente propia, sin tener que descargar el ELF y copiarlo tú. En el Payload Manager ve a Settings → Manage Sources → Add Source y escribe esta dirección:  
@@ -134,24 +143,24 @@ PS5 Cleanup aparece entonces en la lista con su icono y se puede arrancar ensegu
 > [!WARNING]
 > **Nada de "Reconstruir base de datos":** "Reconstruir base de datos" de Sony (modo seguro) elimina los **juegos que instalaste tú mismo desde archivos PKG (PS4 y PS5)**; después hay que volver a instalarlos. Con PS5 Cleanup la reconstrucción no hace falta. **Nunca** elijas "Restablecer PS5" ni "Restablecer PS5 (reinstalar el software del sistema)" (en España: "Restaurar PS5").
 >
-> **Mejor resultado:** reinicia la PS5, carga solo tu jailbreak e inicia PS5 Cleanup, sin ShadowMount, Kraken Mount ni otros payloads de tu autoloader. Si ShadowMount no se detiene a tiempo, todo lo que afecta a ShadowMount se queda intacto por seguridad: no es un error, reinicia y vuelve a eliminar.
+> **Mejor resultado:** reinicia la PS5, carga tu jailbreak e inicia PS5 Cleanup. PS5 Cleanup cierra él mismo los programas en ejecución antes de eliminar. Si ShadowMount no se detiene a tiempo, todo lo que afecta a ShadowMount se queda intacto por seguridad. No es un error: reinicia y vuelve a eliminar.
 
 Guía completa: [LEEME.txt](docs/LEEME.txt)
 
 <details>
-<summary><b>✨ Novedades en 1.9: copia de seguridad y restauración, diez idiomas, carpetas de colección divididas, palabras claras en lugar de "envíame el registro"</b> (haz clic para desplegar)</summary>
+<summary><b>✨ Novedades en 2.0: firmware de 14.00 a 14.42, iconos con imagen, 4K con el chip gráfico</b> (haz clic para desplegar)</summary>
 
 <br>
 
-- **Copia y restauración:** haz copia de seguridad de partidas, trofeos, fotos y videos, apps y homebrew con sus datos y ajustes en la unidad USB o en el M.2 y restáuralos de forma selectiva, también después de "Limpiar todo". Los juegos no se incluyen en la copia. El panel táctil ("Backup") la abre desde casi cualquier pantalla (no mientras se analiza/elimina ni en la pantalla de resultado); la misma lista que al limpiar, con las imágenes de los iconos y casillas. Restaurar añade lo que falta y sustituye lo que es distinto en la PS5; si allí es más reciente, PS5 Cleanup pregunta antes. Los trofeos nunca se sobrescriben.
-- **Asignación más precisa:** muchos archivos y carpetas que estaban en "Otros" pertenecen ahora a su programa.
-- **"Limpiar todo" solo con el M.2:** para eliminar también otra unidad solo se ofrece ya el M.2; el almacenamiento ampliado y las unidades USB siempre se quedan intactos.
-- **Cuatro idiomas nuevos:** árabe, ruso, polaco y turco; diez en total. Se cambia con □ en la pantalla de inicio. El texto árabe va de derecha a izquierda, y la disposición de la pantalla es la misma que en los demás idiomas. El registro sigue en inglés.
-- **Las carpetas de colección se dividen:** si un programa guarda juegos, partidas, ROMs o copias de seguridad en carpetas de colección, cada uno de ellos es ahora una entrada propia siempre que esté claro qué pertenece a qué. Los ajustes del programa siguen siendo una entrada aparte.
-- **Palabras claras en lugar de "envíame el registro":** si quedan fotos o videos porque PS5 Cleanup solo estaba en marcha en segundo plano, o una partida porque su juego sigue en ejecución, la pantalla de resultado indica ahora que no es un error y qué hacer.
-- **PS5NAS:** su carpeta de datos (`/data/ps5share`) pertenece ahora a su icono; la caja fuerte de contraseñas (inicios de sesión, claves y contraseñas guardadas) se nombra y se marca en rojo: tras eliminarla desaparece para siempre.
+- **Firmware de 14.00 a 14.42:** PS5 Cleanup ahora revisa, elimina, hace copias y restaura también ahí: como ELF, como app y en el navegador. Hace falta kstuff; para la app, además, ShadowMount+.
+- **Iconos en vez de una lista larga:** todo está en tres pestañas: Juegos, Multimedia y Más. Cada icono muestra imagen, nombre y tamaño. Al abrirlo ves en una sola página lo que le pertenece: el juego con actualizaciones y complementos, archivos de instalación, datos, imágenes y videos. Las partidas y los trofeos tienen sus propios iconos en Más.
+- **Fluido y nítido en 4K:** la app dibuja ahora con el chip gráfico de la PS5. De fondo aparece la imagen del juego que tienes seleccionado.
+- **Imágenes y videos uno por uno:** puedes ver cada captura con su miniatura y elegirla por separado, divididas en capturas propias y capturas de trofeos, también las capturas HDR.
+- **Copias de un vistazo:** si PS5 Cleanup está instalado como app, su icono muestra de qué consola y de qué cuenta es cada copia, cuándo se hizo y cuánto ocupa. ✕ lleva directamente a restaurar.
+- **Restaurar es más fácil:** ya no tienes que iniciar un juego ni ganar un trofeo para que vuelvan las partidas y los trofeos. Lo que falta lo crea PS5 Cleanup. Solo la cuenta debe seguir en la PS5.
+- **Juegos abiertos:** si quieres eliminar o restaurar partidas o trofeos de un juego que sigue abierto, PS5 Cleanup te lo dice antes y lo cierra él mismo.
 
-[Todos los cambios de la 1.9](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.9)
+[Todos los cambios de la 2.0](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v2.0)
 
 </details>
 
@@ -160,13 +169,13 @@ Versiones anteriores: [todas las releases](https://github.com/xXBneutzerNameXx/P
 <a name="compatibilidad"></a>
 ## Compatibilidad
 
-Según los comentarios de los usuarios, PS5 Cleanup funciona en PS5, PS5 Slim y PS5 Pro con firmware 4.03 a 13.60. La versión 1.9 se probó en dos PS5 Pro: CFI-7121 con firmware 13.60 y CFI-7021 con firmware 12.00. El firmware de 14.00 a 14.22 aún no está probado: PS5 Cleanup debería iniciarse allí ahora, pero solo revisa y hace copias; eliminar, restaurar y desinstalar llegarán con una actualización cuando esté probado. En 14.23 y posteriores PS5 Cleanup aún no se inicia. La compatibilidad con 14.23 a 14.42 llegará con la versión 2.0, que se probará en una PS5 Pro real con 14.42. En 14.00 a 14.22 los trofeos de PS4 todavía no se copian. Puedes indicar tu consola y tu firmware en [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
+La versión 2.0 se probó en cuatro PS5 Pro: CFI-7021 con firmware 12.00 y CFI-7121 con firmware 13.60, 14.23 y 14.42. Según los comentarios recibidos, PS5 Cleanup funciona desde el firmware 4.03. En el firmware 14.xx hace falta kstuff; para la app, también ShadowMount+. El firmware posterior a 14.42 aún no está probado: ahí PS5 Cleanup solo revisa y hace copias; eliminar, restaurar y desinstalar llegarán con una actualización. Puedes indicar tu consola y tu firmware en [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility).
 
 ## Solución de problemas
 
 | Qué pasa | Qué ayuda |
 |---|---|
-| El icono muestra "PS5 Cleanup no iniciado" | El cargador de ELF del jailbreak (puerto 9021) no responde. Vuelve a cargar el jailbreak o carga tú `ps5cleanup_v1.9.elf`; la app se conecta sola. |
+| El icono muestra "PS5 Cleanup no iniciado" | El cargador de ELF del jailbreak (puerto 9021) no responde. Vuelve a cargar el jailbreak o carga tú `ps5cleanup_v2.0.elf`; la app se conecta sola. |
 | El Payload Manager dice "URL unreachable" | A la PS5 le falta la resolución de nombres, normalmente porque nanoDNS no está en marcha. |
 | Una entrada se queda porque está "en uso" | Un juego o programa todavía tiene los datos abiertos, a menudo un juego en suspensión. Reinicia la PS5 y vuelve a eliminar la entrada. |
 | Los juegos de Playden no se pueden eliminar | Para esto Playden tiene que estar cerrado. |
@@ -224,9 +233,11 @@ Más detalle: en [issues](https://github.com/xXBneutzerNameXx/PS5-Cleanup/issues
 
 ## Licencia y agradecimientos
 
-La app para la PS5 (`1.9/`, `ps5cleanup_v1.9.elf`, `PS5Cleanup_App_1.9.zip`) está bajo GPL-3.0-or-later (c) 2026 da_Chris86; el código de la antigua versión para Windows está bajo MIT. Texto de la licencia: [LICENSE](LICENSE); componentes de terceros: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt) (en alemán e inglés).
+La app para la PS5 (`2.0/`, `ps5cleanup_v2.0.elf`, `PS5Cleanup_App_2.0.zip`) está bajo GPL-3.0-or-later (c) 2026 da_Chris86; el código de la antigua versión para Windows está bajo MIT. Texto de la licencia: [LICENSE](LICENSE); componentes de terceros: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt) (en alemán e inglés).
 
-Gracias a [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), a los autores de ShadowMountPlus y PS5Upload y a [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (biblioteca de códigos QR).
+PS5 Cleanup es gratis. Siempre lo tienes sin pagar en https://github.com/xXBneutzerNameXx/PS5-Cleanup – si pagaste por él en algún sitio, no hacía falta. Las versiones modificadas o compiladas por otros no se pueden presentar como versiones de da_Chris86 ([LIZENZ_ZUSATZ.txt](docs/LIZENZ_ZUSATZ.txt)).
+
+Gracias a [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), [BlackBearRevived](https://github.com/BlackBearRevived) (ps5-opengl), [OpenGNM](https://github.com/PS4-OpenGNM), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), a los autores de ShadowMountPlus y PS5Upload y a [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (biblioteca de códigos QR).
 
 Gracias a todos los que ayudan con registros y comentarios, y a todos los que confían en PS5 Cleanup.
 

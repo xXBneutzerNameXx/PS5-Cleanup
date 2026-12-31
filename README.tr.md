@@ -6,13 +6,13 @@
 
 **PS5'ini ilk kurulumdaki gibi temizle – yeniden kurmadan, sıfırlamadan.**
 
-[![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2013.60-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![License](https://img.shields.io/badge/License-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2014.42-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![License](https://img.shields.io/badge/License-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ PS5 Cleanup 1.9'u indir](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ PS5 Cleanup 2.0'u indir](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>Tek bir dosya yeterli: <code>ps5cleanup_v1.9.elf</code>. İsteğe bağlı: kendi simgesi olan uygulama, <code>PS5Cleanup_App_1.9.zip</code>.</sub>
+<sub>Tek bir dosya yeterli: <code>ps5cleanup_v2.0.elf</code>. İsteğe bağlı: kendi simgesi olan uygulama, <code>PS5Cleanup_App_2.0.zip</code>.</sub>
 
-<sub>4.03 ile 13.60 arasındaki firmware'lerde PS5, PS5 Slim ve PS5 Pro'da çalışır – ayrıntılar <a href="#uyumluluk">Uyumluluk</a> bölümünde.</sub>
+<sub>4.03 ile 14.42 arasındaki firmware'lerde PS5, PS5 Slim ve PS5 Pro'da çalışır – ayrıntılar <a href="#uyumluluk">Uyumluluk</a> bölümünde.</sub>
 
 </div>
 
@@ -20,26 +20,26 @@
 
 [Bir bakışta](#bir-bakista) · [Kullanım](#kullanim) · [Geri bildirim](#geri-bildirim) · [Topluluk](#community-tr)
 
-<img src="bilder/1.4/ergebnis-en.jpg" width="100%" alt="Taramadan sonra PS5 Cleanup: PS5'te neler var">
+<img src="bilder/2.0/ergebnis-en.jpg" width="100%" alt="Taramadan sonra PS5 Cleanup: PS5'te neler var">
 
-<sub><b>Taramadan sonra:</b> PS5'inde neler olduğu, alan alan – oyunlar, uygulamalar, kayıtlı veriler, kupalar, fotoğraflar ve videolar. Hiçbir şey değiştirilmedi.</sub>
+<sub><b>Taramadan sonra:</b> PS5'inde neler olduğu – Oyunlar, Medya ve Diğer. Hiçbir şey değiştirilmedi.</sub>
 
 </div>
 
 <details>
-<summary><b>📸 Daha fazla ekran görüntüsü</b> (seç, her şeyi temizle, bitti – açmak için tıkla)</summary>
+<summary><b>📸 Daha fazla ekran görüntüsü</b></summary>
 <br>
 
 <table>
 <tr>
-<td width="33%"><img src="bilder/1.1/auswahl-en.jpg" alt="PS5 Cleanup'ta öğe seçme"></td>
-<td width="33%"><img src="bilder/1.1/alles-bereinigen-en.jpg" alt="Her şeyi temizle: her sürücüde ne kadar yer açılır"></td>
-<td width="33%"><img src="bilder/1.1/fertig-en.jpg" alt="Geri bildirimli bitiş ekranı"></td>
+<td width="33%"><img src="bilder/2.0/kacheln-en.jpg" alt="PS5 Cleanup 2.0 – Seç"></td>
+<td width="33%"><img src="bilder/2.0/geoeffnet-en.jpg" alt="PS5 Cleanup 2.0 – Açılan simge"></td>
+<td width="33%"><img src="bilder/2.0/backup-en.jpg" alt="PS5 Cleanup 2.0 – Yedekle ve geri yükle"></td>
 </tr>
 <tr>
-<td><b>Seç:</b> her öğe simge resmi, konumu ve boyutuyla. Sağda: neyin silineceği ve sonra ne olacağı. Önceden hiçbir şey işaretli değil.</td>
-<td><b>Her şeyi temizle:</b> her sürücüde ne kadar yer açıldığı – M.2'deki oyunlar da silinecekse açık bir uyarıyla. DELETE yazana kadar hiçbir şey silinmez.</td>
-<td><b>Bitti:</b> neyin silindiği, USB sürücüsündeki günlük ve QR koduyla geri bildirim.</td>
+<td><b>Seç:</b> her oyun ve her uygulama; resmi, adı ve boyutu olan bir simgedir. Önceden hiçbir şey işaretli değil.</td>
+<td><b>Açılan simge:</b> ona ait her şey tek sayfada. Solda: neyin silineceği ve sonra ne olacağı.</td>
+<td><b>Yedekle ve geri yükle:</b> oyun kayıtlarını, kupaları, resimleri, videoları ve uygulamaları yedekle, tam olarak istediğini geri yükle.</td>
 </tr>
 </table>
 
@@ -48,13 +48,22 @@
 </details>
 
 > [!WARNING]
-> **Yedekle ve geri yükle yeni:** şimdiye kadar iki konsolda test edildi (PS5 Pro, firmware 12.00 ve 13.60) ve her konsol farklı kurulmuştur. Önemli oyun kayıtlarının ikinci bir kopyasını tut (Sony'nin kendi yedeği ya da PS Plus bulutu) ve başlangıçta yalnızca bu yedeğe güvenme.
+> **Asla “Veritabanını Yeniden Oluştur” seçme:** Sony bununla PKG dosyalarından kendin kurduğun oyunları siler (PS4 ve PS5).
 >
-> **Firmware 14.xx:** Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.23–14.42 desteği, 14.42 yüklü gerçek bir PS5 Pro'da test edilecek 2.0 sürümüyle gelecek. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor.
+> <details>
+> <summary><b>Başlamadan önce oku</b></summary>
+>
+> **En iyi sonuç:** PS5'i yeniden başlat, jailbreak'ini yükle ve PS5 Cleanup'ı başlat. PS5 Cleanup silmeden önce çalışan programları kendisi kapatır.
+>
+> **Yedekle ve geri yükle:** önemli oyun kayıtlarının ikinci bir kopyasını tut (Sony'nin kendi yedeği ya da PS Plus bulutu) ve yalnızca bu yedeğe güvenme.
+>
+> **Sony'nin onarım menüsü:** PS5 Cleanup ile “Veritabanını Yeniden Oluştur” gerekmez. “PS5 Sistemini Sıfırla” veya “PS5 Sistemini Sıfırla (Sistem Yazılımını Yeniden Kur)” seçeneklerini de asla seçme.
+>
+> </details>
 
 ## Nedir?
 
-**PS5 Cleanup**, jailbreak'li bir PS5'i ilk kurulumdaki gibi bir duruma geri getirir – sistem yazılımını yeniden kurmadan ya da sıfırlamadan. **Doğrudan PS5'te** çalışır (`ps5cleanup_v1.9.elf`, ana ekranda kendi simgesi, isteğe bağlı olarak uygulama biçiminde; bilgisayar ve Homebrew Launcher gerekmez; televizyonda DualSense ile ya da telefonda veya bilgisayarda tarayıcıda), her şeyi okunabilir adlarla listeler ve yalnızca seçtiğin şeyleri siler – tek tek oyunlar, kayıtlı veriler ve kupalar ya da her şeyi bir kerede. **İngilizce, Almanca, İspanyolca, Portekizce, Fransızca, İtalyanca, Arapça, Rusça, Lehçe ve Türkçe** olarak kullanılabilir (PS5'inin sistem dili bunlardan biriyse o dilde, değilse İngilizce başlar; başlangıç ekranında □ dili değiştirir). Temizlemenin iki yolu var: **Kendin seç** (tek tek öğeleri işaretlersin) ya da **Her şeyi temizle** (dahili SSD'deki her şey bir kerede; M.2'yi kendin eklersin, genişletilmiş depolama ve USB sürücüleri her zaman dokunulmadan kalır). Sistem yazılımına, disk sürücüsü eşleştirmesine, hesaba ve gerçek lisanslara asla dokunulmaz; Jailbreak alanı her zaman kalır. Başlangıçta **test modu** açıktır: her şeye bakabilirsin, hiçbir şey silinmez.
+**PS5 Cleanup**, jailbreak'li bir PS5'i ilk kurulumdaki gibi bir duruma geri getirir – sistem yazılımını yeniden kurmadan ya da sıfırlamadan. **Doğrudan PS5'te** çalışır (`ps5cleanup_v2.0.elf`, ana ekranda kendi simgesi, isteğe bağlı olarak uygulama biçiminde; bilgisayar ve Homebrew Launcher gerekmez; televizyonda DualSense ile ya da telefonda veya bilgisayarda tarayıcıda), her şeyi okunabilir adlarla listeler ve yalnızca seçtiğin şeyleri siler – tek tek oyunlar, kayıtlı veriler ve kupalar ya da her şeyi bir kerede. **İngilizce, Almanca, İspanyolca, Portekizce, Fransızca, İtalyanca, Arapça, Rusça, Lehçe ve Türkçe** olarak kullanılabilir (PS5'inin sistem dili bunlardan biriyse o dilde, değilse İngilizce başlar; başlangıç ekranında □ dili değiştirir). Temizlemenin iki yolu var: **Kendin seç** (tek tek öğeleri işaretlersin) ya da **Her şeyi temizle** (dahili SSD'deki her şey bir kerede; M.2'yi kendin eklersin, genişletilmiş depolama ve USB sürücüleri her zaman dokunulmadan kalır). Sistem yazılımına, disk sürücüsü eşleştirmesine, hesaba ve gerçek lisanslara asla dokunulmaz; Jailbreak alanı her zaman kalır. Başlangıçta **test modu** açıktır: her şeye bakabilirsin, hiçbir şey silinmez.
 
 <a name="bir-bakista"></a>
 ## Bir bakışta
@@ -62,8 +71,8 @@
 | 🧹 Temiz | 🛡️ Güvenli | 🎮 Televizyonda ya da tarayıcıda |
 |---|---|---|
 | Simgeleri, uygulamaları ve oyunları Sony'nin kendisi kaldırır – boş simge yok, veritabanını yeniden oluşturmaya gerek yok | Jailbreak giriş noktaları ve PS4 oyunları korunur. Sen onaylamadan hiçbir şey silinmez | Ana ekranda kendi simgesi, kontrolcüyle kullanım – ya da telefonda veya bilgisayarda tarayıcıda. ELF için FTP ya da USB sürücüsü gerekmez |
-| **📦 Her uygulama için bir blok** | **🧪 Test modu** | **📱 Doğrudan uygulamadan geri bildirim** |
-| Simge üstte, ona ait her şey altında – yalnızca kanıtla atanır, hiçbir şey tahmin edilmez | Uygulama test modunda başlar: her şeyi gerçek silmedeki gibi gösterir ve sen kapatana kadar hiçbir şey silmez | İnternet varsa PS5 doğrudan gönderir, yoksa telefondaki QR koduyla – hesap yok, şifre yok |
+| **📦 Her oyun ve uygulama için bir simge** | **🧪 Test modu** | **📱 Doğrudan uygulamadan geri bildirim** |
+| Açtığında ona ait her şeyi görürsün – yalnızca kanıtla atanır, hiçbir şey tahmin edilmez | Uygulama test modunda başlar: her şeyi gerçek silmedeki gibi gösterir ve sen kapatana kadar hiçbir şey silmez | İnternet varsa PS5 doğrudan gönderir, yoksa telefondaki QR koduyla – hesap yok, şifre yok |
 
 <details>
 <summary><b>📋 Tüm özellikler ayrıntılı</b> (açmak için tıkla)</summary>
@@ -94,7 +103,7 @@
 **🔎 Tanıma ve atama**
 
 - Her uygulama ve oyun için bir blok (simge üstte, ona ait her şey altında, yalnızca kanıtla atanır – ID, ad ya da uygulamanın kendi programı)
-- 7 alanda okunabilir adlar ve simge resimleri: oyunlar (PS5, PS4 ve PS3 ISO; güncelleme ve her DLC ayrı ayrı seçilebilir), uygulamalar, kayıtlı veriler, kupalar, fotoğraf ve video, diğer, jailbreak
+- Üç sekmede okunaklı adlar ve resimler: Oyunlar (PS5, PS4 ve PS3 ISO), güncellemeler ve her DLC ayrı ayrı seçilebilir; Medya (uygulamalar ve programlar) ve Diğer (oyun kayıtları, kupalar, diğer, jailbreak)
 - Bilinmeyen homebrew uygulamaları: klasörleri program dosyalarından bulunur – yalnızca tahmine dayanan hiçbir şey otomatik işaretlenmez
 - Bir programın veri klasöründeki games, saves, roms ya da backups gibi koleksiyon klasörleri, neyin neye ait olduğu açık olduğu sürece bölünür: her oyun, her kayıt ve her yedek ayrı bir öğe olur
 
@@ -117,12 +126,12 @@
 ## Kullanım
 
 1. **Başlatma – iki yol:**
-   - **ELF:** jailbreak'ini yükle, [sürümler sayfasındaki](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) `ps5cleanup_v1.9.elf`'i payload yükleyicinle ya da Payload Manager ile başlat.
-   - **Uygulama (isteğe bağlı):** `PS5Cleanup_App_1.9.zip` içindeki `PSCL00001` klasörünü PS5'inde `/data/homebrew/` içine kopyala. ShadowMount+ simgeyi Medya altına ekler – sonra simgeye dokunman yeterli. Güncellemek için daha yeni ELF'i bir kez USB sürücüsünün ana klasöründen ya da Payload Manager ile yükle – uygulama kendini günceller.
+   - **ELF:** jailbreak'ini yükle, [sürümler sayfasındaki](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) `ps5cleanup_v2.0.elf`'i payload yükleyicinle ya da Payload Manager ile başlat.
+   - **Uygulama (isteğe bağlı):** `PS5Cleanup_App_2.0.zip` içindeki `PSCL00001` klasörünü PS5'inde `/data/homebrew/` içine kopyala. ShadowMount+ simgeyi Medya altına ekler – sonra simgeye dokunman yeterli. Güncellemek için daha yeni ELF'i bir kez USB sürücüsünün ana klasöründen ya da Payload Manager ile yükle – uygulama kendini günceller.
 
    Günlük takılı bir USB sürücüsüne, yoksa PS5'e (`/data/PS5-Cleanup-Logs` klasörü) kaydedilir. Bunun yerine telefonunu ya da bilgisayarını kullanmak için başlangıç ekranının altında gösterilen adresi tarayıcıda aç.
 2. ✕ = *Tara*, sonra bulunanlara sakince bak. Uygulama **test modundadır** ve hiçbir şey silmez. Liste doğruysa test modunu Seçenekler'de kapat.
-3. ✕ = *Kendin seç*: öğeleri işaretle, □ = Silmeye devam et, onay ekranında ✕'i 2 saniye basılı tut – ya da △ = *Her şeyi temizle*: istersen ✕ ile M.2'yi ekle, `DELETE` yaz, △ = Temizle.
+3. ✕ = *Kendin seç*: ✕ ile bir simge aç ve gitmesi gerekenleri işaretle, □ = Silmeye devam et, onay ekranında ✕'i 2 saniye basılı tut – ya da △ = *Her şeyi temizle*: istersen ✕ ile M.2'yi ekle, `DELETE` yaz, △ = Temizle.
 4. Sonunda sonuç ekranı her öğeyi gösterir. Her şey silindiyse: ✕ *Yeniden başlat* (önerilir) ya da ○ *Çık*. Bir şey kaldıysa nedeni altında yazar: ✕ *Tekrar dene* (yeniden tarar ve kalanları işaretler), △ *Sorun bildir* ya da ○ *Çık*. Çıkmadan ya da yeniden başlatmadan önce isteğe bağlı geri bildirim gelir. Ardından jailbreak'ini her zamanki gibi başlat.
 
 **Payload Manager ile daha kolay:** PS5 Cleanup orada kendi kaynağı olarak bulunur – ELF'i kendin indirip kopyalamana gerek yok. Payload Manager'da Settings → Manage Sources → Add Source'a git ve şu adresi gir:  
@@ -134,24 +143,24 @@ PS5 Cleanup sonra simgesiyle listede görünür ve hemen başlatılabilir. Paylo
 > [!WARNING]
 > **"Veritabanını Yeniden Oluştur" seçeneğini kullanma:** Sony'nin "Veritabanını Yeniden Oluştur" seçeneği (güvenli mod), **PKG dosyalarından (PS4 ve PS5)** kendin kurduğun oyunları siler – sonra bunları yeniden kurman gerekir. PS5 Cleanup ile yeniden oluşturmaya gerek yoktur. **Asla** "PS5 Sistemini Sıfırla" ya da "PS5 Sistemini Sıfırla (Sistem Yazılımını Yeniden Kur)" seçme.
 >
-> **En iyi sonuç:** PS5'i yeniden başlat, sadece jailbreak'ini yükle ve PS5 Cleanup'ı başlat – ShadowMount, Kraken Mount ya da autoloader'ındaki diğer payload'lar olmadan. ShadowMount zamanında durmazsa ShadowMount ile ilgili her şey güvenlik için dokunulmadan kalır – bu bir hata değil, sadece yeniden başlat ve tekrar sil.
+> **En iyi sonuç:** PS5'i yeniden başlat, jailbreak'ini yükle ve PS5 Cleanup'ı başlat. PS5 Cleanup silmeden önce çalışan programları kendisi kapatır. ShadowMount zamanında durmazsa, ShadowMount ile ilgili her şey güvenlik için dokunulmadan kalır. Bu bir hata değil – yeniden başlat ve tekrar sil.
 
 Tam kılavuz: [README_TR.txt](docs/README_TR.txt)
 
 <details>
-<summary><b>✨ 1.9'daki yenilikler – Yedekle ve geri yükle, on dil, koleksiyon klasörleri bölünüyor, "günlüğü gönder" yerine açık sözler</b> (açmak için tıkla)</summary>
+<summary><b>✨ 2.0'daki yenilikler – firmware 14.00 ile 14.42 arası, resimli simgeler, grafik yongasıyla 4K</b> (açmak için tıkla)</summary>
 
 <br>
 
-- **Yedekle ve geri yükle:** kayıtlı verileri, kupaları, resimleri ve videoları, uygulamaları ve homebrew'ları verileri ve ayarlarıyla birlikte USB sürücüsüne ya da M.2'ye yedekle ve seçerek geri yükle – "Her şeyi temizle"den sonra da. Oyunlar yedeklenmez. Dokunmatik yüzey ("Yedek") bu işlevi neredeyse her ekrandan açar (tarama/silme sırasında ve sonuç ekranında değil) – temizlemedeki listenin aynısı, simge resimleri ve onay kutularıyla. Geri yükleme eksik olanı ekler ve PS5'te farklı olanı değiştirir; oradaki daha yeniyse PS5 Cleanup önce sorar. Kupaların üzerine asla yazılmaz.
-- **Daha doğru atama:** eskiden "Diğer" altında duran birçok dosya ve klasör artık kendi programına ait.
-- **"Her şeyi temizle" yalnızca M.2 ile:** silmeye ek olarak yalnızca M.2 sunulur; genişletilmiş depolama ve USB sürücüleri bu sırada her zaman dokunulmadan kalır.
-- **Dört yeni dil:** Arapça, Rusça, Lehçe ve Türkçe – toplam on dil. Başlangıç ekranında □ ile değiştir. Arapça metin sağdan sola akar, ekran düzeni diğer dillerdekiyle aynı kalır. Günlük İngilizce kalır.
-- **Koleksiyon klasörleri bölünür:** bir program oyunları, kayıtları, ROM'ları veya yedekleri koleksiyon klasörlerinde tutuyorsa, neyin neye ait olduğu açık olduğu sürece her biri artık ayrı bir öğedir. Programın ayarları ayrı bir öğe olarak kalır.
-- **“Günlüğü gönder” yerine açık sözler:** PS5 Cleanup yalnızca arka planda çalıştığı için resimler veya videolar kalırsa ya da oyunu hâlâ çalıştığı için bir kayıt kalırsa, sonuç ekranı artık bunun bir hata olmadığını – ve ne yapılacağını söyler.
-- **PS5NAS:** veri klasörü (`/data/ps5share`) artık kendi simgesine ait; şifre kasası (girişler, anahtarlar ve kayıtlı şifreler) adıyla belirtilir ve kırmızı işaretlenir – silindikten sonra kalıcı olarak gider.
+- **Firmware 14.00 ile 14.42 arası:** PS5 Cleanup artık orada da tarıyor, siliyor, yedekliyor ve geri yüklüyor – ELF olarak, uygulama olarak ve tarayıcıda. kstuff gerekir; uygulama için ayrıca ShadowMount+.
+- **Uzun liste yerine simgeler:** her şey üç sekmede – Oyunlar, Medya ve Diğer. Her simge resim, ad ve boyut gösterir. Açtığında ona ait olanları tek sayfada görürsün: güncellemeleri ve eklentileriyle oyun, kurulum dosyaları, veriler, resimler ve videolar. Kayıtların ve kupaların Diğer altında kendi simgeleri var.
+- **4K'da akıcı ve net:** uygulama artık PS5'in grafik yongasıyla çiziyor. Arka planda seçtiğin oyunun resmi görünür.
+- **Resimler ve videolar tek tek:** her çekime önizlemesiyle bakabilir ve tek tek seçebilirsin; kendi çekimlerin ve kupa çekimleri ayrıdır – HDR çekimler de dahil.
+- **Yedekler bir bakışta:** PS5 Cleanup uygulama olarak kuruluysa, simgesi her yedeğin hangi konsoldan ve hangi hesaptan geldiğini, ne zaman yapıldığını ve boyutunu gösterir. ✕ doğrudan geri yüklemeye götürür.
+- **Daha kolay geri yükleme:** kayıtların ve kupaların geri gelmesi için artık oyun başlatman veya kupa kazanman gerekmiyor. Eksik olanı PS5 Cleanup kendisi oluşturur. Yalnızca hesabın hâlâ PS5'te olması gerekir.
+- **Açık oyunlar:** hâlâ açık olan bir oyunun kayıtlarını veya kupalarını silmek ya da geri yüklemek istersen, PS5 Cleanup bunu önceden söyler ve oyunu kendisi kapatır.
 
-[1.9'daki tüm değişiklikler](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v1.9)
+[2.0'daki tüm değişiklikler](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v2.0)
 
 </details>
 
@@ -160,13 +169,13 @@ Eski sürümler: [tüm sürümler](https://github.com/xXBneutzerNameXx/PS5-Clean
 <a name="uyumluluk"></a>
 ## Uyumluluk
 
-Kullanıcı geri bildirimlerine göre PS5 Cleanup, 4.03 ile 13.60 arasındaki firmware'lerde PS5, PS5 Slim ve PS5 Pro'da çalışır. 1.9 sürümü iki PS5 Pro üzerinde test edildi: firmware 13.60 ile CFI-7121 ve firmware 12.00 ile CFI-7021. Firmware 14.00 ile 14.22 arası henüz test edilmedi: PS5 Cleanup artık orada başlamalı, ancak yalnızca bakar ve yedekler – silme, geri yükleme ve kaldırma, test edilince bir güncellemeyle gelecek. 14.23 ve üstünde PS5 Cleanup henüz başlamıyor. 14.23–14.42 desteği, 14.42 yüklü gerçek bir PS5 Pro'da test edilecek 2.0 sürümüyle gelecek. 14.00–14.22'de PS4 kupaları henüz yedeklenmiyor. Konsolunu ve firmware'ini [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) bölümünde bildirebilirsin.
+Sürüm 2.0, dört PS5 Pro üzerinde test edildi: firmware 12.00 ile CFI-7021 ve firmware 13.60, 14.23 ve 14.42 ile CFI-7121. Geri bildirimlere göre PS5 Cleanup firmware 4.03'ten itibaren çalışıyor. Firmware 14.xx'te kstuff gerekir, uygulama için ayrıca ShadowMount+. 14.42'den yeni firmware henüz test edilmedi: PS5 Cleanup orada yalnızca tarar ve yedekler – silme, geri yükleme ve kaldırma bir güncellemeyle gelecek. Konsolunu ve firmware'ini [Compatibility](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) bölümünde bildirebilirsin.
 
 ## Sorun giderme
 
 | Ne oluyor | Ne yardımcı olur |
 |---|---|
-| Simge "PS5 Cleanup başlatılmadı" gösteriyor | Jailbreak'in ELF yükleyicisi (port 9021) yanıt vermiyor. Jailbreak'i yeniden yükle ya da `ps5cleanup_v1.9.elf`'i kendin yükle – uygulama sonra kendiliğinden bağlanır. |
+| Simge "PS5 Cleanup başlatılmadı" gösteriyor | Jailbreak'in ELF yükleyicisi (port 9021) yanıt vermiyor. Jailbreak'i yeniden yükle ya da `ps5cleanup_v2.0.elf`'i kendin yükle – uygulama sonra kendiliğinden bağlanır. |
 | Payload Manager "URL unreachable" diyor | PS5'te ad çözümleme eksik, genellikle nanoDNS çalışmadığı için. |
 | Bir öğe "kullanımda" olduğu için kaldı | Bir oyun ya da program verileri hâlâ tutuyor, çoğu zaman askıya alınmış bir oyun. PS5'i yeniden başlat ve öğeyi tekrar sil. |
 | Playden oyunları silinemiyor | Bunun için Playden kapalı olmalı. |
@@ -224,9 +233,11 @@ Daha fazla ayrıntı: [issues](https://github.com/xXBneutzerNameXx/PS5-Cleanup/i
 
 ## Lisans ve teşekkürler
 
-PS5 uygulaması (`1.9/`, `ps5cleanup_v1.9.elf`, `PS5Cleanup_App_1.9.zip`) GPL-3.0-or-later (c) 2026 da_Chris86 lisanslıdır; eski Windows sürümünün kodu MIT lisanslıdır. Lisans metni: [LICENSE](LICENSE), başka yazarların bileşenleri: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
+PS5 uygulaması (`2.0/`, `ps5cleanup_v2.0.elf`, `PS5Cleanup_App_2.0.zip`) GPL-3.0-or-later (c) 2026 da_Chris86 lisanslıdır; eski Windows sürümünün kodu MIT lisanslıdır. Lisans metni: [LICENSE](LICENSE), başka yazarların bileşenleri: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
-Teşekkürler: [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), ShadowMountPlus ve PS5Upload'ın yapımcıları ve [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (QR kodu kütüphanesi).
+PS5 Cleanup ücretsizdir. Onu her zaman https://github.com/xXBneutzerNameXx/PS5-Cleanup adresinden ücretsiz alırsın – bir yerde para ödediysen, gerek yoktu. Değiştirilmiş veya kendin derlenmiş sürümler da_Chris86 sürümü gibi gösterilemez ([LIZENZ_ZUSATZ.txt](docs/LIZENZ_ZUSATZ.txt)).
+
+Teşekkürler: [drakmor](https://github.com/drakmor) (ftpsrv, ps5-hwinfo), [earthonion](https://github.com/earthonion) (ddd_status), [BlackBearRevived](https://github.com/BlackBearRevived) (ps5-opengl), [OpenGNM](https://github.com/PS4-OpenGNM), John Törnblom (ps5-payload-sdk, ftpsrv), [seregonwar](https://github.com/seregonwar) (zftpd), ShadowMountPlus ve PS5Upload'ın yapımcıları ve [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (QR kodu kütüphanesi).
 
 Günlükler ve geri bildirimlerle yardım eden herkese – ve PS5 Cleanup'a duyduğunuz güven için – teşekkürler.
 

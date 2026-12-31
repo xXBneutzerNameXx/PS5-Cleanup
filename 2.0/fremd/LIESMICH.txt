@@ -1,0 +1,22 @@
+Fremde Bibliotheken für PS5 Cleanup 1.1 (Quellpakete, unverändert)
+  pcre2-10.44.tar.gz   SHA-256 86b9cb0aa3bcb7994faa88018292bc704cdbb708e785f7c74352ff6ea7d3175b
+                       https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.44  (BSD-Lizenz)
+  cJSON-1.7.18.tar.gz  SHA-256 3aa806844a03442c00769b83e99970be70fbef03735ff898f4811dd03b9f5ee5
+                       https://github.com/DaveGamble/cJSON/releases/tag/v1.7.18        (MIT-Lizenz)
+bauen_fremd.sh baut daraus (in WSL) bau\pcre2-pc, bau\pcre2-ps5 und legt bau\cjson ab.
+Beide Lizenzen sind mit GPL-3.0 (ELF-Version) verträglich.
+
+Ab 2.0 zum Bauen zusätzlich nötig / additionally needed to build from 2.0 on (Pfade in WSL / paths in WSL):
+  ps5-payload-sdk      Stand master dfcd88c (Firmware 14.42): start/sdk_master_einrichten.sh
+                       https://github.com/ps5-payload-dev/sdk
+  ps5-opengl SDK 1.0.2 SHA-256 30d8e51dd062739b629346102be5932728ba714bc50b1bdcdf08306c8843d9a4
+                       Quellen / sources: https://github.com/BlackBearRevived/ps5-opengl/tree/v1.0.2 (Commit a519561626, GPL-3.0-or-later)
+                       Das fertige Paket ps5-opengl-sdk-1.0.2.tar.gz gibt es dort nicht mehr (Stand 31.12.2026), es lässt sich aus diesen Quellen bauen.
+                       The finished package ps5-opengl-sdk-1.0.2.tar.gz is no longer offered there (as of 31 Dec 2026), it can be built from these sources.
+                       nach / to ~/ps5-opengl-sdk
+  ps5-native-app-boilerplate (GPL-3.0-or-later) nach / to ~/ps5-native-app-boilerplate
+                       https://github.com/BlackBearRevived/ps5-native-app-boilerplate
+  SDL2                 app/sdl2_bauen.sh
+In den Bauskripten steht der feste Projektpfad in der Zeile K=... - ihn auf den eigenen Ordner ändern.
+The build scripts contain a fixed project path in the line K=... - change it to your own folder.
+Reihenfolge / order: app/bauen.sh, start/bauen_release.sh hg_release, app/ps5app/app_zip.py

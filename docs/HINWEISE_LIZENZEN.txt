@@ -43,11 +43,14 @@ ps5info (Quellcode/ps5info.c, Quellcode/ps5info_antwort.h, Quellcode/ps5info.elf
   Laufwerks-Status nach / drive status based on earthonion/ddd_status.
   Bauanleitung / build file: Quellcode/ps5info.mk
 
-PS5-App (1.9/, ps5cleanup_v1.9.elf) - NEU in 1.0.6
+PS5-App (2.0/, ps5cleanup_v2.0.elf) - NEU in 1.0.6
   PS5 Cleanup direkt auf der PS5. / PS5 Cleanup running directly on the PS5.
   Ab 1.0.7 die einzige Fassung. / From 1.0.7 on the only version.
   Lizenz / License: GNU General Public License v3.0 or later
   (LICENSE), Copyright (C) 2026 da_Chris86.
+  Ab 2.0 mit zusätzlichen Bedingungen nach Abschnitt 7 zu Name und
+  Herkunft / from 2.0 on with additional terms under section 7 on name and
+  origin: LIZENZ_ZUSATZ.txt
   Enthält / contains:
     - ELF-Lader aus ps5-payload-dev/websrv (John Törnblom, GPL-3.0)
     - gebaut mit / built with ps5-payload-sdk (John Törnblom, GPL-3.0)
@@ -55,19 +58,42 @@ PS5-App (1.9/, ps5cleanup_v1.9.elf) - NEU in 1.0.6
     - PCRE2 10.44 (BSD License), cJSON 1.7.18 (MIT License)
     - QR Code generator library, Project Nayuki (MIT License) - für den
       QR-Code der freiwilligen Rückmeldung / for the optional feedback QR
-      code (1.9/app/qrcodegen.c, qrcodegen.h)
+      code (2.0/app/qrcodegen.c, qrcodegen.h)
     - SQLite (public domain)
-    - stb_image, stb_truetype (Sean Barrett, public domain / MIT)
-    - DejaVu-Schriften / fonts (1.9/probelauf/fremd/LICENSE_DejaVu.txt)
+    - stb_image, stb_image_write, stb_truetype (Sean Barrett, public domain
+      / MIT)
+    - Namensliste der Spiele / list of game names: andshrew/PlayStation-Titles
+      (MIT License, Copyright (c) 2022 andshrew, Lizenztext wie oben /
+      license text as above, 2.0/fremd/LICENSE_PlayStation-Titles.txt)
+    - Namen von Homebrew / names of homebrew: Kataloge von / catalogs of
+      ProsperoStore und / and JobeesLair (GPL-3.0-or-later)
+    - DejaVu-Schriften / fonts (2.0/probelauf/fremd/LICENSE_DejaVu.txt)
     - NEU in 1.1 / new in 1.1: Mbed TLS 3.6 (Apache License 2.0) - eigene
       geprüfte HTTPS-Verbindung / own verified HTTPS connection
-      (1.9/bau/mbedtls-ps5/LICENSE_mbedTLS.txt, HERKUNFT.txt)
+      (2.0/bau/mbedtls-ps5/LICENSE_mbedTLS.txt, HERKUNFT.txt)
     - NEU in 1.1 / new in 1.1: Zertifikatsliste von Mozilla / Mozilla CA
       certificate list (Mozilla Public License 2.0), eingebettet / embedded
-      (1.9/bau/mbedtls-ps5/ca-bundle.crt)
+      (2.0/bau/mbedtls-ps5/ca-bundle.crt)
     - NEU in 1.1 / new in 1.1: Schrift Inter / Inter font (SIL Open Font
-      License 1.1, 1.9/app/bilder_11/LICENSE_Inter_OFL.txt)
-  Bauen / build: 1.9/app/bauen.sh, dann / then 1.9/start/bauen_release.sh
+      License 1.1, 2.0/app/bilder_11/LICENSE_Inter_OFL.txt)
+    - NEU in 2.0 / new in 2.0: ps5-opengl 1.0.2 (GPL-3.0-or-later) mit Mesa
+      26.2.0 (überwiegend / mostly MIT), OpenGNM PSBC und / and OpenGNM
+      (MIT), SPIRV-Headers und / and Vulkan-Headers (Khronos, MIT /
+      Apache-2.0) - Zeichnen mit dem Grafikchip der PS5 / drawing with the
+      PS5's graphics chip (Lizenztexte / license texts: LICENSES/ und / and
+      THIRD_PARTY_NOTICES.md in ps5-opengl; Quellen / sources:
+      github.com/BlackBearRevived/ps5-opengl, Tag v1.0.2)
+    - NEU in 2.0 / new in 2.0: ps5-homebrew-ui und / and Native app
+      boilerplate (GPL-3.0-or-later) - Gerüst der App / app framework
+    - NEU in 2.0 / new in 2.0: bcdec (Sergii Kudlai, MIT oder gemeinfrei /
+      MIT or public domain) - Startbilder der Spiele / game start pictures
+    - NEU in 2.0 / new in 2.0: jxrlib (Microsoft, BSD-2-Clause) -
+      Vorschaubilder von HDR-Aufnahmen / previews of HDR captures
+      (2.0/fremd/jxrlib/LICENSE, Änderungen / changes in LIESMICH.txt)
+    - Das Entpacken der Startdatei (LZMA) ist eigener Code nach der
+      gemeinfreien Beschreibung von Igor Pavlov / unpacking the start file
+      (LZMA) is own code based on Igor Pavlov's public domain specification
+  Bauen / build: 2.0/app/bauen.sh, dann / then 2.0/start/bauen_release.sh
 
 PS2EXE (Quellcode/powershell-1.0.3/bauen/ps2exe.ps1 - nur die alte PowerShell-
 Fassung 1.0.3 / only the old PowerShell version 1.0.3)

@@ -1,4 +1,4 @@
-﻿PS5 CLEANUP 1.9 de da_Chris86
+﻿PS5 CLEANUP 2.0 de da_Chris86
 =============================
 
 Deja una PS5 con jailbreak como recién configurada, sin reinstalar y sin
@@ -8,12 +8,12 @@ modelos de PS5 (PS5, Slim, Pro, con unidad de disco o Digital Edition).
 
 ¿QUÉ ARCHIVO ES CUÁL? - ¡LÉELO PRIMERO!
 ---------------------------------------
-  ps5cleanup_v1.9.elf ...... la app para la PS5. Arranca en MODO PRUEBA
+  ps5cleanup_v2.0.elf ...... la app para la PS5. Arranca en MODO PRUEBA
                             ("MODO PRUEBA" arriba): lo muestra todo y no
                             elimina nada. Solo elimina cuando desactivas
                             el modo de prueba en Opciones Y confirmas la
                             eliminación de forma expresa.
-  PS5Cleanup_App_1.9.zip ... OPCIONAL, descarga aparte: PS5 Cleanup como
+  PS5Cleanup_App_2.0.zip ... OPCIONAL, descarga aparte: PS5 Cleanup como
                             app con su propio icono en Multimedia (necesita
                             ShadowMount+). La app lleva el ELF dentro:
                             basta con tocar el icono y arranca PS5 Cleanup
@@ -29,12 +29,11 @@ IMPORTANTE: NADA DE "RECONSTRUIR BASE DE DATOS"
   volver a instalarlos. Con PS5 Cleanup la reconstrucción no hace falta.
 - NUNCA elijas "Restablecer PS5" ni "Restablecer PS5 (reinstalar el
   software del sistema)" (en España: "Restaurar PS5").
-- Mejor resultado: reinicia la PS5, carga solo tu jailbreak e inicia PS5
-  Cleanup - sin ShadowMount, Kraken Mount ni otros payloads de tu
-  autoloader. PS5 Cleanup cierra él mismo los programas en ejecución
-  antes de eliminar, pero si ShadowMount no se detiene a tiempo, todo lo
-  que afecta a ShadowMount se queda intacto por seguridad. No es un
-  error: reinicia y vuelve a eliminar.
+- Mejor resultado: reinicia la PS5, carga tu jailbreak e inicia PS5
+  Cleanup. PS5 Cleanup cierra él mismo los programas en ejecución antes de
+  eliminar. Si ShadowMount no se detiene a tiempo, todo lo que afecta a
+  ShadowMount se queda intacto por seguridad. No es un error: reinicia y
+  vuelve a eliminar.
 
 DOS FORMAS
   - Elegir yo mismo: marcas entradas sueltas. Si un juego o una herramienta
@@ -52,12 +51,12 @@ DOS FORMAS
     cuánto espacio queda libre después. Los iconos cuyo juego se queda en
     otra unidad se cuentan aparte.
 
-PROBADO: la 1.9 en dos PS5 Pro: CFI-7121 con firmware 13.60 y CFI-7021 con
-firmware 12.00. Según los comentarios recibidos, PS5 Cleanup funciona con
-firmware 4.03 a 13.60.
-El firmware de 14.00 a 14.22 aún no está probado. Ahí PS5 Cleanup solo
-revisa y hace copias; eliminar, restaurar y desinstalar llegarán con una
-actualización. En 14.23 y posteriores PS5 Cleanup aún no se inicia.
+PROBADO: la 2.0 en cuatro PS5 Pro: CFI-7021 con firmware 12.00 y CFI-7121
+con firmware 13.60, 14.23 y 14.42. Según los comentarios recibidos, PS5
+Cleanup funciona desde el firmware 4.03. En el firmware 14.xx hace falta
+kstuff; para la app, también ShadowMount+. El firmware posterior a 14.42
+aún no está probado: ahí PS5 Cleanup solo revisa y hace copias; eliminar,
+restaurar y desinstalar llegarán con una actualización.
 
 COMENTARIOS
   Al final PS5 Cleanup pregunta brevemente si todo funcionó. Es opcional,
@@ -73,7 +72,7 @@ COMENTARIOS
 
 CÓMO SE USA (app para la PS5, directamente en la PS5)
 -----------------------------------------------------
-1. Carga tu jailbreak y arranca ps5cleanup_v1.9.elf con tu cargador de
+1. Carga tu jailbreak y arranca ps5cleanup_v2.0.elf con tu cargador de
    payloads o con el Payload Manager. No hace falta unidad USB: si hay una
    conectada, el registro se guarda allí.
    En el Payload Manager también funciona como fuente propia: Settings ->
@@ -82,13 +81,15 @@ CÓMO SE USA (app para la PS5, directamente en la PS5)
 2. En el primer arranque aparece el icono "PS5 Cleanup". La pantalla de
    inicio muestra de un vistazo la consola, el emparejamiento de la
    unidad de disco y el jailbreak.
-3. X = "Analizar". Después ves todas las áreas con su tamaño. El modo de
-   prueba está activado, no se elimina nada. Si la lista es correcta,
-   desactiva el modo de prueba en Opciones.
-4. X = "Elegir yo mismo": marca entradas y luego Cuadrado = "Continuar
-   para eliminar". La pantalla "Confirmar" muestra a la izquierda lo que
-   se elimina y a la derecha lo que se queda en cualquier caso. Para
-   eliminar, mantén presionado X durante 2 segundos (soltar cancela).
+3. X = "Analizar". Después ves tres pestañas con su tamaño: Juegos,
+   Multimedia y Más. El modo de prueba está activado, no se elimina nada.
+   Si todo es correcto, desactiva el modo de prueba en Opciones.
+4. X = "Elegir yo mismo": cada juego y cada app es un icono. X lo abre y
+   muestra todo lo que le pertenece. Marca ahí lo que quieras quitar y
+   luego Cuadrado = "Continuar para eliminar". La pantalla "Confirmar"
+   muestra a la izquierda lo que se elimina y a la derecha lo que se queda
+   en cualquier caso. Para eliminar, mantén presionado X durante 2
+   segundos (soltar cancela).
    O Triángulo = "Limpiar todo": añade el M.2 con X,
    escribe ELIMINAR con Triángulo y luego Triángulo =
    "Limpiar".
@@ -101,16 +102,17 @@ CÓMO SE USA (app para la PS5, directamente en la PS5)
    reconstruyas la base de datos (ver arriba).
 
 BOTONES
-  X ................ elegir, marcar, confirmar
+  X ................ abrir un icono, marcar, confirmar
   Círculo .......... atrás; en la pantalla de inicio mantener = salir
-  Triángulo ........ "Limpiar todo"; en la lista: todo sí/no
+  Triángulo ........ "Limpiar todo"; en la vista general: todo sí/no; en
+                     un icono abierto: elegir todo lo suyo
   Cuadrado ......... idioma (pantalla de inicio); en la selección:
                      "Continuar para eliminar"
-  L1 / R1 .......... cambiar de área (juegos, apps, datos guardados ...);
-                     en la pantalla de inicio tras analizar R1 =
-                     "Analizar de nuevo"
+  L1 / R1 .......... cambiar de pestaña (Juegos, Multimedia, Más); en la
+                     pantalla de inicio tras analizar R1 = "Analizar de
+                     nuevo"
   L2 / R2 .......... una página más
-  Derecha/Izquierda  entrar en un bloque (elegir partes) o volver a salir
+  Derecha/Izquierda  en un icono abierto: desplegar y plegar una fila
   Panel táctil ..... "Copia y restauración" (Backup),
                      desde casi cualquier pantalla (no mientras se
                      analiza/elimina ni en la pantalla de resultado)
@@ -133,7 +135,7 @@ CONTROL DESDE EL NAVEGADOR (en tu teléfono o PC)
   página también desaparece.
 
 COMO APP (opcional, con ShadowMount+)
-  1. Copia la carpeta PSCL00001 de PS5Cleanup_App_1.9.zip a
+  1. Copia la carpeta PSCL00001 de PS5Cleanup_App_2.0.zip a
      /data/homebrew/ en tu PS5 (FTP o gestor de archivos).
   2. ShadowMount+ añade el icono "PS5 Cleanup" en Multimedia.
      Para ello ShadowMount+ tiene que estar en marcha: si eliminaste
@@ -151,7 +153,7 @@ COMO APP (opcional, con ShadowMount+)
   cargador de ELF, el ELF de la app se queda antiguo y la app te dice
   qué hacer.
   Si el cargador de ELF no responde, el icono muestra "PS5 Cleanup no
-  iniciado". Entonces carga tú mismo ps5cleanup_v1.9.elf como siempre y
+  iniciado". Entonces carga tú mismo ps5cleanup_v2.0.elf como siempre y
   la app sigue sola. Si al tocar el icono la consola muestra
   "CE-107750-0", falta el permiso de inicio: pon los permisos de la
   carpeta PSCL00001 y de todo su contenido en 777 en tu programa de FTP,
@@ -162,13 +164,14 @@ COMO APP (opcional, con ShadowMount+)
   elige "Desinstalar PS5 Cleanup" en la app.
 
 DESINSTALAR
-  Solo en la app: Opciones, "Desinstalar PS5 Cleanup": quita PS5 Cleanup
-  en sí: el programa, el icono, la carpeta de inicio, la app con el ELF
-  dentro, sus propios datos y los registros del almacenamiento interno y
-  del M.2. Tus juegos y datos se quedan como están. Los registros de una
-  unidad USB nunca se tocan.
-  Si algo no se puede quitar, PS5 Cleanup sigue pudiéndose arrancar y
-  conserva sus registros, para que puedas ver qué pasó.
+  Con la app: Opciones, "Desinstalar PS5 Cleanup". Solo con el ELF: elige
+  "Quitar" al final de una eliminación. Ambos quitan PS5 Cleanup en sí: el
+  programa, el icono, la carpeta de inicio, la app con el ELF dentro, sus
+  propios datos y los registros del almacenamiento interno y del M.2. Tus
+  juegos y datos se quedan como están. Tus copias de seguridad también se
+  quedan, igual que los registros de una unidad USB. Si algo no se puede
+  quitar, PS5 Cleanup sigue pudiéndose arrancar y conserva sus registros,
+  para que puedas ver qué pasó.
 
 ACTUALIZACIONES
   Al arrancar, PS5 Cleanup comprueba si hay una versión nueva. Si la hay,
@@ -223,6 +226,165 @@ COPIA Y RESTAURACIÓN
     flecha derecha restauras la anterior en vez de la más reciente.
   - "Eliminar copia" elimina por completo la copia de esta PS5 - en la
     unidad USB y la M.2 -, solo tras preguntar.
+
+
+NOVEDADES EN 2.0
+----------------
+- Firmware de 14.00 a 14.42: PS5 Cleanup ahora revisa, elimina, hace
+  copias y restaura también ahí: como ELF, como app y en el navegador.
+  Hace falta kstuff; para la app, además, ShadowMount+.
+- Iconos en vez de una lista larga: todo está en tres pestañas: Juegos,
+  Multimedia y Más. Cada icono muestra imagen, nombre y tamaño. Al abrirlo
+  ves en una sola página lo que le pertenece: el juego con actualizaciones
+  y complementos, archivos de instalación, datos, imágenes y videos. Las
+  partidas y los trofeos tienen sus propios iconos en Más.
+- Fluido y nítido en 4K: la app dibuja ahora con el chip gráfico de la
+  PS5. De fondo aparece la imagen del juego que tienes seleccionado.
+- Imágenes y videos uno por uno: puedes ver cada captura con su miniatura
+  y elegirla por separado, divididas en capturas propias y capturas de
+  trofeos, también las capturas HDR.
+- Copias de un vistazo: si PS5 Cleanup está instalado como app, su icono
+  muestra de qué consola y de qué cuenta es cada copia, cuándo se hizo y
+  cuánto ocupa. X lleva directamente a restaurar.
+- Restaurar es más fácil: ya no tienes que iniciar un juego ni ganar un
+  trofeo para que vuelvan las partidas y los trofeos. Lo que falta lo crea
+  PS5 Cleanup. Solo la cuenta debe seguir en la PS5.
+- Juegos abiertos: si quieres eliminar o restaurar partidas o trofeos de
+  un juego que sigue abierto, PS5 Cleanup te lo dice antes y lo cierra él
+  mismo.
+
+Firmware 14.xx
+- Inicio en 14.00 a 14.42: también ahí la ELF muestra su propia imagen en
+  el televisor. Si la app está instalada y kstuff y ShadowMount+ están en
+  marcha, abre la app.
+- Sin kstuff aparece un aviso claro de lo que falta. En el navegador
+  puedes usar PS5 Cleanup igualmente.
+- Espera tras kstuff: en 14.xx, PS5 Cleanup espera hasta 55 s si kstuff se
+  acaba de cargar. De lo contrario, la consola puede bloquearse.
+- ElNino se reconoce como jailbreak y aparece en la barra de estado.
+- El firmware posterior a 14.42 aún no está probado. Ahí PS5 Cleanup solo
+  revisa y hace copias; eliminar y restaurar llegarán con una
+  actualización.
+- Trofeos de PS4 en 14.40 y 14.42: eliminar, copiar y restaurar funciona
+  también ahí (probado en 14.42). El resumen de trofeos de Sony sigue
+  cargando.
+
+La nueva interfaz
+- Igual en todas partes: televisor, app y navegador muestran los mismos
+  iconos. En el navegador ahora cambias el orden con un clic.
+- Iconos: los nombres largos ocupan hasta tres líneas para que reconozcas
+  cada juego al momento. Si no basta, el nombre se desplaza en el icono
+  seleccionado.
+- Icono abierto: lo que va junto es una sola fila que se abre con → y se
+  cierra con ←, por ejemplo todos los complementos o todos los archivos de
+  instalación de un juego.
+- Tarjeta de información: a la izquierda ves qué contiene la fila
+  seleccionada y qué pasa después de eliminarla, además de carpetas,
+  origen (ShadowMount, Store, disco o fPKG), identificador y cuenta.
+- Barra de estado: modelo, firmware, todas las unidades con su espacio
+  libre, el emparejamiento de la unidad y el jailbreak están siempre a la
+  vista.
+- Los programas sin icono propio aparecen uno por uno en Multimedia, con
+  la imagen del propio programa. Los programas de la memoria USB están
+  juntos en un icono.
+- Payload Manager: lo que ha descargado está en su icono. Lo que subiste
+  tú es una fila aparte, y PS5 Cleanup vuelve a preguntar antes de
+  eliminarlo.
+- Las copias de la base de datos de apps de Sony que un programa como
+  ps5-db-restore ha guardado en una carpeta aparecen una por una con su
+  fecha. Así no desaparecen por descuido junto con otro programa.
+- Nombres correctos: las partidas de juegos de PS5 que ya no están
+  instalados llevan ahora el nombre de su juego. Hasta ahora a veces solo
+  salía el identificador o incluso el nombre de otro juego.
+- Varias listas de trofeos: si un juego tiene más de una, como DRIVECLUB y
+  DRIVECLUB BIKES, cada una muestra su propia imagen.
+- Versión de PS4 y de PS5: si tienes las dos versiones de un juego, están
+  etiquetadas, también en sus imágenes y videos.
+- Archivos de instalación: PS5 Cleanup lee en el archivo PKG si es el
+  juego, una actualización o un complemento y lo muestra en el lugar
+  correcto.
+- Los restos van con su juego: carpetas de juego vacías, notas de la
+  sincronización con la nube, ajustes para compartir y datos de juegos en
+  discos USB estaban sueltos en "Otros". Ahora los encuentras en su juego.
+  Si de un juego no queda nada más, sus restos están en "Otros" en una
+  sola fila.
+- Progreso al analizar: el porcentaje y el tiempo restante siguen el
+  tiempo real en vez de dar saltos. Cada unidad muestra ahora su propio
+  avance, y un contador muestra cuántos tamaños se han contado ya.
+
+Copia y restauración
+- Carpetas que faltan: si en la PS5 faltan las carpetas de partidas o
+  trofeos, PS5 Cleanup ahora las crea. Antes tenías que iniciar el juego
+  una vez. Tus propias carpetas del SSD M.2 se copian, pero, como en la
+  1.9, no se ofrecen para restaurar. Si las necesitas, cópialas tú desde
+  la unidad.
+- Todo o nada: una partida, un conjunto de trofeos o una captura vuelve
+  completo, o todo queda como estaba. Aunque canceles a mitad, no queda
+  nada a medias.
+- Ver lo que vuelve: las capturas que ya no están en la PS5 muestran su
+  miniatura de la copia. Los juegos y las listas de trofeos también toman
+  su imagen de ahí.
+- La cuenta correcta: las capturas vuelven a la cuenta a la que
+  pertenecen. Si la cuenta de una copia no está en la consola, no vuelve
+  nada de esa cuenta, y la página lo dice. Si alguna vez reinstalas una
+  PS5: haz antes también la copia de seguridad propia de Sony y restáurala
+  primero. Sin ella, tu cuenta recibe un número interno nuevo y PS5
+  Cleanup 2.0 no puede restaurar los datos de esa cuenta.
+- Nombre e ID de cuenta en la copia: cada cuenta se guarda ahora con su
+  nombre y su ID de cuenta, también en el formato para el uso a distancia.
+  Así, tras configurar de nuevo la consola, sabes cuál era de quién. PS5
+  Cleanup solo lee el ID de cuenta y nunca lo cambia.
+- Aviso de copia: si está guardado exactamente ese estado, al eliminar se
+  indica que puedes restaurarlo.
+- Las copias de la 1.9 se pueden seguir usando. Para las imágenes y los
+  videos, todas las cuentas de la copia deben seguir en la PS5. Si la
+  copia no tiene partidas ni trofeos, sus imágenes y videos no vuelven:
+  haz una copia nueva con la 2.0.
+
+Privacidad
+- Registros: el número interno de tu cuenta y el identificador de tu
+  consola ya no aparecen en el archivo de registro. El nombre y el ID de
+  cuenta nunca estuvieron ahí.
+- Nombre e ID de cuenta: solo están en tu pantalla y en tu copia. Quien
+  tenga tu unidad puede leerlos ahí.
+
+Mejorado
+- Análisis más rápido: varias unidades se leen a la vez, y la mayoría de
+  los archivos de programa solo una vez.
+- App cerrada desde el menú PS: PS5 Cleanup termina entonces correctamente
+  y la próxima vez empieza desde el principio en vez de seguir donde
+  estaba.
+- Los tamaños aparecen ahora también en las filas bloqueadas.
+- Los comentarios se pueden enviar ahora también después de copiar y
+  restaurar.
+- Las instalaciones en curso no se tocan.
+- Nuevas apps reconocidas, por ejemplo Prospero Horizon, PartyLink y
+  BuzzCast. En Prospero Horizon, los mundos de Minecraft del perfil
+  principal aparecen uno por uno.
+- Siempre gratis: en las opciones está ahora la dirección de esta página.
+  Aquí PS5 Cleanup es siempre gratuito. Si pagaste por él en algún sitio,
+  no hacía falta.
+
+Corregido
+- Una carpeta ilegible detenía hasta ahora también todo lo demás. Ahora
+  solo se queda esa carpeta y el resto se elimina (#3005).
+- Juego abierto y trofeos: se podían eliminar los trofeos con el juego aún
+  abierto, y la partida se quedaba. Ahora el juego se cierra antes.
+- Un icono muerto se quedaba porque otros títulos tenían los mismos datos
+  de paquete (#2910).
+- Juegos ocultos: si habías ocultado un juego en la biblioteca, tras
+  eliminarlo quedaba un icono muerto. Ahora desaparece.
+- Juego de ShadowMount en marcha: PS5 Cleanup lo cierra ahora antes de
+  detener ShadowMount. Si el juego sigue montado aun así, la página de
+  resultados dice el motivo real (#3200).
+- La app no se abría sin kstuff y nada decía por qué. Ahora PS5 Cleanup lo
+  avisa antes (#3122).
+- "Analizar de nuevo" mostraba por un momento el porcentaje de la vez
+  anterior.
+- Singular y plural de imágenes y videos son ahora correctos en todos los
+  idiomas (#2859).
+- Memoria: analizar varias veces seguidas ocupaba cada vez más memoria.
+  Eso se acabó.
 
 
 NOVEDADES EN 1.9
@@ -649,22 +811,23 @@ o no se hace.
 
 QUÉ SE PUEDE QUITAR (tú eliges)
 -------------------------------
-[1] Juegos: en el SSD interno, el M.2 y el almacenamiento ampliado (disco
-    duro USB); se muestra la ubicación. El juego, la actualización y cada
-    DLC se pueden elegir por separado (el juego se lleva su actualización
-    y sus DLC). Las imágenes de disco de juegos y los archivos de juego
-    (.pkg) cuentan como juegos.
-[2] Apps: apps normales y herramientas homebrew: el icono y debajo sus
-    datos y su archivo ELF (también en la unidad USB)
-[3] Datos guardados
-[4] Trofeos
-[5] Fotos y videos
-[6] Otros: actualizaciones y complementos sin juego, restos de juegos
-    eliminados, informes de errores, archivos temporales, carpetas
-    desconocidas y todo aquello de lo que no se sabe con seguridad a quién
-    pertenece
-[7] Jailbreak: solo lo que tu jailbreak necesita para arrancar. Solo se
-    puede elegir entrada por entrada, nunca forma parte de "Limpiar todo".
+Todo está en tres pestañas; cada icono muestra imagen, nombre y tamaño.
+[1] Juegos - en el SSD interno, el M.2 y el almacenamiento ampliado (disco
+    duro USB); se muestra la ubicación. En el icono: el juego, las
+    actualizaciones y cada DLC se pueden elegir por separado (el juego se
+    lleva sus actualizaciones y sus DLC), archivos de instalación (.pkg),
+    datos, imágenes y videos.
+[2] Multimedia - apps normales y herramientas homebrew con sus datos y su
+    archivo ELF. Los programas sin icono propio aparecen debajo uno por
+    uno; los de la unidad USB, juntos en un icono.
+[3] Más - un icono para cada uno: partidas guardadas, trofeos, fotos y
+    videos sin juego, Otros (informes de errores, archivos temporales,
+    carpetas desconocidas y todo aquello de lo que no se sabe con
+    seguridad a quién pertenece) y Jailbreak (solo lo que tu jailbreak
+    necesita para arrancar; se elige entrada por entrada, nunca con
+    "Limpiar todo").
+Los restos de juegos eliminados están con su juego, en "Ya no está en la
+consola".
 Las áreas vacías no se muestran. Entradas fuera del SSD interno (M.2,
 almacenamiento ampliado, unidad USB): si hay alguna seleccionada, hay
 una confirmación aparte. Los archivos de una unidad USB solo se pueden
@@ -874,12 +1037,13 @@ Privacidad: qué guarda y qué envía PS5 Cleanup
   fecha y suma de comprobación de cada archivo de programa, los nombres
   de carpeta que menciona el programa, la versión de Kstuff-NG y una
   marca de la versión del programa, para que el siguiente análisis sea
-  más rápido) y tu copia de seguridad, si haces una. Ningún ajuste.
-  "Desinstalar" en la app (con el ELF solo, "Quitar" al final de la
-  eliminación) lo quita de la consola; los registros, la lista de notas
-  y la copia en la unidad USB se quedan, igual que una copia en el M.2.
-  La lista de notas aparece en la lista junto a PS5 Cleanup y se puede
-  eliminar allí; en el siguiente análisis se vuelve a crear.
+  más rápido) y tu copia de seguridad, si haces una (contiene también el
+  nombre y el ID de tus cuentas). Ningún ajuste. "Desinstalar" en la app
+  (con el ELF solo, "Quitar" al final de la eliminación) lo quita de la
+  consola; los registros, la lista de notas y la copia en la unidad USB
+  se quedan, igual que una copia en el M.2. La lista de notas aparece en
+  la lista junto a PS5 Cleanup y se puede eliminar allí; en el siguiente
+  análisis se vuelve a crear.
   - Aviso de actualización: al arrancar, PS5 Cleanup pregunta una vez a
     GitHub (api.github.com) por la última versión. Solo se envía esa
     petición; como al abrir cualquier sitio web, GitHub ve la dirección
@@ -969,7 +1133,7 @@ Idioma
   analizar). Salvo en alemán e inglés, el registro está en inglés.
 
 Archivos
-  ps5cleanup_v1.9.elf          la app para la PS5 (arranca en modo prueba)
+  ps5cleanup_v2.0.elf          la app para la PS5 (arranca en modo prueba)
   LEEME.txt                    esta guía (español)
   LEIAME.txt                   esta guía (portugués)
   README_EN.txt                esta guía (inglés)
@@ -984,9 +1148,11 @@ Archivos
   HINWEISE_LIZENZEN.txt        componentes de otros autores y la licencia
                                MIT de la antigua versión para Windows
                                (en alemán e inglés)
+  LIZENZ_ZUSATZ.txt            condiciones adicionales sobre nombre y origen
+                               (desde la 2.0)
   SHA256.txt                   sumas de comprobación de los archivos
   Descarga aparte (opcional):
-  PS5Cleanup_App_1.9.zip       la app con su propio icono, arranca PS5
+  PS5Cleanup_App_2.0.zip       la app con su propio icono, arranca PS5
                                Cleanup sola (ver COMO APP)
   El código fuente está en GitHub:
   https://github.com/xXBneutzerNameXx/PS5-Cleanup
@@ -1003,6 +1169,12 @@ Licencia: la app para la PS5 está bajo la GNU General Public License v3.0
 o posterior (GPL-3.0) - Copyright (c) 2026 da_Chris86. El código de la
 antigua versión para Windows está bajo la licencia MIT. Detalles y
 componentes de otros autores en HINWEISE_LIZENZEN.txt.
+
+PS5 Cleanup es gratis. Siempre lo tienes sin pagar en
+https://github.com/xXBneutzerNameXx/PS5-Cleanup - si pagaste por él en
+algún sitio, no hacía falta. Las versiones modificadas o compiladas por
+otros no se pueden presentar como versiones de da_Chris86
+(LIZENZ_ZUSATZ.txt).
 
 Desarrollado por da_Chris86 con Claude (Anthropic). Revisión de código
 independiente: Claude Code. La idea, los requisitos y las pruebas en la

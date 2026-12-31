@@ -1,0 +1,56 @@
+PS5 Cleanup – Zusatz zur Lizenz / additional terms
+Copyright (C) 2026 da_Chris86
+https://github.com/xXBneutzerNameXx/PS5-Cleanup
+
+DEUTSCH
+
+PS5 Cleanup ist kostenlos und freie Software unter der GNU General Public
+License, Version 3 oder später (LICENSE). Du darfst es benutzen, weitergeben,
+ändern und selbst bauen. Daran ändert dieser Zusatz nichts.
+
+Für den Code von da_Chris86 gelten ab Version 2.0 zusätzlich diese Bedingungen
+nach Abschnitt 7 der GPL-3.0. Teile anderer Entwickler (HINWEISE_LIZENZEN.txt)
+behalten ihre eigenen Lizenzen.
+
+1. Urheber nennen (7 b): Die Urhebervermerke im Quellcode und die Angabe
+   „da_Chris86“ als Entwickler in den mitgelieferten Unterlagen bleiben erhalten.
+2. Herkunft nicht verfälschen (7 c): Geänderte oder selbst gebaute Fassungen
+   dürfen nicht als Fassung von da_Chris86 ausgegeben werden. Sie müssen klar
+   als geändert erkennbar sein, zum Beispiel durch einen eigenen Namen oder den
+   Hinweis „Eigenbau – nicht von da_Chris86“.
+3. Keine Werbung mit dem Namen (7 d): Der Name da_Chris86 darf nicht zur
+   Werbung für andere Fassungen oder Angebote benutzt werden.
+4. Name und Logo (7 e): Diese Lizenz gibt keine Rechte am Namen „PS5 Cleanup“
+   und am Logo als Kennzeichen. Zu sagen, dass eine Fassung auf PS5 Cleanup von
+   da_Chris86 beruht, ist erlaubt.
+
+Wer PS5 Cleanup weitergibt, auch gegen Geld, muss nach der GPL den Quellcode
+und diese Lizenz mitgeben. Kostenlos gibt es PS5 Cleanup immer unter der
+Adresse oben.
+
+ENGLISH
+
+PS5 Cleanup is free of charge and free software under the GNU General Public
+License, version 3 or later (LICENSE). You may use, share, modify and build it
+yourself. These additional terms do not change that.
+
+From version 2.0 on, the following additional terms under section 7 of the
+GPL-3.0 apply to the code by da_Chris86. Parts by other developers
+(HINWEISE_LIZENZEN.txt) keep their own licenses.
+
+1. Attribution (7 b): The copyright notices in the source code and the
+   attribution to "da_Chris86" as the developer in the accompanying documents
+   must be preserved.
+2. No misrepresentation of origin (7 c): Modified or self-built versions must
+   not be presented as versions by da_Chris86. They must be clearly marked as
+   different from the original, for example by a name of their own or the notice
+   "Custom build – not by da_Chris86".
+3. No use of the name for publicity (7 d): The name da_Chris86 must not be used
+   to advertise other versions or offers.
+4. Name and logo (7 e): This license grants no trademark rights in the name
+   "PS5 Cleanup" or its logo. Stating that a version is based on PS5 Cleanup by
+   da_Chris86 is allowed.
+
+Under the GPL, anyone who passes on PS5 Cleanup, even for money, must include
+the source code and this license. PS5 Cleanup is always available free of
+charge at the address above.
