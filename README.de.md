@@ -8,9 +8,9 @@
 
 [![Version](https://img.shields.io/github/v/release/xXBneutzerNameXx/PS5-Cleanup?style=for-the-badge&label=Version&color=2f6fdf)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) [![Downloads](https://img.shields.io/github/downloads/xXBneutzerNameXx/PS5-Cleanup/total?style=for-the-badge&label=Downloads&color=1f7a3a)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases) [![Firmware](https://img.shields.io/badge/Firmware-4.03%20%E2%80%93%2014.42-444444?style=for-the-badge)](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-6e40c9?style=for-the-badge)](LICENSE)
 
-### [⬇️ PS5 Cleanup 2.0 herunterladen](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
+### [⬇️ PS5 Cleanup 2.1 herunterladen](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest)
 
-<sub>Eine Datei reicht: <code>ps5cleanup_v2.0.elf</code>. Freiwillig dazu die App mit eigener Kachel: <code>PS5Cleanup_App_2.0.zip</code>.</sub>
+<sub>Eine Datei reicht: <code>ps5cleanup_v2.1.elf</code>. Freiwillig dazu die App mit eigener Kachel: <code>PS5Cleanup_App_2.1.zip</code>.</sub>
 
 <sub>Läuft auf PS5, PS5 Slim und PS5 Pro mit Firmware 4.03 bis 14.42 – Details unter <a href="#kompatibilität">Kompatibilität</a>.</sub>
 
@@ -75,7 +75,7 @@ Beim Start ist der **Testmodus** an: Du kannst alles anschauen, gelöscht wird n
 
 | 🧹 Sauber | 🛡️ Sicher | 🎮 Am Fernseher oder im Browser |
 |---|---|---|
-| Kacheln, Apps und Spiele trägt Sony selbst aus – keine leeren Kacheln, kein Datenbank-Neuaufbau | Jailbreak-Einstiege und PS4-Spiele sind geschützt. Gelöscht wird erst nach deiner Bestätigung | Eigene Kachel, Bedienung mit dem Controller – oder im Browser am Handy oder PC. Die ELF braucht kein FTP und kein USB-Laufwerk |
+| Kacheln, Apps und Spiele trägt Sony selbst aus – keine leeren Kacheln, kein Datenbank-Neuaufbau | Systemsoftware, Konten und echte Lizenzen bleiben immer unangetastet. Spiele gehen nur, wenn du sie auswählst oder „Alles bereinigen“ nimmst. Gelöscht wird erst nach deiner Bestätigung | Eigene Kachel, Bedienung mit dem Controller – oder im Browser am Handy oder PC. Die ELF braucht kein FTP und kein USB-Laufwerk |
 | **📦 Eine Kachel pro Spiel und App** | **🧪 Testmodus** | **📱 Rückmeldung direkt aus der App** |
 | Öffnest du sie, siehst du alles, was dazugehört – zugeordnet nur mit Beleg, geraten wird nie | Die App startet im Testmodus: Sie zeigt alles wie beim echten Löschen und löscht nichts, bis du ihn ausschaltest | Mit Internet direkt von der PS5, sonst per QR-Code mit dem Handy – ohne Konto, ohne Passwörter |
 
@@ -102,7 +102,7 @@ Beim Start ist der **Testmodus** an: Du kannst alles anschauen, gelöscht wird n
 - **Kacheln verschwinden sauber** über Sonys eigenen Deinstallations-Dienst, **Bilder und Videos** über Sonys Löschdienst, **Spielstände** samt Eintrag in Sonys Spielstand-Liste
 - **M.2: jedes Spiel und jede Datei einzeln** – die Ordner selbst bleiben stehen, für die M.2 gibt es eine eigene Rückfrage
 - **ShadowMount-Spiele:** wahlweise nur die Kachel oder Spiel samt Kachel – ShadowMount+ wird vorher sauber angehalten
-- **Playden:** einzelne Steam-Spiele lassen sich gezielt entfernen – Spieldateien, Kachel und Eintrag in Playdens Spieleliste in einem Durchgang, Playden selbst bleibt installiert. Spiele, die nur noch in Playdens Liste stehen, werden ausgetragen. Die Spielstände stehen mit Bild und Namen unter Spielstände, auch von Spielen, die schon weg sind. Playdens eigene Daten sind rot markiert. Playden muss dafür geschlossen sein
+- **Playden:** einzelne Spiele (von Steam, GOG, Epic und EA sowie importierte) lassen sich gezielt entfernen – Spieldateien, Kachel und Eintrag in Playdens Spieleliste in einem Durchgang, Playden selbst bleibt installiert. Spiele, die nur noch in Playdens Liste stehen, werden ausgetragen. Die Spielstände stehen mit Bild und Namen unter Spielstände, auch von Spielen, die schon weg sind. Playdens eigene Daten sind rot markiert. Läuft Playden gerade, beendet PS5 Cleanup es vorher selbst
 - **Am Ende:** Ergebnisseite mit jedem Eintrag – ist alles weg: ✕ Neu starten (empfohlen) oder ○ Beenden; bleibt etwas übrig, steht der Grund direkt darunter: ✕ Noch einmal versuchen, △ Fehler melden oder ○ Beenden
 
 **🔎 Erkennen und zuordnen**
@@ -130,8 +130,8 @@ Beim Start ist der **Testmodus** an: Du kannst alles anschauen, gelöscht wird n
 ## So geht's
 
 1. **Starten – zwei Wege:**
-   - **ELF:** Jailbreak laden, `ps5cleanup_v2.0.elf` von der [Download-Seite](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) über den Payload-Lader oder den Payload Manager starten.
-   - **App (freiwillig):** den Ordner `PSCL00001` aus `PS5Cleanup_App_2.0.zip` nach `/data/homebrew/` auf die PS5 kopieren. ShadowMount+ trägt die Kachel unter Medien ein – danach genügt es, die Kachel anzutippen. Für ein Update die neuere ELF einmal aus dem Hauptordner des USB-Sticks oder über den Payload Manager laden – die App bringt sich selbst auf den neuen Stand.
+   - **ELF:** Jailbreak laden, `ps5cleanup_v2.1.elf` von der [Download-Seite](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/latest) über den Payload-Lader oder den Payload Manager starten.
+   - **App (freiwillig):** den Ordner `PSCL00001` aus `PS5Cleanup_App_2.1.zip` nach `/data/homebrew/` auf die PS5 kopieren. ShadowMount+ trägt die Kachel unter Medien ein – danach genügt es, die Kachel anzutippen. Für ein Update die neuere ELF einmal aus dem Hauptordner des USB-Sticks oder über den Payload Manager laden – die App bringt sich selbst auf den neuen Stand.
 
    Das Protokoll kommt auf ein eingestecktes USB-Laufwerk, sonst auf die PS5 (Ordner `/data/PS5-Cleanup-Logs`). Wer lieber am Handy oder PC bedient, öffnet dort im Browser die Adresse unten auf der Startseite.
 2. ✕ = **Nachschauen**, dann in Ruhe ansehen, was gefunden wurde. Die App ist im **Testmodus** und löscht nichts. Stimmt die Liste, den Testmodus in den Optionen ausschalten.
@@ -149,6 +149,23 @@ PS5 Cleanup erscheint dann mit Symbol in der Liste und lässt sich direkt starte
 > **Bestes Ergebnis:** PS5 neu starten, Jailbreak laden, PS5 Cleanup starten. PS5 Cleanup schließt laufende Programme vor dem Löschen selbst. Hält ShadowMount dabei nicht rechtzeitig an, bleibt zur Sicherheit alles unangetastet, was ShadowMount betrifft. Das ist kein Fehler – einfach neu starten und noch einmal löschen.
 
 Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
+
+<details>
+<summary><b>✨ Neu in 2.1 – nur Fehlerbehebungen</b> (zum Aufklappen)</summary>
+
+<br>
+
+- **PS4-Trophäen:** Sichern, Löschen und Zurückholen klappen jetzt auch, wenn die Zähler der PS5 nicht zu ihrer eigenen Liste passen. Was du anhakst, kommt zurück, auch wenn auf der PS5 schon Trophäen für das Spiel da sind. Das geht in jeder Reihenfolge, auch gemischt mit PS5-Trophäen und nachdem du alle gelöscht hast. Die Übersicht deiner PS4-Trophäen steht nicht mehr als eigener Punkt zur Auswahl: PS5 Cleanup hält sie beim Löschen und Zurückholen selbst passend. Ist sie schon beschädigt, fragt es nach dem Nachschauen, ob es sie reparieren soll. Die Trophäen selbst ändert es dabei nicht.
+- **Kacheln und Apps blieben stehen,** wenn die PS5 einmal langsam antwortete, Sonys Datenbank das Spiel noch an einer weiteren Stelle nannte oder der App-Ordner schon weg war. Jetzt gehen sie weg.
+- **Spiele über ps4mount:** PS5 Cleanup wartet jetzt lange genug, bis ps4mount beendet ist. War PS5 Cleanup als App offen, ließ sich ps4mount nie beenden, und die Spiele blieben stehen. Jetzt klappt das.
+- **Playden:** Spiele von GOG, Epic und EA sowie importierte Spiele lassen sich jetzt löschen wie Steam-Spiele. Antwortet Playden nicht sofort, fragt PS5 Cleanup nach, statt aufzugeben.
+- **Weniger bleibt liegen:** Lässt sich eine einzelne Datei nicht löschen, bleiben nur sie und die Ordner, in denen sie steckt. Alles andere geht weg. Hast du Spiele auf dem erweiterten Speicher, der M.2 oder USB angehakt, werden sie jetzt auch gelöscht, wenn ein anderes Programm gerade Spiele eingebunden hat. Bei „Alles bereinigen“ bleibt die M.2 wie immer unberührt, außer du nimmst sie ausdrücklich dazu. Programme im Hintergrund bekommen mehr Zeit, sich zu beenden.
+- **Große USB-Laufwerke:** Ordner mit vielen Tausend Dateien sind schneller durchgesehen. Auch mit einer großen Sicherung auf dem Laufwerk sind die Größen jetzt in Sekunden statt Minuten gezählt.
+- **Richtige Namen:** Spielstände und Reste gelöschter Spiele heißen jetzt wie in deiner Bibliothek und nicht mehr zum Beispiel „RebelSettings“.
+
+[Alle Änderungen in 2.1](https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/tag/v2.1)
+
+</details>
 
 <details>
 <summary><b>✨ Neu in 2.0 – Firmware 14.00 bis 14.42, Kacheln mit Bild, 4K mit dem Grafikchip</b> (zum Aufklappen)</summary>
@@ -171,16 +188,16 @@ Ausführliche Anleitung: [LIESMICH.txt](docs/LIESMICH.txt)
 
 ## Kompatibilität
 
-Version 2.0 wurde auf vier PS5 Pro getestet: CFI-7021 mit Firmware 12.00 und CFI-7121 mit Firmware 13.60, 14.23 und 14.42. Laut euren Rückmeldungen läuft PS5 Cleanup ab Firmware 4.03. Auf Firmware 14.xx ist kstuff nötig, für die App auch ShadowMount+. Firmware über 14.42 ist noch nicht geprüft: Dort schaut PS5 Cleanup nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update. Deine Konsole und Firmware kannst du im Bereich [Kompatibilität](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) melden.
+Version 2.1 wurde auf zwei PS5 Pro (CFI-7121) mit Firmware 13.60 und 14.42 getestet, 2.0 außerdem mit 12.00 und 14.23. Laut euren Rückmeldungen läuft PS5 Cleanup ab Firmware 4.03. Auf Firmware 14.xx ist kstuff nötig, für die App auch ShadowMount+. Firmware über 14.42 ist noch nicht geprüft: Dort schaut PS5 Cleanup nur nach und sichert – Löschen, Zurückholen und Deinstallieren kommen mit einem Update. Deine Konsole und Firmware kannst du im Bereich [Kompatibilität](https://github.com/xXBneutzerNameXx/PS5-Cleanup/discussions/categories/compatibility) melden.
 
 ## Hilfe bei Problemen
 
 | Was passiert | Was hilft |
 |---|---|
-| Die Kachel zeigt „PS5 Cleanup nicht gestartet“ | Der ELF-Loader des Jailbreaks (Port 9021) antwortet nicht. Jailbreak neu laden oder `ps5cleanup_v2.0.elf` selbst laden – die App verbindet sich danach von selbst. |
+| Die Kachel zeigt „PS5 Cleanup nicht gestartet“ | Der ELF-Loader des Jailbreaks (Port 9021) antwortet nicht. Jailbreak neu laden oder `ps5cleanup_v2.1.elf` selbst laden – die App verbindet sich danach von selbst. |
 | Der Payload Manager meldet „URL unreachable“ | Auf der PS5 fehlt die Namensauflösung, meist läuft nanoDNS nicht. |
 | Ein Eintrag bleibt übrig, weil er „gerade benutzt“ wird | Ein Spiel oder Programm hält die Daten noch fest, oft ein pausiertes Spiel. PS5 neu starten und den Eintrag noch einmal löschen. |
-| Playden-Spiele lassen sich nicht löschen | Playden muss dafür geschlossen sein. |
+| Playden-Spiele lassen sich nicht löschen | Playden richtet gerade ein Spiel ein. Lass es fertig werden und lösch dann noch einmal. |
 | Die Seite im Browser geht nicht auf | Die Adresse steht unten rechts auf der Startseite von PS5 Cleanup (meist Port 9100, sonst der nächste freie bis 9109). Handy oder PC müssen im selben Heimnetz sein. |
 | Einige Einträge bleiben „zur Sicherheit, weil ShadowMount noch aktiv war“ | ShadowMount hat nicht rechtzeitig angehalten – das ist kein Fehler. PS5 neu starten, ShadowMount (oder Kraken Mount) nicht laden, noch einmal löschen. |
 | Bilder oder Videos bleiben, laut Ergebnisseite ist das kein Fehler | Sony löscht Bilder und Videos nur, solange PS5 Cleanup am Fernseher geöffnet ist – nicht, wenn es nur im Hintergrund läuft (Bedienung im Browser). PS5 Cleanup über die Kachel öffnen und noch einmal löschen. |
@@ -241,20 +258,20 @@ Ausführlicher: über [Fehlerberichte](https://github.com/xXBneutzerNameXx/PS5-C
 
 | Ordner | Inhalt |
 |---|---|
-| `2.0/kern/` | Kern der PS5-App: Schutzliste, Suche, Löschen, Abläufe |
-| `2.0/app/` | Oberfläche am Fernseher (ps5-opengl, SDL2, DualSense), Bedienung im Browser (`fern.c`, `fern_seite.html`) und PS5-Anbindung (Sony-Deinstallation, Löschdienst, Spielstand-Liste); `app/ps5app/` baut die freiwillige App (PSCL00001) |
-| `2.0/start/` | `ps5cleanup.elf`: Start, eigene Kachel ohne App (PSCL00002), Hintergrundteil für Selbstentfernung und Neustart |
-| `2.0/db/` | Prüfung von Sonys Datenbanken (SQLite) |
-| `2.0/rueckmeldung/` | Handy-Seite für die Rückmeldung per QR-Code (Cloudflare Worker) |
-| `2.0/test/` | Tests am PC |
-| `2.0/fremd/` | Anleitung und Skript für die fremden Bibliotheken (PCRE2, cJSON, jxrlib …) |
+| `2.1/kern/` | Kern der PS5-App: Schutzliste, Suche, Löschen, Abläufe |
+| `2.1/app/` | Oberfläche am Fernseher (ps5-opengl, SDL2, DualSense), Bedienung im Browser (`fern.c`, `fern_seite.html`) und PS5-Anbindung (Sony-Deinstallation, Löschdienst, Spielstand-Liste); `app/ps5app/` baut die freiwillige App (PSCL00001) |
+| `2.1/start/` | `ps5cleanup.elf`: Start, eigene Kachel ohne App (PSCL00002), Hintergrundteil für Selbstentfernung und Neustart |
+| `2.1/db/` | Prüfung von Sonys Datenbanken (SQLite) |
+| `2.1/rueckmeldung/` | Handy-Seite für die Rückmeldung per QR-Code (Cloudflare Worker) |
+| `2.1/test/` | Tests am PC |
+| `2.1/fremd/` | Anleitung und Skript für die fremden Bibliotheken (PCRE2, cJSON, jxrlib …) |
 | `Quellcode/` | die frühere Windows-Fassung 1.0.6 (C#) – nicht mehr weiterentwickelt, die Tests am PC nutzen sie als Vergleich |
 
 </details>
 
 ## Lizenz
 
-Die PS5-App (`2.0/`, `ps5cleanup_v2.0.elf`, `PS5Cleanup_App_2.0.zip`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
+Die PS5-App (`2.1/`, `ps5cleanup_v2.1.elf`, `PS5Cleanup_App_2.1.zip`) steht unter der GPL-3.0 (oder später) – Copyright (c) 2026 da_Chris86. Der Code der bisherigen Windows-Fassung steht unter MIT. Lizenztext: [LICENSE](LICENSE). Bestandteile anderer Urheber: [HINWEISE_LIZENZEN.txt](docs/HINWEISE_LIZENZEN.txt).
 
 PS5 Cleanup ist kostenlos. Du bekommst es immer umsonst unter https://github.com/xXBneutzerNameXx/PS5-Cleanup – falls du irgendwo dafür bezahlt hast, war das nicht nötig. Geänderte oder selbst gebaute Fassungen dürfen nicht als Fassung von da_Chris86 ausgegeben werden ([LIZENZ_ZUSATZ.txt](docs/LIZENZ_ZUSATZ.txt)).
 

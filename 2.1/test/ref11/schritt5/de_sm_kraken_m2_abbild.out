@@ -1,0 +1,16 @@
+OK   F-129 Vorbedingung: Spiel auf der M.2 gefunden
+LOG: Halte ShadowMount an (sonst legt es die Kacheln sofort wieder an) ...
+LOG:   ShadowMount läuft nicht - die Spiele hat ein anderes Programm eingebunden.
+LOG: 
+LOG:  Darum bleibt diesmal nur unverändert, was gerade eingebunden ist (dazu Spiel-Abbilder) - alles andere wird gelöscht.
+LOG:  Empfehlung: die PS5 neu starten, nur den FTP-Server laden (kein Programm, das Spiele einbindet), dann nochmal löschen.
+LOG: 
+LOG: Lösche … (große Spiele können etwas dauern)
+LOG:   unverändert   M.2 - L.A. Noire (CUSA09172) - Spiel   (könnte gerade eingebunden sein - nichts gelöscht)
+LOG:   unverändert   M.2 - L.A. Noire (CUSA09172) - Update (Version 01.04)   (das Spiel bleibt - darum bleibt auch dieser Teil)
+LOG:   unverändert   M.2 - L.A. Noire (CUSA09172) - Zusatzinhalt: The Nicholson Electroplating Disaster   (das Spiel bleibt - darum bleibt auch dieser Teil)
+OK   Fall kraken_m2_abbild: als unverändert gezählt, nicht abgebrochen
+ERG Fall=kraken_m2_abbild gefragt=False weg=False abgebrochen=False Grund=ShadowMount läuft nicht - die Spiele hat ein anderes Programm eingebunden.
+OK   Fall kraken_m2_abbild: Rückfrage kommt nicht
+OK   Fall kraken_m2_abbild: nichts gelöscht
+FEHLERZAHL 0

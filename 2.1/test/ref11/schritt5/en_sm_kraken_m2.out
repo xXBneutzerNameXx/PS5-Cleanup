@@ -1,0 +1,17 @@
+OK   F-129 Vorbedingung: Spiel auf der M.2 gefunden
+LOG: Stopping ShadowMount (otherwise it recreates the tiles right away) ...
+LOG:   ShadowMount is not running - the games were mounted by another program.
+LOG: 
+LOG:  So only what is mounted right now stays unchanged this time (plus game images) - everything else is deleted.
+LOG:  Recommended: restart the PS5, load only the FTP server (no program that mounts games), then delete again.
+LOG: 
+LOG: Deleting ... (large games can take a while)
+LOG:   deleted   M.2 - L.A. Noire (CUSA09172) - game
+LOG:   deleted   M.2 - L.A. Noire (CUSA09172) - Update (Version 01.04)
+LOG:   deleted   M.2 - L.A. Noire (CUSA09172) - add-on: The Nicholson Electroplating Disaster
+LOG:   deleted   empty folder /mnt/ext1/user/addcont/CUSA09172
+LOG:   deleted   empty folder /user/appmeta/addcont/CUSA09172
+ERG Fall=kraken_m2 gefragt=False weg=True abgebrochen=False Grund=ShadowMount is not running - the games were mounted by another program.
+OK   Fall kraken_m2: Rückfrage kommt nicht
+OK   Fall kraken_m2: gelöscht
+FEHLERZAHL 0

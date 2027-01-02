@@ -1,0 +1,16 @@
+OK   F-134 Vorbedingung: einzelne Datei auf der M.2 gefunden
+  M.2 - PS5-Cleanup-Logs/ps5cleanup_log_2026-12-01_120000.txt | 1 /mnt/ext1/PS5-Cleanup-Logs/ps5cleanup_log_2026-12-01_120000.txt
+LOG: Halte ShadowMount an (sonst legt es die Kacheln sofort wieder an) ...
+LOG:   Die Stopp-Datei für ShadowMount ließ sich nicht anlegen.
+LOG: 
+LOG:  ShadowMount konnte nicht sicher angehalten werden. Läuft es noch, können
+LOG:  eingebundene Spieldaten beim Löschen beschädigt werden.
+LOG:  Darum bleibt diesmal alles unverändert, was ShadowMount betrifft (Spiele, Kacheln, Ordner auf M.2/USB, Abbilder, ShadowMounts Ordner).
+LOG:  Empfehlung: die PS5 neu starten, ShadowMount nicht laden, dann nochmal löschen.
+LOG: 
+LOG: Lösche … (große Spiele können etwas dauern)
+LOG:   gelöscht   M.2 - PS5-Cleanup-Logs/ps5cleanup_log_2026-12-01_120000.txt
+ERG Fall=stop_datei gefragt=False weg=True abgebrochen=False Grund=Die Stopp-Datei für ShadowMount ließ sich nicht anlegen.
+OK   Fall stop_datei: Rückfrage kommt nicht
+OK   Fall stop_datei: gelöscht
+FEHLERZAHL 0
