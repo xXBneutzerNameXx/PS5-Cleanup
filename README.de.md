@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **2.1 wurde am 2. Januar 2027 nachgebessert.** Wenn du 2.1 vor 22:00 Uhr (deutscher Zeit) geladen hast, lade sie bitte noch einmal herunter. PS5 Cleanup kann dir die neue Datei nicht selbst anbieten, weil die Versionsnummer gleich bleibt.
+> - Viele Bilder und Videos auf einmal zu löschen geht deutlich schneller und braucht viel weniger Arbeitsspeicher.
+> - Ein leerer Ordner, den die PS5 erst nach einem Neustart freigibt, wird nicht mehr als Fehler gemeldet (#4365).
+> - Neue Apps werden erkannt. Teilen sich zwei Apps einen Ordner und du löschst nur eine davon, bleibt der Ordner.
+
 <div align="center">
 
 [Auf einen Blick](#auf-einen-blick) · [So geht's](#so-gehts) · [Rückmeldung](#rückmeldungen) · [Community](#community)

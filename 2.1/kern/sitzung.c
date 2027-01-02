@@ -187,6 +187,9 @@ long long s_groesse_holen(sitzung *s, const char *pfad, datei *e)
     return g;
 }
 /* KeinOrdner: true = es gibt hier wirklich keinen Ordner */
+/* F-147: nur hier räumt Sonys Löschdienst nach seiner Antwort noch weg. Überall sonst bleibt "eben da, jetzt nicht lesbar" ein Fehler - auf einem Laufwerk, das gerade
+ * abgezogen oder ausgehängt wird, hieße es sonst "gelöscht", obwohl alles noch darauf liegt (Code-Prüfung 830 Nr. 1) */
+static bool sony_raeumt(const char *pfad) { return strncmp(pfad, "/user/av_contents/", 18) == 0; }
 static bool kein_ordner(sitzung *s, const char *pfad)
 {
     if (strcmp(pfad, "/") == 0 || pfad[0] == 0) return false;
@@ -194,7 +197,8 @@ static bool kein_ordner(sitzung *s, const char *pfad)
     antwort a = cwd(s, eltern);
     if (a.code >= 400) return a.code == 550 && kein_ordner(s, eltern);
     bool ordner = false; int r = liste_hat(s, eltern, name, true, &ordner);   /* NEU 1.2: Liste in eigenem Speicher */
-    if (r < 0) return false;                          /* nicht lesbar: nicht "gibt es nicht" annehmen */
+    /* nicht lesbar: nicht "gibt es nicht" annehmen - außer der Ordner darüber ist zwischen den beiden Blicken selbst verschwunden (F-147) */
+    if (r < 0) { if (!sony_raeumt(pfad)) return false; a = cwd(s, eltern); return a.code == 550 && kein_ordner(s, eltern); }
     return r == 1 ? !ordner : true;
 }
 
@@ -253,6 +257,7 @@ dliste *s_liste(sitzung *s, const char *pfad, bool streng)
     }
     kdliste *l = daten_liste(s, pfad);
     if (!l) {
+        if (streng && sony_raeumt(pfad) && (a = cwd(s, pfad)).code == 550 && kein_ordner(s, pfad)) return NULL;   /* F-147: zwischen den beiden Blicken verschwunden */
         if (streng) wirf(AUSN_IO, VERB(s->a, T("Ordner ", "Folder "), pfad,
                      T(" konnte nicht vollständig gelesen werden – bitte nochmal verbinden.", " could not be read completely – please connect again.")));
         return NULL;
@@ -285,7 +290,12 @@ bool s_existiert(sitzung *s, const char *pfad)
     }
     if (a.code >= 400) wirf(AUSN_FEHLER, VERB(s->a, T("PS5 meldet beim Prüfen von ", "PS5 reports when checking "), pfad, " : ", a.text));
     int r = liste_hat(s, eltern, name, false, NULL);   /* NEU 1.2: Liste in eigenem Speicher; alle Zeilen, auch "." und Steuerzeichen */
-    if (r < 0) wirf(AUSN_FEHLER, VERB(s->a, T("Ordner ", "Folder "), eltern, T(" konnte nicht gelesen werden", " could not be read")));
+    if (r < 0) {
+        /* F-147 (.44, 02.01.2027, 3 von 1.775 Aufnahmen): eben war der Ordner noch da, beim Lesen nicht mehr - Sonys Löschdienst räumt ihn kurz nach seiner Antwort weg.
+         * Das ist ein klares "gibt es nicht" und kein Fehler. Ist er noch da und nur nicht lesbar, bleibt es beim Abbruch */
+        if (sony_raeumt(pfad)) { a = cwd(s, eltern); if (a.code == 550 && kein_ordner(s, eltern)) return false; }
+        wirf(AUSN_FEHLER, VERB(s->a, T("Ordner ", "Folder "), eltern, T(" konnte nicht gelesen werden", " could not be read")));
+    }
     return r == 1;
 }
 

@@ -253,7 +253,7 @@ static int cd_rufe(void *f, const void *arg, int ms, int *e)
     pthread_t th;
     if (pthread_create(&th, NULL, cd_faden, au)) { free(au); *e = -1; return 1; }
     pthread_detach(th);
-    for (int i = 0; i < ms / 100 && !au->fertig; i++) usleep(100000);
+    for (int i = 0; i < ms / 10 && !au->fertig; i++) usleep(10000);   /* F-146: bis zur ersten 2.1 100 ms - Sony antwortet nach etwa 70 */
     if (!au->fertig) { cd_gestoert = 1; return 0; }
     *e = au->e; free(au);
     return 1;

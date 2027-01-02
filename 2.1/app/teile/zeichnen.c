@@ -7,7 +7,7 @@
  * (Fokus, Listen, Texte), läuft unverändert. NEU 2.0 (27.12.2026): auch das Malen der Buchstaben, Kachelbilder, Symbole, Kreise und Striche
  * fällt weg - die Übersicht mit 30 Kacheln kostete sonst 15 ms je Tastendruck, die niemand sieht.
  * Nicht in der PC-Vorschau; in Testfassungen mit Bildschirmbildern (MITSCHNITT) wird nur für ein fälliges Bild ganz gemalt (ms_malen). */
-#if defined(HINTERGRUND) && !defined(MITSCHNITT) && !defined(VORSCHAU)
+#if defined(HINTERGRUND) && !defined(MITSCHNITT)   /* auch am PC: test/kern/lauf_viele.sh baut den Hintergrundteil (F-143) */
 #define NUR_LOGIK 1
 #elif defined(HINTERGRUND) && defined(MITSCHNITT) && !defined(VORSCHAU)
 /* 2.0 (Messung .43 27.12.2026): die Testfassung mit Mitschnitt malte das unsichtbare Bild bei jeder Änderung ganz (Mittel 42 ms statt 7 ms) und

@@ -27,5 +27,23 @@ for i in range(n):
 # 130 MB bei 7.868 Einträgen (gemessen: höchstens 116, zwei Nachschauen direkt hintereinander) - die eigene Bremse des Programms greift bei 150
 python3 -I $KK/test/kern/test_viele.py $B/hg $T/w $T $KK/test/kern/test_abbruch_asan.py $N ${GRENZE:-130}; RC=$?
 [ "$RC" = 0 ] && rm -rf $T   # viele Tausend kleine Dateien
+# NEU 02.01.2027 (F-143): viele Aufnahmen mit Sonys Vorschaubild (1920 x 1080, ein Bild, viele Namen) - eigener Baum, als Hintergrundteil gebaut wie auf der PS5
+T2=$HOME/ps5c-test/viele_bilder; rm -rf $T2; mkdir -p $T2 $B/o2; rm -f $B/o2/*.o
+F2="$F -DHINTERGRUND"; printf '%s\n' $Q | xargs -P 8 -I{} bash -c 'gcc -c '"$F2"' {} -o '$B'/o2/$(basename {} .c)_$(echo {} | md5sum | cut -c1-6).o' || { echo "FAIL BAU (Hintergrundteil) FEHLGESCHLAGEN"; exit 1; }
+gcc $B/o2/*.o -L$KK/bau/pcre2-pc/lib -lpcre2-8 -lpthread -lm -ldl $(pkg-config --libs sdl2) -o $B/hg2 || { echo "FAIL BINDEN (Hintergrundteil) FEHLGESCHLAGEN"; exit 1; }
+cp -r $KK/test/ref105/root9 $T2/w; mkdir -p $T2/w/mnt/usb0
+python3 -I -c "
+import os,sys,shutil
+w=sys.argv[1]; n=int(sys.argv[2]); v=w+'/../vorschau.jpeg'; shutil.copyfile(sys.argv[3],v)   # Rauschen, 1920 x 1080 - keine echte Aufnahme
+for i in range(n):
+    p=f'/photo/NPXS40087/PPSA7{i%30:04d}/{i%40:03x}'; x=f'20261201_{i:06d}_{i:08d}.png'
+    for q in ('/user/av_contents','/user/av_contents/thumbnails'): os.makedirs(w+q+p,exist_ok=True)
+    open(w+'/user/av_contents'+p+'/'+x,'wb').write(b'bild%d'%i); os.link(v,w+'/user/av_contents/thumbnails'+p+'/'+x+'.jpeg')
+" $T2/w ${BILDER:-800} $KK/test/kern/vorschau_1920.jpeg
+python3 -I $KK/test/kern/test_viele_bilder.py $B/hg2 $T2/w $T2 $KK/test/kern/test_abbruch_asan.py ${BILDER:-800} ${ZUWACHS:-45}; R2=$?
+[ "$R2" = 0 ] && rm -rf $T2; [ "$RC" = 0 ] && RC=$R2
+# NEU 02.01.2027 (F-147): Sony räumt erst kurz nach seiner Antwort auf - mit und ohne Puffer kein falscher Fehler
+for v in ohne mit; do T3=$HOME/ps5c-test/viele_puffer_$v; rm -rf $T3; mkdir -p $T3; cp -r $KK/test/ref105/root9 $T3/w; mkdir -p $T3/w/mnt/usb0
+  python3 -I $KK/test/kern/test_aufn_puffer.py $B/hg2 $T3/w $T3 $KK/test/kern/test_abbruch_asan.py ${PUFFER_N:-300} $v; R3=$?; [ "$R3" = 0 ] && rm -rf $T3; [ "$RC" = 0 ] && RC=$R3; done
 date "+%Y-%m-%d %H:%M:%S FERTIG"
 exit $RC

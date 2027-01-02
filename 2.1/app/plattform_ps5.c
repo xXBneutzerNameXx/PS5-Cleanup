@@ -1152,7 +1152,7 @@ static int cd_rufe(void *f, const void *arg, int ms, int *e)
     pthread_t th;
     if (pthread_create(&th, NULL, cd_faden, au)) { free(au); *e = -1; return 1; }
     pthread_detach(th);
-    for (int i = 0; i < ms / 100 && !au->fertig; i++) sony_warte(100);
+    for (int i = 0; i < ms / 10 && !au->fertig; i++) sony_warte(10);   /* F-146: bis 2.1 in Schritten von 100 ms */
     if (!au->fertig) { cd_gestoert = 1; klog_printf("PS5 Cleanup: Sonys Löschdienst (Mediengalerie) - keine Antwort nach %d ms\n", ms); return 0; }
     *e = au->e; free(au);
     return 1;
@@ -1263,12 +1263,14 @@ static antwort medium_loeschen(arena *a, const char *pfad, bool nur_pruefen)
     for (int s = 0; s < 30; s++) {                 /* Sony löscht danach selbst (PS5-Test: unter 1 s) */
         bool rest = false;
         for (int i = 0; i < 4; i++) if (warten[i] && da_lstat(beg[i])) rest = true;
-        if (!rest) return sony_antwort(a, 200, "200 OK");
+        if (!rest) { zugriff_medium_ausklingen(pfad, a_fmt(a, "/user/av_contents/thumbnails/%s", pfad + 18), 400); return sony_antwort(a, 200, "200 OK"); }   /* F-147: .ext und der Ordner gehen erst danach */
         /* NEU 2.1 (F-102, Rückmeldung #3818: 8 von 108 Videos, rund 2 GB): Sony nahm an und strich die Aufnahme aus seiner Liste, ließ die Dateien aber liegen -
          * 60 s Warten je Video, "teilweise entfernt", und erst ein zweites Löschen räumte sie weg (#3820: 0x809D5005 = steht nicht in Sonys Liste). Das macht
          * PS5 Cleanup jetzt gleich selbst: nach 10 s noch einmal fragen; kennt Sony die Aufnahme nicht mehr, löscht es den Rest. */
         if (s == 9) { int e2 = 0; if (medium_sony(a, pfad, &e2, &na) && (unsigned)e2 == 0x809D5005u && medium_selbst(a, pfad, beg, warten)) return sony_antwort(a, 200, "200 OK"); }   /* kommt die zweite Frage nicht durch, gilt weiter: Sony hat angenommen (Prüfung 805 Nr. 3) */
-        sony_warte(1000);
+        /* F-146 (.44 02.01.2027 19:31, Mitschrift auf die Millisekunde): die Datei ist oft erst wenige Millisekunden nach Sonys Antwort weg - hier schlief PS5 Cleanup dann
+         * eine ganze Sekunde, bei etwa jeder zweiten Aufnahme (1.834 Aufnahmen: 20 Minuten). Jetzt alle 20 ms nachsehen, zusammen weiter eine Sekunde */
+        for (int q = 0; q < 50; q++) { sony_warte(20); bool da = false; for (int i = 0; i < 4 && !da; i++) if (warten[i] && da_lstat(beg[i])) da = true; if (!da) break; }
     }
     sony_log(SP_EN ? "Media Gallery: %s - Sony accepted, but something is still there after 30 s" : "Mediengalerie: %s - Sony hat angenommen, nach 30 s ist aber noch etwas da", pfad);
     return sony_antwort_art(a, 551, SA("551 Sony hat angenommen, nach 30 s ist die Aufnahme aber noch nicht ganz weg - Sony löscht evtl. noch", "551 Sony accepted, but after 30 s the capture is not completely gone - Sony may still be deleting"), ANTW_ANGENOMMEN);

@@ -24,7 +24,7 @@ TURNSTILE_SITEKEY = "0x4AAAAAAFydoTstizvqgD8b"
 # Neueste veröffentlichte Version von PS5 Cleanup. Steht im QR-Link eine ältere Version,
 # zeigt die Seite oben „Es gibt eine neuere Version“ mit Link zu GitHub (Releases).
 # Bei jeder Veröffentlichung hier hochsetzen und neu hochladen: npx wrangler deploy
-NEUESTE_VERSION = "2.0"
+NEUESTE_VERSION = "2.1"
 
 # NEU 1.4: stündlich (Minute 7) die gesammelten 👍 an Home Assistant schicken (nur wenn welche da sind)
 [triggers]

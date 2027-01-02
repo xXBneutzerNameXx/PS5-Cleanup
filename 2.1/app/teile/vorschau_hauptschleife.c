@@ -283,6 +283,7 @@ static int programm(void)
 #endif
     A.sichtbar = spiele_sichtbar;   /* NEU 2.1 (F-126) */
     A.vor_loeschen = vor_dem_loeschen; A.vor_loeschen_ctx = NULL;   /* 02.11.2026: nur noch das Protokoll - keine Datenbank-Sicherung */
+    fern_speicher_belegt = basis_speicher_belegt;   /* F-143: die Bilder für Browser und TV-App zählen zur Speichergrenze */
     plattform_md_bereit = hg_md_bereit; plattform_md_auftrag = hg_md_auftrag;   /* NEU 1.3 (Plan S5): nur die Fassung HINTERGRUND fragt danach (plattform_ps5.c) */
     plattform_meldung = ui_meldung;   /* NEU 1.0.7: jeder Schritt der Sony-Deinstallation ins Protokoll */
 #ifdef PRUEFLAUF

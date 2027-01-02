@@ -230,7 +230,7 @@ int main(int argc, char **argv)
         #define BEI(f, id) ((f) && (f)->ToolKachel && (f)->ToolKachel->KachelId && !strcmp((f)->ToolKachel->KachelId, id))
         pruefe(BEI(n6[EK], "PPSA99879") && kern_ampel(n6[EK]) == AMPEL_ROT && !n6[EK]->Wahl, a_fmt(A0, "Exiled Kingdoms Recompiled: /data/ek-java steht bei der App, rot (%s)", z(n6[EK])));
         pruefe(n6[JEK] && strstr(z(n6[JEK]), "Exiled Kingdoms Recompiled"), a_fmt(A0, "loses Protokoll JEK004-*.log: Name der App (%s)", z(n6[JEK])));
-        pruefe(n6[TRI] && kern_ampel(n6[TRI]) == AMPEL_ROT && strstr(z(n6[TRI]), "Majora's Mask 3D Recompiled"), a_fmt(A0, "/data/triaevum ohne Kachel: Name und rot (%s)", z(n6[TRI])));
+        pruefe(n6[TRI] && kern_ampel(n6[TRI]) == AMPEL_ROT && strstr(z(n6[TRI]), "Majora's Mask 3D") && strstr(z(n6[TRI]), "Ocarina of Time 3D"), a_fmt(A0, "/data/triaevum ohne Kachel: Name und rot (%s)", z(n6[TRI])));
         pruefe(n6[FRU] && kern_ampel(n6[FRU]) == AMPEL_ROT && strstr(z(n6[FRU]), "FruityStation"), a_fmt(A0, "/data/fruitystation ohne Kachel: Name und rot (%s)", z(n6[FRU])));
         pruefe(BEI(n6[SW], "PPSA99420"), a_fmt(A0, "/data/switchstore steht beim installierten alten Switch Store (%s)", z(n6[SW])));
         pruefe(BEI(n6[SWC], "PPSA99420"), a_fmt(A0, "switchstore.conf steht auch beim Switch Store (%s)", z(n6[SWC])));

@@ -246,10 +246,24 @@ static const app_daten APP_DATEN[] = {
      * mit neuer Nummer, ActionSTORE (DoctorXGR, Nachfolger aller vier Läden): /data/actionstore. Nicht nötig: TyzenTube (legt alles im
      * eigenen Speicher der App ab, /download0/hui), TeW (Quelltext nicht öffentlich, nennt keinen Ordner) */
     { "PPSA99879", "Exiled Kingdoms Recompiled", "ek-java", TW("Spielstände und die Spieldateien aus deiner eigenen Kopie des Spiels", "saves and the game files from your own copy of the game") },
-    { "PPSA83150", "Majora's Mask 3D Recompiled", "triaevum", TW("Spielstände und die Spieldateien aus deiner eigenen Kopie des Spiels", "saves and the game files from your own copy of the game") },
+    { "PPSA83150", "Majora's Mask 3D / Ocarina of Time 3D Recompiled", "triaevum", TW("Spielstände und die Spieldateien aus deiner eigenen Kopie des Spiels", "saves and the game files from your own copy of the game") },   /* zwei Apps, ein Ordner - siehe unten */
     { "FAKE20260", "FruityStation", "fruitystation", TW("deine gespeicherten Dateien", "your saved files") },
     { "PPSA99422", "ActionSTORE Switch", "switchstore", NULL, NULL },
     { "PPSA99425", "ActionSTORE", "actionstore", NULL, NULL },
+    /* NEU 2.1 (Wächter 02.01.2027, READMEs gelesen; da_Chris86 19:19 "das bitte noch hinzunehmen"). Ein " / " im Namen heißt: verschiedene Apps teilen sich den Ordner -
+     * sind beide installiert, gehört er keiner allein und geht nie mit nur einer weg (kennung_bilder.c, Schritt 1b).
+     * Ocarina of Time 3D (Aykoth): /data/triaevum/oot3d neben mm3d. Project Ura (ProjectUra/PS5_ProjectUra): der eigene Dump liegt in /data/longshot, dem Ordner von
+     * PS5 Longshot Plus, Spielstände und Einstellungen in /data/ura/player. PS5LM Strata (drix93/ps5-strata-lm): "shares /data/PS5LM/models" mit PS5LM Plus, dazu
+     * /data/ps5-drive. Lmkg TV (cptlamarca/lmkg-tv): /data/lmkg-tv, bis v1.4.1 mit der Nummer PPSA97801 */
+    { "PPSA83151", "Majora's Mask 3D / Ocarina of Time 3D Recompiled", "triaevum", TW("Spielstände und die Spieldateien aus deiner eigenen Kopie des Spiels", "saves and the game files from your own copy of the game") },
+    { "PPSA99198", "PS5 Longshot Plus / Project Ura", "longshot", TW("Spieldateien aus deinem eigenen Dump", "game files from your own dump") },
+    { "PPSA99796", "PS5 Longshot Plus / Project Ura", "longshot", TW("Spieldateien aus deinem eigenen Dump", "game files from your own dump") },
+    { "PPSA99796", "Project Ura", "ura", TW("Spielstände und die Spieldateien aus deiner eigenen Kopie des Spiels", "saves and the game files from your own copy of the game") },
+    { "PPSA99581", "PS5LM Plus / PS5LM Strata", "PS5LM", NULL, NULL },
+    { "PPSA99582", "PS5LM Plus / PS5LM Strata", "PS5LM", NULL, NULL },
+    { "PPSA99582", "PS5LM Strata", "ps5-drive", NULL, NULL },
+    { "PPSA74210", "Lmkg TV", "lmkg-tv", NULL, NULL },
+    { "PPSA97801", "Lmkg TV", "lmkg-tv", NULL, NULL },
     { NULL, NULL, NULL, NULL, NULL } };
 /* NEU 1.0.10 (da_Chris86 11.11.2026, universelle Erkennung): REZEPT der Programme ohne Kachel (ELF-Payloads, etaHEN-Plugins, lose eboot.bin).
  * Jedes Programm hat den Ordner, in den es schreibt, im Klartext in seiner Datei stehen ("/data/ps5upload/..."). rezept_payloads liest die
@@ -394,6 +408,7 @@ static const prog_daten PROG_DATEN[] = {
     /* NEU 2.0 (Wächter 28./29.12.2026): lose Dateien direkt in /data - Couchcord (src/main.cpp: Anmeldung bei Discord), ActionSTORE PS3 (Einstellungen) */
     { "(?i)^couchcord(-token\\.txt|-portal\\.txt|\\.log)$", "Couchcord", NULL, NULL },
     { "(?i)^ps3store\\.conf$", "ActionSTORE PS3", NULL, NULL },
+    { "(?i)^ura-llvm-test\\.log$", "Project Ura", NULL, NULL },   /* NEU 2.1 (Wächter 02.01.2027): README, Abschnitt STOPPED */
     { "(?i)^y2jb-installer$", "Y2JB Installer", NULL, NULL },                                 /* jamesst20/ps5-y2jb-installer src/paths.h */
     { "(?i)^\\.orbit-drive.*$", "Orbit Store", NULL, NULL },                                    /* orbit_store_v1.9.7.elf: ".orbit-drive", ".orbit-drive-%s.tmp" */
     { "(?i)^save_files$", "garlic-savemgr", TW("Spielstände, die garlic gerade bearbeitet", "saves garlic is working on") },   /* garlic-savemgr_v2.0.elf: /data/save_files */

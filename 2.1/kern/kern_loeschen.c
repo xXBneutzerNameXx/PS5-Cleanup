@@ -534,6 +534,7 @@ static int pruefung_ort(kern *k, const char *p, bool melden)
     datei *selbst = NULL;
     if (el) { const char *b = h_blatt(A, p); for (int i = 0; i < el->n; i++) if (strcmp(el->e[i].name, b) == 0) { selbst = &el->e[i]; break; } }
     if (selbst != NULL && selbst->ist_link) return PR_LINK;
+    if (selbst == NULL && txt_beginnt(p, "/user/av_contents/") && !s_existiert(k->S, p)) return PR_WEG;   /* F-147: zwischen den beiden Blicken verschwunden (Sonys Löschdienst) - ein Name, den die Liste nur auslässt, ist weiter da und bleibt ein Stopp */
     if (selbst == NULL) { if (melden) melde(k, VERB(A, schutz_stopp_text(), p, TP(" steht nicht in der Ordnerliste – nichts gelöscht.", " is not in the folder listing – nothing deleted."))); g_vorab_grund = VERB(A, p, T(" steht nicht in der Ordnerliste", " is not in the folder listing")); return PR_NEIN; }
     /* 27.10.2026 (Codex-Prüfung 24): auch für einzeln gewählte Dateien und unabhängig vom Selbstschutz (gleich wie Windows 1.0.6) */
     const char *fund = NULL;
@@ -739,7 +740,9 @@ static bool leeren_ordner_loeschen(kern *k, const char *p);
  * 17:50, PS5-Test: nach der vollständigen Bereinigung blieben 9 leere Einhängeordner von Spielen, bei denen nur die Kachel ging): dann geht
  * auch der leere Einhängeordner - ShadowMount legt ihn beim nächsten Einbinden der Spieldatei selbst wieder an. Nur leer, nur rmdir. */
 /* da_Chris86 14.11.2026 16:36: kein stiller Abbruch mehr - bleibt der leere Ordner liegen, steht das mit Grund im Protokoll und
- * der Aufrufer zaehlt TEILWEISE (Rueckgabe true). Bis dahin (03.11.2026): "bleibt er still", das verdeckte die Ursache. */
+ * der Aufrufer zaehlt TEILWEISE (Rueckgabe true). Bis dahin (03.11.2026): "bleibt er still", das verdeckte die Ursache.
+ * F-144 (da_Chris86 02.01.2027 19:02, #4365: alles weg, nur der leere Ordner nicht - "1 Eintrag nur teilweise entfernt", Bewertung schlecht): ein LEERER Ordner, den die
+ * PS5 bis zum Neustart nicht hergibt, ist kein Fehler mehr. Er steht weiter mit Grund im Protokoll, zählt aber nicht (Rückgabe false). */
 static bool sm_einhaengeordner_weg(kern *k, const eintrag *f, const sliste *geloescht, bool kachel_weg)
 {
     /* NEU 1.0.10 (PS5-Test 14.11.2026 14:20, Kraken Mount): ist die Kachel nachweislich weg, geht ihr leerer Ordner auch ohne bekannte
@@ -777,7 +780,7 @@ static bool sm_einhaengeordner_weg(kern *k, const eintrag *f, const sliste *gelo
     if (!leer) return false;
     if (!sysex_bereit(k)) {
         melde(k, VERB(A, TP("  bleibt      – leerer Einhängeordner ", "  stays      – empty mount folder "), p, " (", k->SYSEX_GRUND ? k->SYSEX_GRUND : "?", ")"));
-        return true;
+        return false;   /* F-144 */
     }
     volatile bool weg = false;
     VERSUCHE { weg = leeren_ordner_loeschen(k, p); } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); weg = false; } ENDE_VERSUCHE;
@@ -785,7 +788,10 @@ static bool sm_einhaengeordner_weg(kern *k, const eintrag *f, const sliste *gelo
     else {
         if (zugriff_diagnose) zugriff_diagnose(VERB(A, "Einhängeordner bleibt: ", p));
         melde(k, VERB(A, TP("  bleibt      – leerer Einhängeordner ", "  stays      – empty mount folder "), p, TP(" (ließ sich nicht löschen)", " (could not be deleted)")));
-        return true;
+        /* Prüfung 827 Nr. 2: still bleibt nur ein Ordner, der nachweislich noch leer ist */
+        volatile bool noch_leer = false;
+        VERSUCHE { dliste *in = s_liste(k->S, p, true); noch_leer = in && in->n == 0; } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); } ENDE_VERSUCHE;
+        return !noch_leer;
     }
     return false;
 }
@@ -794,6 +800,7 @@ static bool leeren_ordner_loeschen(kern *k, const char *p)
     if (!pruefung_vorab(k, p, true)) return false;   /* NEU 1.1 (Schritt 4): dieselben Prüfungen wie loeschen() */
     if (!s_existiert(k->S, p)) { k->WAR_SCHON_WEG++; return true; }
     dliste *l = s_liste(k->S, p, true);
+    if (l == NULL && !s_existiert(k->S, p)) { k->WAR_SCHON_WEG++; return true; }   /* F-147: eben noch da, jetzt von Sony weggeräumt (an der .44 31-mal "ließ sich nicht lesen – bleibt stehen") */
     if (l == NULL || l->n != 0) { melde(k, VERB(A, "  ", p, l == NULL ? TP(" ließ sich nicht lesen – bleibt stehen.", " could not be read – kept.") : TP(" ist nicht mehr leer – bleibt stehen.", " is no longer empty – kept."))); return false; }
     antwort ra = s_befehl(k->S, BEF_RMD, p);
     if (!s_existiert(k->S, p)) return true;
@@ -815,15 +822,18 @@ static void aufn_leere_ordner(kern *k, const eintrag *f, ergebnis *erg)
         for (int stufe = 0; stufe < 2; stufe++) {
             char *s = strrchr(d, '/'); if (!s || s == d) break; *s = 0;
             if (!h_m(d, "^/user/av_contents/(photo|video|sdr/photo|sdr/video|thumbnails/photo|thumbnails/video|thumbnails/sdr/photo|thumbnails/sdr/video)/[^/]+/[^/]+(/[^/]+)?$")) break;   /* .43 26.12.: auch Vorschaubilder der SDR-Fassung */
-            volatile bool weiter = false;
+            volatile bool weiter = false, schon_weg = false;   /* schon_weg (F-147): Sony hat den Ordner selbst weggeräumt - der darüber kann jetzt leer sein */
             const char *volatile grund = NULL;
             VERSUCHE {
-                if (s_existiert(k->S, d)) {
+                if (!s_existiert(k->S, d)) schon_weg = true;
+                else {
                     dliste *l = s_liste(k->S, d, true);
-                    if (!l) grund = TP("ließ sich nicht lesen", "could not be read");
+                    if (!l && !s_existiert(k->S, d)) schon_weg = true;
+                    else if (!l) grund = TP("ließ sich nicht lesen", "could not be read");
                     else if (l->n == 0) weiter = leeren_ordner_loeschen(k, d);   /* meldet selbst, wenn er bleibt */
                 }
-            } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); grund = a_fmt(A, "%s%s", TP("Fehler beim Zugriff: ", "access error: "), ausn_text); weiter = false; } ENDE_VERSUCHE;
+            } FANGE { if (ausn_art == AUSN_ABBRUCH) WEITERWERFEN(); grund = a_fmt(A, "%s%s", TP("Fehler beim Zugriff: ", "access error: "), ausn_text); weiter = false; schon_weg = false; } ENDE_VERSUCHE;
+            if (schon_weg) continue;
             if (grund) melde(k, VERB(A, TP("  bleibt        – Ordner ", "  kept         – folder "), d, " (", grund, ")"));
             else if (weiter) { melde(k, VERB(A, TP("  gelöscht   leerer Ordner ", "  deleted   empty folder "), d)); erg->Frei.Ordner++; }   /* derselbe Wortlaut wie die anderen leeren Ordner */
             if (!weiter) break;
@@ -3163,6 +3173,10 @@ static ergebnis fuehre_loeschung_innen(kern *k, bool (*weiter)(void *), void *wc
              * pro Einschalten; zurückgestellt wird am Ende). Geht das nicht, bleibt der Eintrag mit Grund stehen. */
             if (!k->simulation && f->Pfade.n > 0 && txt_beginnt(f->Pfade.e[0], "/system_ex/")) {
                 sysex_bereit(k);
+                if (k->SYSEX < 0 && f->NurLeer && anzahl > 1) {   /* F-144: nur leere Ordner - Zeile mit Grund, kein Fehler. Sind sie das Einzige, was gewählt war (Prüfung 827 Nr. 1), steht wie bisher da, warum sie bleiben - sonst hieße es "alles gelöscht" */
+                    melde(k, VERB(A, TP("  bleibt      – leerer Einhängeordner ", "  stays      – empty mount folder "), sl_join(A, &f->Pfade, ", "), " (", k->SYSEX_GRUND ? k->SYSEX_GRUND : "?", ")"));
+                    continue;
+                }
                 if (k->SYSEX < 0) {
                     sliste nichts = {0};
                     teilweise_melden(k, f, &nichts, sl_join(A, &f->Pfade, ", "), k->SYSEX_GRUND);

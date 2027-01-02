@@ -31,7 +31,7 @@ describe('NEU 30.12.2026: fremde Fassungen (#3494 „1.9.2“)', () => {
   const f = [
     [{ v: '1.9.2', b: 'r', bd: '2612300826' }, true, 'Version, die es von uns nicht gibt'], [{ v: '1.9', b: 'r', bd: '2612300826' }, true, 'unsere Nummer, fremder Bau'],
     [{ v: '1.9', b: 'r', bd: '2612231040' }, false, 'unsere 1.9'], [{ v: '1.8', b: 'r', bd: '2612131557' }, false, 'unsere 1.8'], [{ v: '1.2', b: 'r', bd: '2611181437' }, false, 'alte Fassung'],
-    [{ v: '2.0', b: 'r', bd: '2612241943' }, false, 'eigener Test vom 25.12.'], [{ v: '2.0', b: 'r', bd: '2612311219' }, false, 'unsere 2.0'], [{ v: '2.0', b: 'r', bd: '2701010101' }, true, '2.0, fremder Bau'], [{ v: '1.9', b: 't', bd: '2612300826' }, false, 'Test-Fassung'], [{ v: '1.9', b: 'r', bd: null }, false, 'ohne Bau-Stempel'],
+    [{ v: '2.0', b: 'r', bd: '2612241943' }, false, 'eigener Test vom 25.12.'], [{ v: '2.0', b: 'r', bd: '2612311219' }, false, 'unsere 2.0'], [{ v: '2.1', b: 'r', bd: '2701021800' }, false, 'unsere 2.1'], [{ v: '2.1', b: 'r', bd: '2701010101' }, true, '2.1, fremder Bau'], [{ v: '2.0', b: 'r', bd: '2701010101' }, true, '2.0, fremder Bau'], [{ v: '1.9', b: 't', bd: '2612300826' }, false, 'Test-Fassung'], [{ v: '1.9', b: 'r', bd: null }, false, 'ohne Bau-Stempel'],
     [{ v: null, b: 'r', bd: '2612300826' }, false, 'ohne Version'], [{ v: 'constructor', b: 'r', bd: '2612300826' }, true, 'kein Griff in die Objekt-Vorlage'],
   ];
   it('Server und Browser erkennen sie gleich', async () => {

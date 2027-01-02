@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **La 2.1 a été améliorée le 2 janvier 2027.** Si tu as téléchargé la 2.1 avant 22:00 (heure allemande), télécharge-la encore une fois, s'il te plaît. PS5 Cleanup ne peut pas te proposer lui-même le nouveau fichier, car le numéro de version reste le même.
+> - Supprimer beaucoup d'images et de vidéos d'un coup est bien plus rapide et demande beaucoup moins de mémoire.
+> - Un dossier vide que la PS5 ne libère qu'après un redémarrage n'est plus signalé comme une erreur (#4365).
+> - De nouvelles applis sont reconnues. Si deux applis partagent un dossier et que tu n'en supprimes qu'une, le dossier reste.
+
 <div align="center">
 
 [En bref](#en-bref) · [Mode d'emploi](#mode-demploi) · [Ton retour](#ton-avis) · [Communauté](#community-fr)

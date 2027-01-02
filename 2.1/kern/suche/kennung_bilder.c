@@ -907,6 +907,9 @@ static void kachel_bloecke(kern *k, pliste *liste)
                 int ta = -1, aa = 0;
                 for (int t = 0; t < n; t++) for (int j = 0; j < an; j++) if (kid_ohne_jb[t] && !strcmp(kid_ohne_jb[t], aids[j])) { ta = t; aa++; }
                 if (aa == 1) { zu[d] = ta; continue; }
+                /* NEU 2.1 (Wächter 02.01.2027): verschiedene Apps teilen sich den Ordner (" / " im Namen) und beide sind da - er steht für sich, sonst ginge er über den
+                 * Namensvergleich mit einer von beiden weg (PS5LM und die Kachel "PS5LM Plus") */
+                { const char *app = kern_bekannte_app(oc, NULL, NULL); if (aa > 1 && app && strstr(app, " / ")) { BE_HAT[d] = true; continue; } }   /* BE_HAT: auch die späteren Belege (Datei im Ordner, Programmdatei, Selbstauskunft) ordnen ihn keiner zu - Code-Prüfung 828 Nr. 4 */
             }
         }
         /* 1c. NEU 1.9 (Zuordnungs-Test 2 auf .102, 18.12.2026): /data/etaHEN/games ist ein gemeinsamer Spiele-Ordner - mindestens zehn

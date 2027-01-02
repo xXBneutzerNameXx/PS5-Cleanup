@@ -19,7 +19,7 @@ Tylko poprawki, bez nowych funkcji.
 - **Kraken Mount:** gdy go usuwasz, znikają teraz także jego małe pliki z notatkami o zainstalowanych grach. Dotąd zostawały i można było je usunąć tylko razem z grą.
 - **Mniej zostaje:** jeśli jednego pliku nie da się usunąć, zostaje tylko on i foldery, w których się znajduje. Cała reszta zostaje usunięta. Gry zaznaczone w pamięci rozszerzonej, na M.2 lub USB są teraz usuwane także wtedy, gdy inny program ma zamontowane gry. „Sprzątnij wszystko” nadal nie rusza M.2, chyba że wyraźnie ją dodasz. Programy w tle mają więcej czasu na zamknięcie.
 - **Playden:** gry z GOG, Epic i EA oraz gry zaimportowane można teraz usuwać tak samo jak gry ze Steam. Jeśli Playden nie odpowie od razu, PS5 Cleanup pyta ponownie, zamiast się poddać.
-- **Bardzo dużo pozycji:** PS5 Cleanup potrzebuje teraz znacznie mniej pamięci, także wtedy, gdy strona „Usunąć trwale?” długo pozostaje otwarta (#3792, #3795).
+- **Bardzo dużo pozycji:** PS5 Cleanup potrzebuje teraz znacznie mniej pamięci, także wtedy, gdy usuwasz naraz bardzo dużo obrazów i filmów albo gdy strona „Usunąć trwale?” długo pozostaje otwarta (#3792, #3795).
 - **Kopia zrzutów i filmów:** jeśli nie da się ustalić, do którego konta należy nagranie, liczy się ono teraz jako niezapisane. Wcześniej było napisane „zapisane”, ale nie dało się go przywrócić.
 - **Porównanie po usunięciu:** usunięte nagrania są teraz liczone (#3600). Nie jest już opisywane jako możliwe tylko częściowo, gdy razem z ostatnią aplikacją znika też jej pusty folder.
 - **Po przywróceniu aplikacji** przy jej danych nie ma już napisu „nie ma jej już na konsoli”.

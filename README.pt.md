@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **A 2.1 foi melhorada em 2 de janeiro de 2027.** Se você baixou a 2.1 antes das 22:00 (horário da Alemanha), baixe-a de novo, por favor. O PS5 Cleanup não consegue oferecer o novo arquivo por conta própria, porque o número da versão continua o mesmo.
+> - Apagar muitas imagens e vídeos de uma vez ficou bem mais rápido e precisa de muito menos memória.
+> - Uma pasta vazia que o PS5 só libera depois de reiniciar não é mais mostrada como erro (#4365).
+> - Novos apps são reconhecidos. Se dois apps compartilham uma pasta e você apaga só um deles, a pasta fica.
+
 <div align="center">
 
 [Visão geral](#visao-geral) · [Como usar](#como-usar) · [Comentários](#comentarios) · [Comunidade](#comunidade)

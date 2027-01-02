@@ -42,6 +42,7 @@ void fern_zeile(const char *t);                              /* jede Protokollze
 void fern_befehl_warten(uint32_t ms);   /* NEU 2.0: höchstens ms warten, bei einem Befehl sofort zurück */
 bool fern_befehl_holen(char *j, size_t n);
 /* Bilder der Kacheln: der Browser fragt nach einer Kennung, die Oberfläche lädt das Bild im Hauptfaden und gibt es zurück */
+extern size_t (*fern_speicher_belegt)(void);                     /* F-143: Arbeitsspeicher des Programms - die Bilder bekommen nur den Rest bis 140 MB */
 bool fern_bild_bekannt(const char *id);                      /* NEU 1.3: Bild schon im Speicher für den Browser (auch "keins")? */
 bool fern_bild_wunsch(char *id, size_t n);                   /* nächste gewünschte Kennung (die Oberfläche lädt sie) */
 void fern_bild_geben(const char *id, const unsigned char *rgb, int w, int h);   /* RGB24 (w * 3 je Zeile); rgb = NULL: es gibt keins */

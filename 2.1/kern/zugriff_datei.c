@@ -2067,6 +2067,41 @@ bool zugriff_spielstand_pfad(const char *p, char *benutzer, bool *prospero, char
     if (titel) { memcpy(titel, s, l); titel[l] = 0; }
     return true;
 }
+/* F-147: siehe zugriff.h */
+void zugriff_medium_ausklingen(const char *pfad, const char *vorschau, int ms)
+{
+    const char *b = strrchr(pfad, '/'); if (!b) return;
+    const char *pk = strrchr(b, '.'); const size_t sl = pk && pk > b + 1 ? (size_t)(pk - b - 1) : strlen(b + 1);
+    char ordner[1100], bild[2][1100]; struct stat st;
+    snprintf(ordner, sizeof ordner, "%.*s", (int)(b - pfad), pfad); snprintf(bild[0], sizeof bild[0], "%s.jpeg", vorschau); snprintf(bild[1], sizeof bild[1], "%s.jxr", vorschau);
+    for (int t = 0; ; t += 10) {
+        bool eigene = false, andere = false; DIR *d = opendir(ordner); const bool da = d != NULL;
+        for (struct dirent *e; d && (e = readdir(d)) != NULL; ) {
+            if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..")) continue;
+            if (!strncmp(e->d_name, b + 1, sl) && e->d_name[sl] == '.') eigene = true; else andere = true;
+        }
+        if (d) closedir(d);
+        const bool vb = lstat(bild[0], &st) == 0 || lstat(bild[1], &st) == 0;
+        if ((!vb && (!da || (!eigene && andere))) || t >= ms) return;
+        usleep(10000);
+    }
+}
+#ifdef KERN_LOESCHEN
+/* Nachbau am PC: was Sonys Dienst nach seiner Antwort noch wegräumt (.ext, leere Ordner bis zum Spiel) */
+typedef struct { char ext[1100]; int us; } medium_nach_t;
+static void *medium_nach_faden(void *x)
+{
+    medium_nach_t *m = x; usleep((useconds_t)m->us); unlink(m->ext);
+    for (int i = 0; i < 2; i++) { char *q = strrchr(m->ext, '/'); if (!q) break; *q = 0; usleep(200); if (rmdir(m->ext) != 0) break; }
+    free(m); return NULL;
+}
+static void medium_nach(const char *ext, int hoechstens_us)
+{
+    static unsigned z = 7; z = z * 1103515245u + 12345u; medium_nach_t *m = calloc(1, sizeof *m); pthread_t th; if (!m) return;
+    snprintf(m->ext, sizeof m->ext, "%s", ext); m->us = hoechstens_us > 0 ? (int)((z >> 8) % (unsigned)hoechstens_us) : 0;
+    if (pthread_create(&th, NULL, medium_nach_faden, m) == 0) pthread_detach(th); else free(m);
+}
+#endif
 static antwort d_medien(dz *d, arena *a, const char *befehl, const char *pfad)
 {
     bool pruefen = strcmp(befehl, BEF_MEDIUM_FRAGE) == 0;
@@ -2083,10 +2118,15 @@ static antwort d_medien(dz *d, arena *a, const char *befehl, const char *pfad)
         { const char *la = env(d, "MEDIEN_LANGSAM"); if (la && strcmp(la, bl) == 0) return AA(a, 551, "551 Sony hat angenommen, nach 30 s ist die Aufnahme aber noch nicht ganz weg", ANTW_ANGENOMMEN); }   /* NEU 1.5 (#796) */
 #ifdef KERN_LOESCHEN
         if (strcmp(t, "ok") == 0) {                                   /* wie Sony: Aufnahme, .meta/.dat, Vorschaubild, leere Ordner */
+            { const char *ms = env(d, "MEDIEN_MS"); if (ms) usleep((useconds_t)atoi(ms) * 1000u); }   /* F-143: so lange wie Sonys Dienst (test_viele_bilder.py) */
             const char *pk = strrchr(bl, '.');
             const char *stamm = pk && pk > bl ? a_kopie_n(a, v, (size_t)(pk - v)) : v;
             const char *weg[4] = { v, VERB(a, stamm, ".meta"), VERB(a, stamm, ".dat"), VERB(a, "/user/av_contents/thumbnails/", v + 18, ".jxr") };
             for (int i = 0; i < 4; i++) unlink(echt(d, a, weg[i]));
+            {   /* F-147: wie Sony - .ext und der Ordner gehen erst nach der Antwort (MEDIEN_NACH_US: höchstens so viele Mikrosekunden später) */
+                const char *na = env(d, "MEDIEN_NACH_US"), *ext = echt(d, a, VERB(a, stamm, ".ext"));
+                if (na) { const char *jp = echt(d, a, VERB(a, "/user/av_contents/thumbnails/", v + 18, ".jpeg")); unlink(jp); rmdir(a_kopie_n(a, jp, (size_t)(strrchr(jp, '/') - jp))); medium_nach(ext, atoi(na)); if (!env(d, "MEDIEN_OHNE_PUFFER")) zugriff_medium_ausklingen(echt(d, a, v), echt(d, a, VERB(a, "/user/av_contents/thumbnails/", v + 18)), 400); return A(a, 200, "200 OK"); }
+            }
             for (int i = 0; i < 4; i += 3) {                          /* leere Ordner bis einschließlich Spiel-Ordner */
                 const char *o = weg[i];
                 int mind = i == 3 ? 6 : 5;                            /* /user/av_contents/[thumbnails/]<art>/<App>/<Spiel> */

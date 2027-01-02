@@ -284,7 +284,7 @@ export const FASSUNGEN = {
   '1.8': ['2612131557'],
   '1.9': ['2612231040', '2612231041'],
   '2.0': ['2612241943', '2612311219', '2612311220', '2612311221'],
-  '2.1': null, // in Arbeit - bei der Veröffentlichung die Bau-Stempel eintragen
+  '2.1': ['2701021800', '2701021801'],
 };
 // Ohne Version oder Bau-Stempel (alte Links) und Test-Fassungen (b = t): nicht fremd. Dieselbe Regel im Browser: uebersicht/auswertung.js istFremd
 export function istFremd(z) {

@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **2.1 was improved on 2 January 2027.** If you downloaded 2.1 before 22:00 (CET), please download it again. PS5 Cleanup cannot offer you the new file itself because the version number stays the same.
+> - Deleting many pictures and videos at once is much faster and needs far less memory.
+> - An empty folder that the PS5 only releases after a restart is no longer reported as an error (#4365).
+> - New apps are recognized. If two apps share a folder and you delete only one of them, the folder stays.
+
 <div align="center">
 
 [At a glance](#at-a-glance) · [How to use](#how-to-use) · [Feedback](#feedback) · [Community](#community-en)

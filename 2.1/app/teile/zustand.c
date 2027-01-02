@@ -470,6 +470,7 @@ static void ui_meldung(const char *t) { ui_log(NULL, t); }   /* NEU 1.0.7: Zeile
  * Rückgabe true = gespeichert (Meldung in m). Nie überschreiben: gibt es den Namen schon, wird nichts geschrieben. */
 static unsigned ueb_n, ueb_bilder; static Uint32 ueb_ms_summe;   /* NEU 1.4: weiche Übergänge - Messung fürs Protokoll */
 /* NEU 1.3: Zusammenfassung der Messwerte seit dem Start ins Protokoll */
+static unsigned md_zn; static uint64_t md_zs;   /* F-146: Aufträge an Sonys Löschdienst (browser_befehle.c hg_md_auftrag) */
 static void mess_bericht(void)
 {
     mess_wert t, b, f, k;
@@ -492,6 +493,7 @@ static void mess_bericht(void)
                                          "Time: smooth transitions %u times, average %u ms, %u frames per transition"),
                           ueb_n, ueb_ms_summe / ueb_n, ueb_bilder / ueb_n); ui_log(NULL, z); }
     #undef MW_MITTEL
+    if (md_zn) { snprintf(z, sizeof z, TP("Zeit: Aufnahmen über Sonys Löschdienst %u mal, Mittel %llu ms (Übergabe an die App und Sonys Antwort)", "Time: captures via Sony's delete service %u times, average %llu ms (handover to the app and Sony's answer)"), md_zn, (unsigned long long)(md_zs / md_zn)); ui_log(NULL, z); }
 }
 static bool protokoll_auf_stick_innen(char *m, size_t ml);
 static bool protokoll_auf_stick(char *m, size_t ml)   /* Prüfung p8, Befund 7: Haupt- und Arbeitsfaden nie gleichzeitig */

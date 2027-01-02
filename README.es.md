@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **La 2.1 se mejoró el 2 de enero de 2027.** Si descargaste la 2.1 antes de las 22:00 (hora de Alemania), descárgala otra vez, por favor. PS5 Cleanup no puede ofrecerte el archivo nuevo por sí mismo, porque el número de versión no cambia.
+> - Borrar muchas imágenes y vídeos a la vez es mucho más rápido y necesita mucha menos memoria.
+> - Una carpeta vacía que la PS5 solo libera después de reiniciar ya no se muestra como error (#4365).
+> - Se reconocen apps nuevas. Si dos apps comparten una carpeta y borras solo una de ellas, la carpeta se queda.
+
 <div align="center">
 
 [Resumen](#resumen) · [Cómo se usa](#uso) · [Comentarios](#comentarios) · [Comunidad](#comunidad)

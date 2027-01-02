@@ -117,6 +117,20 @@ pkill -CONT -f "vorschau_anz $D\$"; wait $H2
 [ "$(grep -c "MEDIUM /av_contents/a[123].mp4: r=1 e=0 " $D/hg1.txt)" = 3 ] && echo "OK   erster Hintergrund: 3 Aufträge abgeholt" || f "5b erster Hintergrund: $(grep MEDIUM $D/hg1.txt | tr '\n' ' ')"
 [ "$(grep -c "MEDIUM /av_contents/b[12].mp4: r=1 e=0 " $D/hg2.txt)" = 2 ] && echo "OK   neuer Hintergrund: dieselbe TV-App holt seine Aufträge ab" || f "5b neuer Hintergrund: $(grep MEDIUM $D/hg2.txt | tr '\n' ' ')"
 weg $D; { wait $A1; } 2>/dev/null
+echo "== 5d. Viele Aufnahmen hintereinander (F-146): jeder Auftrag läuft genau einmal - auch wenn die TV-App mittendrin neu startet"
+neu direkt; W=$T/w_direkt; rm -rf $W; cp -r $KK/test/ref105/root9 $W; local A2
+printf 'WARTE 6000\nMEDIUM /av_contents/d1.mp4\nWARTE 700\nMEDIUM /av_contents/d2.mp4\nWARTE 700\nMEDIUM /av_contents/d3.mp4\nWARTE 700\nMEDIUM /av_contents/d4.mp4\nWARTE 900\nMEDIUM /av_contents/d5.mp4\nWARTE 15000\nMEDIUM /av_contents/d6.mp4\nWARTE 700\nMEDIUM /av_contents/d7.mp4\nWARTE 3000\nENDE\n' > $D/hg1.skript; printf 'WARTE 170000\nENDE\n' > $D/anz.skript
+( cd $D; exec env SDL_VIDEODRIVER=dummy VORSCHAU_SPRACHE=de VORSCHAU_WURZEL=$W VORSCHAU_PORT=9235 VORSCHAU_SKRIPT=$D/hg1.skript timeout 150 $B/vorschau_hg $D > $D/hg1.txt 2>&1 ) & H1=$!
+for i in $(seq 1 300); do grep -q "http://" $D/hg1.txt 2>/dev/null && break; sleep 0.2; done
+( cd $D; exec env SDL_VIDEODRIVER=dummy VORSCHAU_SPRACHE=de PS5C_HINTERGRUND_ADRESSE=127.0.0.1:9235 VORSCHAU_MEDIEN=0 VORSCHAU_SKRIPT=$D/anz.skript timeout 170 $B/vorschau_anz $D > $D/anz.txt 2>&1 ) & A1=$!
+for i in $(seq 1 400); do grep -q "MEDIUM /av_contents/d4.mp4" $D/hg1.txt && break; sleep 0.05; done
+pkill -KILL -f "vorschau_anz $D\$"; mv $D/anz.txt $D/anz_a.txt   # abgestürzt, bevor d5 kommt; gleich danach ist eine neue da
+( cd $D; exec env SDL_VIDEODRIVER=dummy VORSCHAU_SPRACHE=de PS5C_HINTERGRUND_ADRESSE=127.0.0.1:9235 VORSCHAU_MEDIEN=0 VORSCHAU_SKRIPT=$D/anz.skript timeout 170 $B/vorschau_anz $D > $D/anz_b.txt 2>&1 ) & A2=$!
+wait $H1
+[ "$(grep -c "MEDIUM /av_contents/d[1-7].mp4: r=1 e=0 " $D/hg1.txt)" = 7 ] && echo "OK   alle 7 Aufträge erledigt" || f "5d: $(grep MEDIUM $D/hg1.txt | tr '\n' ' ')"
+MS=$(grep "^MD fertig .*/d[2347].mp4" $D/hg1.txt | awk '{print $3}' | sort -n | head -2 | tail -1); [ "${MS:-9999}" -le 2000 ] && echo "OK   Übergabe (nur gemessen, im Gesamttest unter Last; allein 50 bis 70 ms): $(grep "^MD fertig" $D/hg1.txt | awk '{print $3}' | tr '\n' ' ')ms" || f "5d Übergabe zu langsam: $(grep "^MD fertig" $D/hg1.txt | tr '\n' ' ')"
+for i in 1 2 3 4 5 6 7; do [ "$(cat $D/anz_a.txt $D/anz_b.txt | grep -c "Mediengalerie /av_contents/d$i.mp4")" = 1 ] || f "5d Auftrag d$i lief $(cat $D/anz_a.txt $D/anz_b.txt | grep -c "Mediengalerie /av_contents/d$i.mp4")-mal"; done
+weg $D; { wait $A1 $A2; } 2>/dev/null
 echo "== 5c. Neuer Hintergrund, sein erster Stand kommt spät: bis dahin schickt die TV-App nichts in seinem Namen (Prüfung 771 P2-1)"
 # die TV-App zeigte bis zu 8 s die alte Seite, nahm Tasten an und schickte sie mit dem neuen Schlüssel und den alten Nummern - ein Haken oder eine Bestätigung konnte
 # damit im neuen Hintergrund etwas anderes treffen

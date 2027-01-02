@@ -19,7 +19,7 @@ Yalnızca hata düzeltmeleri, yeni işlev yok.
 - **Kraken Mount:** Onu sildiğinde, yüklü oyunlarınla ilgili küçük not dosyaları da artık siliniyor. Şimdiye kadar kalıyorlardı ve yalnızca oyunla birlikte silinebiliyorlardı.
 - **Geride daha az şey kalıyor:** Tek bir dosya silinemezse yalnızca o dosya ve içinde bulunduğu klasörler kalır. Geri kalan her şey silinir. Genişletilmiş depolamada, M.2'de veya USB'de işaretlediğin oyunlar artık başka bir program oyun bağlamışken de siliniyor. “Her şeyi temizle” M.2'ye yine dokunmaz, sen açıkça eklemediğin sürece. Arka plandaki programların kapanmak için daha fazla zamanı var.
 - **Playden:** GOG, Epic ve EA oyunları ile içe aktarılan oyunlar artık Steam oyunları gibi silinebiliyor. Playden hemen yanıt vermezse PS5 Cleanup vazgeçmek yerine tekrar soruyor.
-- **Çok fazla öğe:** PS5 Cleanup artık çok daha az bellek kullanıyor – “Kalıcı olarak silinsin mi?” sayfası uzun süre açık kalsa bile (#3792, #3795).
+- **Çok fazla öğe:** PS5 Cleanup artık çok daha az bellek kullanıyor – bir seferde çok sayıda görüntü ve video silsen ya da “Kalıcı olarak silinsin mi?” sayfası uzun süre açık kalsa bile (#3792, #3795).
 - **Resim ve videoları yedekleme:** bir çekimin hangi hesaba ait olduğu belirlenemezse artık yedeklenmemiş sayılır. Önceden „yedeklendi“ yazıyordu ama geri alınamıyordu.
 - **Silme sonrası karşılaştırma:** silinen çekimler artık sayılıyor (#3600). Son uygulamayla birlikte boş klasörü de gittiğinde artık yalnızca kısmen mümkün olarak gösterilmiyor.
 - **Bir uygulamayı geri aldıktan sonra** verilerinde artık „artık konsolda değil“ yazmıyor.

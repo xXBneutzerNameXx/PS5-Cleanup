@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **2.1 sürümü 2 Ocak 2027'de iyileştirildi.** 2.1'i saat 22:00 (Almanya saati) öncesinde indirdiysen lütfen bir kez daha indir. Sürüm numarası aynı kaldığı için PS5 Cleanup yeni dosyayı sana kendisi sunamaz.
+> - Çok sayıda görüntüyü ve videoyu bir seferde silmek çok daha hızlı ve çok daha az bellek gerektiriyor.
+> - PS5'in ancak yeniden başlatmadan sonra serbest bıraktığı boş bir klasör artık hata olarak gösterilmiyor (#4365).
+> - Yeni uygulamalar tanınıyor. İki uygulama aynı klasörü paylaşıyorsa ve yalnızca birini silersen klasör kalır.
+
 <div align="center">
 
 [Bir bakışta](#bir-bakista) · [Kullanım](#kullanim) · [Geri bildirim](#geri-bildirim) · [Topluluk](#community-tr)

@@ -6,6 +6,7 @@
 #define BILD_WARTEN_MS 700
 #define LESEN_MS 800
 #include "../../app/fern.c"
+#include <malloc.h>
 int SP_SPRACHE = 0;                                   /* NEU 1.5: fern.c nimmt am Fernseher das Wörterbuch (sonst in kern/basis.c) */
 const char *sp_wort(const char *en) { return en; }
 
@@ -70,6 +71,7 @@ static void *bild_liefern(void *x)   /* spielt die Oberfläche: holt Wünsche ab
     }
     return NULL;
 }
+static size_t belegt_viel(void) { return (size_t)134 * 1024 * 1024; }   /* F-143 */
 static int verbinden(void)
 {
     int s = socket(AF_INET, SOCK_STREAM, 0);
@@ -281,6 +283,16 @@ int main(void)
         pruefe(n == BILDER_MAX && a0 < 0 && aN >= 0, t);
         c = anfrage("127.0.0.2", "GET", "/bild?id=VOLL01028", NULL, NULL);
         pruefe(c == 200, "das neueste Bild wird ausgeliefert"); }
+    {   /* F-143 (Prüfung 827 Nr. 5): Grenzen in Byte - Aufnahmen höchstens 12 MB, das Kachelbild bleibt; belegt das Programm viel, bekommen die Bilder nur den Rest */
+        static unsigned char gr[400 * 400 * 3]; unsigned s = 7; for (size_t i = 0; i < sizeof gr; i++) { s = s * 1103515245u + 12345u; gr[i] = (unsigned char)(s >> 16); }   /* Rauschen: rund 130 KB je Bild */
+        fern_bild_geben("KACH00001", gr, 400, 400); size_t echt = 0; bool kap = true;
+        for (int i = 0; i < 300; i++) { char id[24]; snprintf(id, sizeof id, "AUF%012x", i); fern_bild_geben(id, gr, 400, 400); }
+        pthread_mutex_lock(&fm); size_t auf = 0; for (int i = 0; i < F.bild_n; i++) if (F.bild[i].jpeg) { echt += F.bild[i].n; if (bild_aufn(F.bild[i].id)) auf += F.bild[i].n; if (F.bild[i].n > 64 * 1024 && malloc_usable_size(F.bild[i].jpeg) > F.bild[i].n + F.bild[i].n / 4) kap = false; }
+        int ka = bild_suchen("KACH00001"), al = bild_suchen("AUF000000000000"), ne = bild_suchen("AUF00000000012b"); size_t gez = F.bild_bytes; pthread_mutex_unlock(&fm);
+        snprintf(t, sizeof t, "300 Aufnahmen: %zu KB belegt (höchstens 12 MB), die älteste ist weg, die neueste da, das Kachelbild bleibt", auf / 1024); pruefe(auf <= BILD_AUFN_MAX && auf > BILD_AUFN_MAX / 2 && ka >= 0 && F.bild[ka].jpeg && al < 0 && ne >= 0, t);
+        pruefe(kap, "jedes Bild belegt nur seine echte Größe"); pruefe(gez == echt, "die gezählte Größe stimmt mit den Bildern überein");
+        fern_speicher_belegt = belegt_viel; fern_bild_geben("AUF0000000000ff", gr, 400, 400); pthread_mutex_lock(&fm); gez = F.bild_bytes; pthread_mutex_unlock(&fm); fern_speicher_belegt = NULL;
+        snprintf(t, sizeof t, "Programm belegt 134 MB: die Bilder gehen auf %zu KB zurück (höchstens 6 MB)", gez / 1024); pruefe(gez <= BILD_BYTES_MIN && gez > 0, t); }
 
     printf("== Grenzen\n");
     {

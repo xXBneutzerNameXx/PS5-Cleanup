@@ -19,7 +19,7 @@ Solo correzioni, nessuna nuova funzione.
 - **Kraken Mount:** quando lo elimini, ora vengono eliminati anche i suoi piccoli file di note sui tuoi giochi installati. Finora restavano e si potevano eliminare solo insieme al gioco.
 - **Restano meno residui:** se un singolo file non può essere eliminato, restano solo quel file e le cartelle in cui si trova. Tutto il resto viene eliminato. Se hai selezionato giochi sull'archiviazione estesa, sull'SSD M.2 o su USB, ora vengono eliminati anche quando un altro programma ha dei giochi montati. “Pulisci tutto” continua a non toccare l'SSD M.2, a meno che tu non lo includa espressamente. I programmi in background hanno più tempo per chiudersi.
 - **Playden:** i giochi di GOG, Epic ed EA e quelli importati ora si possono eliminare come i giochi Steam. Se Playden non risponde subito, PS5 Cleanup richiede invece di arrendersi.
-- **Moltissime voci:** PS5 Cleanup ora usa molta meno memoria, anche se la pagina “Eliminare per sempre?” resta aperta a lungo (#3792, #3795).
+- **Moltissime voci:** PS5 Cleanup ora usa molta meno memoria, anche se elimini moltissime immagini e video in una volta o se la pagina “Eliminare per sempre?” resta aperta a lungo (#3792, #3795).
 - **Backup di immagini e video:** se non si riesce a stabilire a quale account appartiene un'acquisizione, ora risulta non salvata. Prima c'era scritto «salvata», ma non si poteva recuperare.
 - **Confronto dopo l'eliminazione:** ora contano anche le acquisizioni eliminate (#3600). Non è più indicato come possibile solo in parte quando se ne va anche la cartella vuota dell'ultima app.
 - **Dopo il recupero di un'app,** nei suoi dati non c'è più scritto «non più sulla console».

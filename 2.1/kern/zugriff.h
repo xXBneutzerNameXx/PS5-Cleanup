@@ -151,6 +151,10 @@ typedef struct {
 } datei_optionen;
 
 zugriff *zugriff_datei(const datei_optionen *o);
+/* F-147 (da_Chris86 02.01.2027: "Puffer muss da sein, sonst kommt der eine dem anderen nicht hinterher"): Sonys Löschdienst antwortet, und kurz danach verschwinden noch
+ * Begleitdateien, Vorschaubild und der leere Ordner. Darauf warten (alle 10 ms nachsehen, höchstens ms), bevor PS5 Cleanup dort selbst weitermacht. pfad: die Aufnahme,
+ * vorschau: ihr Vorschaubild ohne Endung (.jpeg/.jxr). Liegen im Ordner noch andere Aufnahmen, bleibt er - dann wird nur auf die eigenen Dateien gewartet. Nur lesen. */
+void zugriff_medium_ausklingen(const char *pfad, const char *vorschau, int ms);
 
 /* NEU 1.0.6 (da_Chris86 28.10.2026): Kacheln über Sonys Deinstallations-Dienst entfernen - wie das PS5-Menü,
  * damit keine Geisterkachel bleibt. Befehle über z->befehl:

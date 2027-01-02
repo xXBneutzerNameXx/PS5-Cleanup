@@ -44,6 +44,7 @@ static int einbindung_unklar(arena *a, const char *id, const char **fs, const ch
 static const char *EINB_Q = NULL;
 static int einbindung_ordner(arena *a, const char *id, const char **fs, const char **q) { (void)a; if (strcmp(id, "PPSA63333")) return 0; *fs = "nullfs"; *q = EINB_Q; return 1; }
 
+static int sysex_zu(arena *a, const char **text) { (void)a; *text = NULL; return -2; }   /* F-144: die PS5 gibt /system_ex bis zum Neustart nicht mehr her */
 int main(int argc, char **argv)
 {
     setvbuf(stdout, NULL, _IOLBF, 0);
@@ -354,9 +355,10 @@ int main(int argc, char **argv)
     { sliste p = {0}; sl_add(A0, &p, mitbild); sl_add_alle(A0, &p, &smmit->PfadeBasis); smmit->Pfade = p; }
     kern_abhaengige_mitnehmen(K);
     K->RM_ERFASSEN = true; K->RM_FEHLER_N = 0;   /* NEU 1.0.7: Fehler-Kürzel für die QR-Rückmeldung wie im Ablauf erfassen */
+    if (!strcmp(fall, "sysex_zu")) zugriff_system_ex_oeffnen = sysex_zu;   /* F-144 */
     ergebnis e = kern_fuehre_loeschung(K, nein, NULL);
     K->RM_ERFASSEN = false;
-    zugriff_einbindung = NULL;
+    zugriff_einbindung = NULL; zugriff_system_ex_oeffnen = NULL;
     printf("ERG Fehler=%d Teilweise=%d Unveraendert=%d SONY=%d GEISTER=%s\n", e.Fehler, e.Teilweise, e.Unveraendert, K->SONY, sl_join(A0, &K->GEISTER, " | "));
     if (!strcmp(fall, "ohne")) {
         pruefe(!K->SONY, "ohne Sony-Dienst: K->SONY aus");
@@ -405,6 +407,10 @@ int main(int argc, char **argv)
             int f2 = kern_selbst_entfernen(K, false, false);
             pruefe(f2 == 0 && log_zeile("Kachel PSCL00001", "(über Sony)") >= 0 && !da_w("/user/app/PSCL00001"), "Selbstentfernung: eigene Kachel PSCL00001 über Sony");
         }
+    } else if (!strcmp(fall, "sysex_zu")) {   /* F-144 (#4365, 02.01.2027): alles weg, nur der leere Ordner in /system_ex geht bis zum Neustart nicht - kein Fehler, nicht "teilweise" */
+        pruefe(!da_w(mitbild) && !da_w("/user/app/PPSA62222") && log_zeile("PPSA62222", "(Kachel über Sony entfernt)") >= 0, "F-144: Spiel und Kachel sind weg");
+        pruefe(da_w("/system_ex/app/PPSA62222") && log_zeile("bleibt      – leerer Einhängeordner", "nach einem Neustart") >= 0, "F-144: der leere Ordner steht mit Grund im Protokoll");
+        pruefe(e.Teilweise == 0 && e.Fehler == 0 && e.Unveraendert == 0 && K->FEHLER_ZAHL == 0, "F-144: er zählt weder als Fehler noch als teilweise");
     } else if (!strcmp(fall, "ablehnen")) {
         /* NEU 1.0.7 (da_Chris86 31.10.2026 23:32): Sony lehnt ab -> keine Geisterkachel: nichts wird gelöscht - seit 01.11.2026 auch bei
          * "Spiel + Kachel" (ShadowMount): erst die Kachel über Sony, die Spieldatei zuletzt - lehnt Sony ab, bleibt auch die Spieldatei. */

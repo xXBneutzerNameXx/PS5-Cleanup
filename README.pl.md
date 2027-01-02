@@ -16,6 +16,12 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Wersja 2.1 została poprawiona 2 stycznia 2027.** Jeśli pobrałeś 2.1 przed 22:00 (czasu niemieckiego), pobierz ją proszę jeszcze raz. PS5 Cleanup nie może sam zaproponować nowego pliku, ponieważ numer wersji pozostaje taki sam.
+> - Usuwanie wielu zdjęć i filmów naraz jest znacznie szybsze i wymaga dużo mniej pamięci.
+> - Pusty folder, który PS5 zwalnia dopiero po ponownym uruchomieniu, nie jest już zgłaszany jako błąd (#4365).
+> - Rozpoznawane są nowe aplikacje. Jeśli dwie aplikacje korzystają z tego samego folderu, a usuniesz tylko jedną z nich, folder zostaje.
+
 <div align="center">
 
 [W skrócie](#w-skrocie) · [Jak używać](#jak-uzywac) · [Opinia](#opinia) · [Społeczność](#community-pl)

@@ -64,7 +64,11 @@ FERN_EINBINDEN(fern_sprachen, "../sprachen/sprachen_web.json")   /* NEU 1.5: Wö
 #define PROT_MAX 3000                 /* so viele Protokollzeilen hält die Seite "Protokoll" */
 #define PROT_JE_ABRUF 500
 #define BILDER_MAX 2048             /* NEU 1.4 (23.11.2026): so viele Kachelbilder haelt der Hintergrund fuer die App bereit - passend zu app.c */
-#define BILD_BYTES_MAX ((size_t)48 * 1024 * 1024)   /* NEU 2.0 (Bilder 448 statt 144, je ~40-60 KB): höchstens 48 MB - darüber wird reihum freigegeben */
+#define BILD_BYTES_MAX ((size_t)32 * 1024 * 1024)   /* NEU 2.0 (Bilder 448 statt 144, je ~40-60 KB): höchstens 32 MB (F-143, bis 2.1 erste Fassung 48) - darüber wird reihum freigegeben */
+#define BILD_AUFN_MAX ((size_t)12 * 1024 * 1024)     /* F-143: davon höchstens für Aufnahmen (AUF..., AUB...) - jede hat ihr eigenes Bild, nach dem Löschen sieht es keiner mehr an */
+#define BILD_BYTES_MIN ((size_t)6 * 1024 * 1024)     /* F-143: so viel bekommen die Bilder immer (rund 100 Stück) */
+#define BILD_GESAMT_MAX ((size_t)140 * 1024 * 1024)  /* F-143: Programm und Bilder zusammen - unter der Bremse von 150 MB (plattform_ps5.c speicher_knapp) */
+size_t (*fern_speicher_belegt)(void) = NULL;         /* F-143: was das Programm sonst belegt (basis_speicher_belegt) */
 #define WUNSCH_MAX 64
 #ifndef ZUSTAND_WARTEN_MS           /* die Tests (test/kern/test_fern.c) setzen kürzere Zeiten */
 #define ZUSTAND_WARTEN_MS 8000
@@ -432,6 +436,7 @@ static void z_protokoll(int c, const char *frage)
     if (!t) { json(c, 503, "{\"fehler\":\"speicher\"}"); return; }
     json(c, 200, t); free(t);
 }
+static bool bild_aufn(const char *id) { return !strncmp(id, "AUF", 3) || !strncmp(id, "AUB", 3); }   /* F-143 */
 static int bild_suchen(const char *id) { for (int i = 0; i < F.bild_n; i++) if (!strcmp(F.bild[i].id, id)) return i; return -1; }   /* unter fm */
 static void z_bild(int c, const char *frage, uint32_t gen)
 {
@@ -833,14 +838,22 @@ void fern_bild_geben(const char *id, const unsigned char *rgb, int w, int h)
     puffer_t p = { 0 };
     bool keins = !rgb || w <= 0 || h <= 0 || !stbi_write_jpg_to_func(jpeg_raus, &p, w, h, 3, rgb, 88) || p.fehler;   /* NEU 2.0: Güte 88 statt 82 (keine Kästchen an Kanten) */
     if (keins) { free(p.d); p.d = NULL; p.n = 0; }
+    else { unsigned char *x = realloc(p.d, p.n); if (x) p.d = x; }   /* F-143: auf die echte Größe - der Puffer wächst verdoppelnd, gezählt wurde nur die Hälfte von dem, was er belegt */
     pthread_mutex_lock(&fm);
     int i = bild_suchen(id);
+    for (int v = 0; i < 0 && v < F.bild_n; v++) if (!F.bild[v].id[0]) i = v;   /* F-143: erst einen freigegebenen Platz nehmen */
     if (i < 0 && F.bild_n < BILDER_MAX) i = F.bild_n++;
     else if (i < 0) { i = F.bild_reihum; F.bild_reihum = (F.bild_reihum + 1) % BILDER_MAX; }
     { F.bild_bytes -= F.bild[i].jpeg ? F.bild[i].n : 0; free(F.bild[i].jpeg); snprintf(F.bild[i].id, sizeof F.bild[i].id, "%s", id); F.bild[i].jpeg = p.d; F.bild[i].n = p.n; F.bild[i].keins = keins; F.bild_bytes += p.d ? p.n : 0; p.d = NULL; }
-    for (int v = 0; F.bild_bytes > BILD_BYTES_MAX && v < F.bild_n; v++) {   /* NEU 2.0: Byte-Grenze - reihum freigeben (nie das gerade gegebene); wird ein Bild wieder gebraucht, lädt die Oberfläche es neu */
+    /* F-143 (02.01.2027): die Bilder zählen zur Speichergrenze des Programms (150 MB, speicher_knapp) - sie bekommen nur, was der Rest davon übrig lässt */
+    size_t grenze = BILD_BYTES_MAX;
+    if (fern_speicher_belegt) { size_t b = fern_speicher_belegt(), r = b < BILD_GESAMT_MAX ? BILD_GESAMT_MAX - b : 0; if (r < BILD_BYTES_MIN) r = BILD_BYTES_MIN; if (r < grenze) grenze = r; }
+    size_t aufn = 0; for (int v = 0; v < F.bild_n; v++) if (F.bild[v].jpeg && bild_aufn(F.bild[v].id)) aufn += F.bild[v].n;
+    for (int v = 0; (F.bild_bytes > grenze || (aufn > BILD_AUFN_MAX && v < F.bild_n)) && v < 2 * F.bild_n; v++) {   /* NEU 2.0: Byte-Grenze - reihum freigeben (nie das gerade gegebene); wird ein Bild wieder gebraucht, lädt die Oberfläche es neu */
         int j = F.bild_reihum % F.bild_n; F.bild_reihum = (j + 1) % BILDER_MAX;
         if (j == i || !F.bild[j].jpeg) continue;
+        if (v < F.bild_n && !bild_aufn(F.bild[j].id)) continue;   /* F-143: in der ersten Runde nur Aufnahmen - das Kachelbild eines schon gelöschten Spiels käme nicht wieder */
+        if (bild_aufn(F.bild[j].id)) aufn -= F.bild[j].n;
         F.bild_bytes -= F.bild[j].n; free(F.bild[j].jpeg); F.bild[j].jpeg = NULL; F.bild[j].n = 0; F.bild[j].keins = false; F.bild[j].id[0] = 0;
     }
     pthread_cond_broadcast(&bild_c);

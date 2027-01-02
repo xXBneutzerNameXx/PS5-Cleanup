@@ -319,6 +319,7 @@ static bool zurueck_eltern_anlegen(arena *a, const char *wurzel, const char *z, 
      * 1.9 (Konsolentest .102 20.12.2026): Aufnahmen doch - Sonys Löschdienst räumt den leeren Sammelordner (/user/av_contents/photo/
      * NPXS40087) mit weg, ohne ihn kam keine Aufnahme mehr zurück ("550 Ordner nicht anlegbar"); von Hand angelegt zeigte die Galerie sie (15.12.) */
     size_t ab = strncmp(z, "/user/data/", 11) == 0 ? 11 : strncmp(z, "/user/av_contents/", 18) == 0 ? 18 : 0;
+    const bool aufn = ab == 18;   /* F-145 (.44 02.01.2027, Vergleich vorher/nachher): Sonys Ordner der Aufnahmen haben 755, zurückgeholte hatten 777 */
     const bool sony = !ab && (!strncmp(z, "/user/home/", 11) || !strncmp(z, "/user/trophy/", 13) || !strncmp(z, "/user/trophy2/", 14) || !strncmp(z, "/user/np_uds/", 13));
     if (sony) ab = !strncmp(z, "/user/home/", 11) ? 11 : 6;
     if (!ab) return true;
@@ -338,7 +339,7 @@ static bool zurueck_eltern_anlegen(arena *a, const char *wurzel, const char *z, 
             else if (sony && (sm = sony_ordner_rechte(pf)) == 0) {   /* unbekannter Ordner in einem Konto: nur, was in der Sicherung selbst steht, legt ihn an */
                 errno = ENOENT; ok = false; }
             else if (sony) { if (sony_ordner_anlegen(r, sm, besitzer)) { if (!*erst) *erst = a_kopie(a, pf); } else if (errno != EEXIST) ok = false; }
-            else if (mkdir(r, 0777) != 0) { if (errno != EEXIST) ok = false; }
+            else if (mkdir(r, aufn ? 0755 : 0777) != 0) { if (errno != EEXIST) ok = false; }
             else if (besitzer && chown(r, (uid_t)u, (gid_t)g) != 0) { int e2 = errno; rmdir(r); errno = e2; ok = false; }   /* Prüfung 703 P3-1: nie still */
             else if (!*erst) *erst = a_kopie(a, pf);
         }

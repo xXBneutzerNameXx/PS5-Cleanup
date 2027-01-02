@@ -85,17 +85,25 @@ static bool hg_md_bereit(char *g, size_t gn)
                             "Sony's service deletes pictures and videos only inside an app – keep the PS5 Cleanup app (tile) open for this"));
     return false;
 }
+/* F-146 (.44 02.01.2027 19:31, gemessen): je Aufnahme vergingen 0,4 s, Sony selbst braucht davon unter 0,1 s. Ein großer Teil war die Übergabe: bis zu 120 ms, bis der
+ * Auftrag im Zustand stand, und noch einmal so lange bis zur Zuteilung. md_eilig schickt beides sofort. Es bleibt bei abholen ("an"), zuteilen, ausführen - einer nach dem
+ * anderen: gleich zugeteilt hätte eine TV-App, die hinter einem Spiel stillstand, ihn später noch ausgeführt, obwohl er schon abgesagt war (Code-Prüfung 828 Nr. 1). */
+static volatile bool md_eilig;
 static int hg_md_auftrag(const char *db, int *e, char *g, size_t gn)
 {
     if (!hg_md_bereit(g, gn)) return 0;
-    pthread_mutex_lock(&md_m); MD.nr = MD.nr ? MD.nr + 1 : zaehler_anfang(); snprintf(MD.db, sizeof MD.db, "%s", db); MD.zustand = 1; MD.grund[0] = 0; MD.wer[0] = 0; pthread_mutex_unlock(&md_m);
-    neu_zeichnen();
+    const uint64_t mess_a = mess_ms();
+    pthread_mutex_lock(&md_m); MD.nr = MD.nr ? MD.nr + 1 : zaehler_anfang(); snprintf(MD.db, sizeof MD.db, "%s", db); MD.grund[0] = 0; MD.zustand = 1; MD.wer[0] = 0; pthread_mutex_unlock(&md_m);
+    md_eilig = true; neu_zeichnen();
+#ifdef VORSCHAU
+    printf("MD angeboten %s\n", db); fflush(stdout);   /* lauf_anzeige.sh Teil 5d */
+#endif
     Uint32 t0 = SDL_GetTicks(); int z;
     for (;;) {   /* höchstens 15 s, bis die TV-App ihn abholt, dann bis zur Antwort (Sony selbst: 30 s) */
-        pthread_mutex_lock(&md_m); z = MD.zustand; pthread_mutex_unlock(&md_m);
         Uint32 d = SDL_GetTicks() - t0;
+        pthread_mutex_lock(&md_m); z = MD.zustand; pthread_mutex_unlock(&md_m);
         if (z == 3 || (z == 1 && d >= 15000) || (z == 2 && d >= 55000)) break;   /* 1.5 (#510): Abholen bis 15 s (vorher 5 s) */
-        SDL_Delay(50);
+        SDL_Delay(10);   /* F-143: bis 2.1 50 - bei 1.834 Aufnahmen hintereinander zählt das */
     }
     int r;
     pthread_mutex_lock(&md_m);
@@ -104,6 +112,10 @@ static int hg_md_auftrag(const char *db, int *e, char *g, size_t gn)
     else { snprintf(g, gn, "%s", T("die PS5-Cleanup-App hat nicht geantwortet (45 s)", "the PS5 Cleanup app did not answer (45 s)")); r = 2; }
     MD.zustand = 0; MD.db[0] = 0;
     pthread_mutex_unlock(&md_m);
+    md_zn++; md_zs += mess_ms() - mess_a;
+#ifdef VORSCHAU
+    printf("MD fertig %llu ms %s\n", (unsigned long long)(mess_ms() - mess_a), db); fflush(stdout);
+#endif
     neu_zeichnen();
     return r;
 }
@@ -740,7 +752,7 @@ static void fd_befehl(const cJSON *j)
         pthread_mutex_lock(&md_m);
         if (st && nr == MD.nr) {
             const char *w = jtext(j, "wer");
-            if (!strcmp(st, "an") && MD.zustand == 1 && w && w[0]) { snprintf(MD.wer, sizeof MD.wer, "%s", w); MD.zustand = 2; }
+            if (!strcmp(st, "an") && MD.zustand == 1 && w && w[0]) { snprintf(MD.wer, sizeof MD.wer, "%s", w); MD.zustand = 2; md_eilig = true; }
             else if (!strcmp(st, "fertig") && MD.zustand == 2 && w && !strcmp(w, MD.wer)) { MD.e = jzahl(j, "e", -1); snprintf(MD.grund, sizeof MD.grund, "%s", g ? g : ""); MD.zustand = 3; }
         }
         pthread_mutex_unlock(&md_m);
@@ -1039,7 +1051,9 @@ static void fern_bild_senden(const char *id, unsigned char *px, int w, int h)
 /* NEU 1.3 (PS5-Test da_Chris86 20.11.2026 21:33: auf der Ergebnisseite standen gelöschte Kacheln nur mit Buchstaben - ihr Bild liegt in der
  * Kachel, die gerade gelöscht wurde). Auf der Prüfseite, bei "Alles bereinigen" und während des Löschens die Bilder aller gewählten Einträge
  * vorher in den Speicher holen (am Fernseher je Bild höchstens 2, für den Browser höchstens 2 - nur wenn einer zuschaut). Nur lesen. */
+#ifndef HINTERGRUND
 static bool bild_im_speicher(const char *id) { for (int i = 0; i < bilder_n; i++) if (!strcmp(bilder[i].id, id)) return true; return false; }
+#endif
 static void bilder_vorladen(void)
 {
     /* PS5-Test 20.11.2026 21:52: im Browser blieben die Bilder aus - auf der Prüfseite gilt PS5 Cleanup als beschäftigt (der Arbeitsfaden wartet
@@ -1051,18 +1065,34 @@ static void bilder_vorladen(void)
     if (!getan && (Sint32)(SDL_GetTicks() - naechst) < 0) return;
     getan = false; naechst = SDL_GetTicks() + 250;
     bool browser = fern_aktiv(15000); int nb = 0;
-    for (int i = 0; i < K->Funde.n; i++) {
+    /* F-143 (.44 02.01.2027 18:45, 1.834 Aufnahmen auf einmal gelöscht): hier kamen die Vorschaubilder ALLER gewählten Aufnahmen in den Speicher (133 -> 260 MB in
+     * dreieinhalb Minuten), und die Hauptschleife, die auch die Aufträge an die TV-App weitergibt, war dauernd mit Auspacken beschäftigt. Eine Aufnahme hat ihr eigenes
+     * Bild und braucht es erst, wenn sie an der Reihe ist: darum nur die nächsten VORAB in der Reihenfolge des Löschens (Bereich 1 bis 7, kern_loeschen). Kachelbilder
+     * (je Spiel eines, auch für Einträge nach dem Spiel) wie bisher alle. */
+    enum { VORAB = 24 };
+    /* Prüfung 827 Nr. 3: je Liste jedes Bild höchstens einmal - sonst verdrängen sich viele Kachelbilder gegenseitig und die Hauptschleife lädt ohne Ende */
+    static unsigned char *geholt; static int geholt_n, geholt_fg = -1;
+    if (geholt_fg != such_nr || geholt_n != K->Funde.n) { free(geholt); geholt = calloc((size_t)K->Funde.n + 1, 1); geholt_n = geholt ? K->Funde.n : 0; geholt_fg = such_nr; if (!geholt) return; }
+    /* Code-Prüfung 828 Nr. 5: wer vor dem Löschen durch viele Aufnahmen blättert, verdrängt die vorab geholten Bilder - mit dem Löschen beginnt die Merkliste neu */
+    static bool lief; if (A.loescht && !lief && geholt_n) memset(geholt, 0, (size_t)geholt_n); lief = A.loescht;
+    lf_lesen(); const eintrag *dran = A.loescht && lf_jetzt.nr > 0 ? lf_jetzt.f : NULL; bool ab = !dran; int vorab = VORAB;
+    for (int b = 1; b <= KAT_ANZ; b++) for (int i = 0; i < K->Funde.n; i++) {
         const eintrag *f = K->Funde.e[i];
+        if (f->Kat != b) continue;
+        if (f == dran) ab = true;
         if (!f->Wahl && !(f->Kachel && komplett_frage())) continue;   /* bei "Alles bereinigen" wählt der Kern erst beim Löschen - die Kacheln vorher */
         const char *id = bild_kennung(f); if (!id || !id[0] || strlen(id) >= 16 || bild_fehlt(id)) continue;
+        if (!strncmp(id, "AUF", 3) && (!ab || vorab-- <= 0)) continue;
+#ifndef HINTERGRUND   /* F-143: das Bild des Hintergrunds sieht niemand - sein eigener Bilderspeicher blieb trotzdem bis zum Ende voll */
         if (bilder_neu < 2 && !bild_im_speicher(id)) { kachelbild(f, 76); getan = true; }
-        if (browser && nb < 2 && !fern_bild_bekannt(id)) {
-            if (!zugriff_wechsel_versuchen()) break;
+#endif
+        if (browser && nb < 2 && !geholt[i] && !fern_bild_bekannt(id)) {
+            if (!zugriff_wechsel_versuchen()) return;
             int w = 0, h = 0; unsigned char *px = kachelbild_laden(id, &w, &h);
             zugriff_wechsel_frei();
-            fern_bild_senden(id, px, w, h); nb++; getan = true;
+            fern_bild_senden(id, px, w, h); nb++; getan = true; geholt[i] = 1;
         }
-        if (bilder_neu >= 2 && (!browser || nb >= 2)) break;
+        if (bilder_neu >= 2 && (!browser || nb >= 2)) return;
     }
 }
 /* aus der Hauptschleife: Zustand und Liste für den Browser - nur wenn einer fragt; der Zustand höchstens alle 120 ms, die Liste bei einer
@@ -1078,7 +1108,8 @@ static void fern_daten_raus(void)
     if (fern_aktiv(8000) != im_browser) { im_browser = !im_browser; neu_zeichnen(); }
     if (!fern_will_daten()) { fd_l_da = false; return; }
     Uint32 jetzt = SDL_GetTicks();
-    if (!fd_dringend && jetzt - fd_zeit < 120) return;
+    if (!fd_dringend && !md_eilig && jetzt - fd_zeit < 120) return;
+    md_eilig = false;   /* F-146: ein Auftrag an die TV-App wartet nicht */
     uint64_t mess_a = mess_ms();   /* NEU 1.3 */
     if (zm_befehl) ZM("ZEIT hg: Befehl bis Stand bauen %llu ms\n", (unsigned long long)(mess_a - zm_befehl));
     arena *alt = fa; fa = arena_oberflaeche(arena_neu());

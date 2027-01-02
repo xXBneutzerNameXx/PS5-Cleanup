@@ -231,6 +231,9 @@ int plattform_fremde_schliessen(char *aus, size_t max, void (*warte)(const char 
 int plattform_titel_beenden(const char *liste, void (*warte)(const char *kenn, int sek), char *aus, size_t max) { (void)liste; (void)warte; if (aus && max) aus[0] = 0; return -2; }   /* NEU 1.8: am PC läuft kein Spiel */
 int plattform_hintergrund(char *aus, size_t max) { if (!aus || !max) return -1; const char *e = getenv("PC_HINTERGRUND"); snprintf(aus, max, "%s", e ? e : ""); return e && *e ? 1 : 0; }   /* NEU 1.3: am PC nur zum Testen vorgegeben */
 void plattform_schliessen_auch(const char *liste) { (void)liste; }
+#ifdef HINTERGRUND   /* F-143: der Hintergrundteil am PC (test/kern/lauf_viele.sh) */
+int plattform_app_alte_elf_weg(const char *pfad) { (void)pfad; return 0; }
+#endif
 /* NEU 1.3 (Plan S5): PC-Vorschau - Sonys Dienst gibt es hier nicht. VORSCHAU_MEDIEN=<Zahl> tut so, als hätte Sony diese Zahl geantwortet
  * (zum Prüfen der Übergabe Hintergrund -> TV-App). */
 int plattform_md_ausfuehren(const char *db, char *grund, size_t gn)
